@@ -2291,7 +2291,10 @@ async def test_startup_pass_waits_for_home_assistant_started(
     hass: HomeAssistant,
     freezer: FrozenDateTimeFactory,
 ) -> None:
-    """Fix 3: no catch-up until other integrations' entities exist, then again 60s on."""
+    """Fix 3: no catch-up until other integrations' entities exist.
+
+    The pass 60s on doesn't send it again: the first pass already did.
+    """
     freezer.move_to(_at(_MONDAY, 12))
     _set_schedules(engine, _make_schedule(_make_rule(on_time="06:00", off_time="21:00")))
     hass.set_state(CoreState.starting)
@@ -2306,7 +2309,129 @@ async def test_startup_pass_waits_for_home_assistant_started(
     assert len(fake_device_handler.turn_on_calls) == 1
 
     await _advance_to(hass, freezer, _at(_MONDAY, 12, 1, 1))
-    assert len(fake_device_handler.turn_on_calls) == 2
+    assert len(fake_device_handler.turn_on_calls) == 1
+
+
+async def test_second_startup_pass_does_not_undo_manual_change(
+    engine: SchedulerEngine,
+    fake_device_handler: FakeDeviceHandler,
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """A light turned back on after the boot catch-up stays on through the 60s pass."""
+    freezer.move_to(_at(_MONDAY, 12))
+    _set_schedules(engine, _make_schedule(_make_rule(on_time="06:00", off_time="09:00")))
+
+    await engine.async_start()
+    await hass.async_block_till_done()
+    assert fake_device_handler.turn_off_calls == ["light.test"]
+
+    await _advance_to(hass, freezer, _at(_MONDAY, 12, 1, 1))
+    assert fake_device_handler.turn_off_calls == ["light.test"]
+
+
+async def test_second_startup_pass_sends_what_the_first_could_not(
+    engine: SchedulerEngine,
+    fake_device_handler: FakeDeviceHandler,
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """A device whose integration wasn't ready for the first pass gets the 60s one."""
+    freezer.move_to(_at(_MONDAY, 12))
+    _set_schedules(engine, _make_schedule(_make_rule(on_time="06:00", off_time="09:00")))
+    turn_off = AsyncMock(side_effect=[RuntimeError("not loaded yet"), None])
+
+    with patch.object(fake_device_handler, "async_turn_off", new=turn_off), patch(_NOTIFY):
+        await engine.async_start()
+        await hass.async_block_till_done()
+        assert turn_off.await_count == 1
+
+        await _advance_to(hass, freezer, _at(_MONDAY, 12, 1, 1))
+        assert turn_off.await_count == 2
+
+
+async def _restart(
+    engine: SchedulerEngine, hass: HomeAssistant, freezer: FrozenDateTimeFactory, when: datetime
+) -> SchedulerEngine:
+    """Stop `engine` (saving its sent-event record) and start a fresh one at `when`."""
+    engine.async_stop()
+    await engine._fired_store.async_save(engine._fired_store_data())
+    restarted = SchedulerEngine(
+        hass,
+        engine._coordinator,
+        time_providers=engine._time_providers,
+        device_handlers=engine._device_handlers,
+        day_conditions=engine._day_conditions,
+    )
+    freezer.move_to(when)
+    await restarted.async_start()
+    await hass.async_block_till_done()
+    return restarted
+
+
+async def test_restart_does_not_resend_off_only_rule_already_sent(
+    engine: SchedulerEngine,
+    fake_device_handler: FakeDeviceHandler,
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """An off-only 23:00 sent last night isn't sent again by a restart at noon."""
+    _set_schedules(engine, _make_schedule(_make_rule(off_time="23:00", on_enabled=False)))
+    freezer.move_to(_at(_MONDAY, 22))
+    await engine.async_start()
+    await hass.async_block_till_done()
+    fake_device_handler.turn_off_calls.clear()  # Sunday's 23:00, caught up
+    await _advance_to(hass, freezer, _at(_MONDAY, 23, 0, 1))
+    assert fake_device_handler.turn_off_calls == ["light.test"]
+
+    restarted = await _restart(engine, hass, freezer, _at(_TUESDAY, 12))
+    try:
+        await _advance_to(hass, freezer, _at(_TUESDAY, 12, 1, 1))
+        assert fake_device_handler.turn_off_calls == ["light.test"]
+    finally:
+        restarted.async_stop()
+
+
+async def test_restart_still_sends_off_only_rule_missed_while_down(
+    engine: SchedulerEngine,
+    fake_device_handler: FakeDeviceHandler,
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """Down over 23:00: the off-only rule's missed off is sent once at startup."""
+    _set_schedules(engine, _make_schedule(_make_rule(off_time="23:00", on_enabled=False)))
+    freezer.move_to(_at(_MONDAY, 22))
+    await engine.async_start()
+    await hass.async_block_till_done()
+    fake_device_handler.turn_off_calls.clear()  # Sunday's 23:00, caught up
+
+    restarted = await _restart(engine, hass, freezer, _at(_TUESDAY, 0, 30))
+    try:
+        assert fake_device_handler.turn_off_calls == ["light.test"]
+        await _advance_to(hass, freezer, _at(_TUESDAY, 0, 31, 1))
+        assert fake_device_handler.turn_off_calls == ["light.test"]
+    finally:
+        restarted.async_stop()
+
+
+async def test_restart_still_restores_window_rule_state(
+    engine: SchedulerEngine,
+    fake_device_handler: FakeDeviceHandler,
+    hass: HomeAssistant,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """An on+off window's state is re-applied at a restart, even if already sent."""
+    _set_schedules(engine, _make_schedule(_make_rule(on_time="06:00", off_time="21:00")))
+    freezer.move_to(_at(_MONDAY, 12))
+    await engine.async_start()
+    await hass.async_block_till_done()
+    assert len(fake_device_handler.turn_on_calls) == 1
+
+    restarted = await _restart(engine, hass, freezer, _at(_MONDAY, 13))
+    try:
+        assert len(fake_device_handler.turn_on_calls) == 2
+    finally:
+        restarted.async_stop()
 
 
 @pytest.fixture
@@ -3265,7 +3390,8 @@ async def test_skip_late_climate_starts_both_boot_passes_and_next_timer(
     else:
         await _advance_to(hass, freezer, _at(_SATURDAY, 10, 1, 1))
         assert fake_climate_handler.turn_on_calls == []
-    assert len(fake_device_handler.turn_on_calls) == 2
+    # The second boot pass doesn't re-send the light's on: the first pass did.
+    assert len(fake_device_handler.turn_on_calls) == 1
     await engine._async_refresh_all()  # a rescan must not catch up skipped starts
     await hass.async_block_till_done()
     assert all(e in (units[0], units[3]) for e, _ in fake_climate_handler.turn_on_calls)

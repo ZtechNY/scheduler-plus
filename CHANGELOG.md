@@ -4,6 +4,18 @@ All notable changes to Scheduler+ are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.6.7] - 2026-12-02
+
+### Fixed
+
+- Stop restarts from repeating an on-only or off-only rule's last action. An
+  11 PM off rule no longer turns the light off again at a restart the next
+  day. Scheduler+ now remembers which events it sent across restarts, and
+  still sends any event missed while Home Assistant was down.
+- Stop the second startup check, a minute after Home Assistant starts, from
+  re-sending actions the first check already sent. A light turned back on
+  right after a restart now stays on.
+
 ## [0.6.6] - 2026-11-25
 
 ### Added

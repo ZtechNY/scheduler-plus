@@ -18,6 +18,7 @@ based on its actual domain.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import logging
 from collections.abc import Awaitable, Callable, Sequence
@@ -37,10 +38,11 @@ from homeassistant.helpers.event import (
     async_track_time_change,
 )
 from homeassistant.helpers.start import async_at_started
+from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .modes import schedule_allowed
-from .const import DeviceType, EVENT_RULE_TRIGGERED
+from .const import DOMAIN, DeviceType, EVENT_RULE_TRIGGERED
 from .coordinator import SchedulerPlusCoordinator
 from .day_conditions import DEFAULT_DAY_CONDITIONS, DayConditionRegistry
 from .device_handlers import (
@@ -102,6 +104,13 @@ _NOTIFY_AFTER_FAILED_ATTEMPTS = 3
 # The startup catch-up runs once Home Assistant has started and again this
 # long after, for devices whose integrations finish loading late.
 _SECOND_STARTUP_PASS_DELAY_SECONDS = 60
+
+# Where the record of sent events (SchedulerEngine._fired), and the rule
+# fingerprints it depends on, are kept across restarts - so a restart can
+# tell an event sent before it from one missed while Home Assistant was down.
+_FIRED_STORAGE_KEY = f"{DOMAIN}.fired"
+_FIRED_STORAGE_VERSION = 1
+_FIRED_SAVE_DELAY_SECONDS = 5
 
 # How far back a missed event still sets its entity's state on catch-up.
 _CATCH_UP_HORIZON = timedelta(hours=24)
@@ -168,6 +177,13 @@ def _period_window(
     return (start_at, end_at)
 
 
+def _is_window_rule(rule: Rule) -> bool:
+    """Whether `rule` defines a state (on and off, or a Time plan), not one action."""
+    if rule.time_plan and rule.time_plan.get("enabled"):
+        return True
+    return rule.on_enabled and rule.off_enabled
+
+
 def _on_actions(
     rule: Rule, override: dict[str, Any] | None = None
 ) -> list[dict[str, Any]]:
@@ -232,7 +248,8 @@ class SchedulerEngine:
     and the context id of our own last service call to that entity - is
     engine-local state, so a refresh can safely cancel and replace it. The
     record of which scheduled events were already sent (for catch-up) is
-    in-memory too, so a restart catches every device up again.
+    saved to its own small store, so after a restart a one-sided rule's
+    event that already went out isn't sent again (see _should_catch_up).
     """
 
     def __init__(
@@ -287,6 +304,9 @@ class SchedulerEngine:
         # rule_id -> serialized rule as last refreshed; a change re-arms
         # that rule's catch-up.
         self._rule_fingerprints: dict[str, str] = {}
+        self._fired_store: Store[dict[str, Any]] = Store(
+            hass, _FIRED_STORAGE_VERSION, _FIRED_STORAGE_KEY
+        )
         self._started = False
         self._unsub_started: CALLBACK_TYPE | None = None
         self._unsub_second_pass: CALLBACK_TYPE | None = None
@@ -322,7 +342,11 @@ class SchedulerEngine:
         coordinator's data changes (so websocket edits apply immediately),
         and whenever an entity a time provider or day condition reads
         changes state.
+
+        The record of events sent before the last shutdown is loaded first,
+        so the startup catch-up can tell them from ones that were missed.
         """
+        await self._async_load_fired()
         self._unsub_midnight = async_track_time_change(
             self.hass, self._async_handle_midnight, hour=0, minute=0, second=0
         )
@@ -352,7 +376,48 @@ class SchedulerEngine:
     async def _async_second_pass(self, _now: datetime) -> None:
         """Repeat the startup catch-up for devices that appeared late."""
         self._unsub_second_pass = None
-        await self._async_refresh_all(startup=True)
+        await self._async_refresh_all(startup=True, second_pass=True)
+
+    async def _async_load_fired(self) -> None:
+        """Restore the sent-event record and rule fingerprints saved last run.
+
+        A missing or unreadable file just means a restart with no record:
+        every due event is then caught up, as before this was saved.
+        """
+        try:
+            data = await self._fired_store.async_load()
+        except Exception:  # noqa: BLE001 - never block startup on this file
+            _LOGGER.exception("Could not read the Scheduler+ sent-event record")
+            return
+        if not isinstance(data, dict):
+            return
+        cutoff = dt_util.utcnow() - _FIRED_EVENT_RETENTION
+        for entry in data.get("fired") or []:
+            try:
+                rule_id, entity_id, timestamp, turning_on = entry
+                when = dt_util.utc_from_timestamp(int(timestamp))
+            except (TypeError, ValueError, OverflowError, OSError):
+                continue
+            if when > cutoff:
+                key = self._fired_key(str(rule_id), str(entity_id), when, bool(turning_on))
+                self._fired[key] = when
+        fingerprints = data.get("fingerprints")
+        if isinstance(fingerprints, dict):
+            for rule_id, fingerprint in fingerprints.items():
+                self._rule_fingerprints.setdefault(str(rule_id), str(fingerprint))
+
+    @callback
+    def _schedule_fired_save(self) -> None:
+        """Save the sent-event record shortly (and at Home Assistant's final write)."""
+        self._fired_store.async_delay_save(
+            self._fired_store_data, _FIRED_SAVE_DELAY_SECONDS
+        )
+
+    def _fired_store_data(self) -> dict[str, Any]:
+        return {
+            "fired": [list(key) for key in self._fired],
+            "fingerprints": dict(self._rule_fingerprints),
+        }
 
     @callback
     def async_stop(self) -> None:
@@ -839,7 +904,9 @@ class SchedulerEngine:
         if self._started:
             await self._async_refresh_all()
 
-    async def _async_refresh_all(self, *, startup: bool = False) -> None:
+    async def _async_refresh_all(
+        self, *, startup: bool = False, second_pass: bool = False
+    ) -> None:
         """Recompute and reschedule every enabled, non-overridden rule in every schedule.
 
         Runs under _refresh_lock, so overlapping triggers (a burst of edits,
@@ -860,16 +927,17 @@ class SchedulerEngine:
         the others.
 
         Each entity is then caught up to its most recent scheduled event
-        (on or off) - on `startup` unconditionally, otherwise only if that
-        event hasn't already been sent. So a rescan never repeats an action
-        and undoes a manual change, but an edited rule (whose fired events
-        are forgotten), or an event that came due without its callback
-        firing, still takes effect.
+        (on or off), as _should_catch_up decides. So a rescan never repeats
+        an action and undoes a manual change, but an edited rule (whose
+        fired events are forgotten), or an event that came due without its
+        callback firing, still takes effect.
         """
         async with self._refresh_lock:
-            await self._async_refresh_all_locked(startup)
+            await self._async_refresh_all_locked(startup, second_pass)
 
-    async def _async_refresh_all_locked(self, startup: bool) -> None:
+    async def _async_refresh_all_locked(
+        self, startup: bool, second_pass: bool = False
+    ) -> None:
         """Body of _async_refresh_all, run while holding _refresh_lock."""
         now = dt_util.now()
         today = now.date()
@@ -899,6 +967,7 @@ class SchedulerEngine:
             del self._rule_fingerprints[rule_id]
             self._forget_fired(rule_id)
             self._cancel_retries(rule_id)
+            self._schedule_fired_save()
         for rule_id in set(self._outdoor_state) - current_rule_ids:
             del self._outdoor_state[rule_id]
         self._fired = {
@@ -928,13 +997,18 @@ class SchedulerEngine:
                     async_clear_missing_entity(self.hass, entity_id)
 
             for rule in schedule.rules:
-                fingerprint = json.dumps(
-                    [rule.to_dict(), schedule.entities], sort_keys=True, default=str
-                )
+                fingerprint = hashlib.sha256(
+                    json.dumps(
+                        [rule.to_dict(), schedule.entities],
+                        sort_keys=True,
+                        default=str,
+                    ).encode()
+                ).hexdigest()
                 if self._rule_fingerprints.get(rule.id) != fingerprint:
                     self._rule_fingerprints[rule.id] = fingerprint
                     self._forget_fired(rule.id)
                     self._cancel_retries(rule.id)
+                    self._schedule_fired_save()
                 try:
                     due = await self._async_refresh_rule(
                         schedule, rule, now, catch_up=False
@@ -951,8 +1025,31 @@ class SchedulerEngine:
 
         for events in due_by_entity.values():
             latest = max(events, key=lambda event: event.when)
-            if startup or not self._is_fired(latest):
+            if self._should_catch_up(latest, startup, second_pass):
                 self._start_catch_up(latest)
+
+    def _should_catch_up(
+        self, event: _DueEvent, startup: bool, second_pass: bool
+    ) -> bool:
+        """Whether a refresh sends `event`, its entity's latest due event.
+
+        A plain rescan sends it only if it hasn't been sent yet. The first
+        startup pass also re-sends a window rule's (on and off, or a Time
+        plan) latest event, since that says what state the device belongs
+        in now, which a power cut may have undone. A one-sided rule's event
+        is a single action, not a state: after a restart it is sent only if
+        it was missed - or an 11 PM off-only rule would turn the light off
+        again at every restart the next day. The second startup pass is
+        for devices that loaded late, so it skips an event already sent.
+        """
+        if second_pass:
+            key = self._fired_key(
+                event.rule.id, event.entity_id, event.when, event.turning_on
+            )
+            return key not in self._fired
+        if startup and _is_window_rule(event.rule):
+            return True
+        return not self._is_fired(event)
 
     @staticmethod
     def _fired_key(
@@ -965,6 +1062,7 @@ class SchedulerEngine:
     ) -> None:
         """Remember that a scheduled event was sent - see _async_refresh_all."""
         self._fired[self._fired_key(rule_id, entity_id, when, turning_on)] = when
+        self._schedule_fired_save()
 
     def _is_fired(self, event: _DueEvent) -> bool:
         """Whether `event` was sent, or is still being sent (see _async_send)."""
