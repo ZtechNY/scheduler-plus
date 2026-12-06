@@ -10,7 +10,7 @@ go through these helpers so they can't drift apart on what "active" means.
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any
 
 WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
@@ -98,3 +98,33 @@ def orphaned_run_schedules(
         return {sid for mode in modes for sid in mode.get("run_schedules", [])}
 
     return owned(before) - owned(after)
+
+
+def override_owner_schedule_ids(modes: list[dict[str, Any]], day: date) -> set[str]:
+    """Schedule ids owned by an active mode that overrides overlapping schedules on `day`."""
+    return {
+        sid
+        for mode in modes
+        if mode.get("override_overlapping") and mode_active(mode, day)
+        for sid in mode.get("run_schedules", [])
+    }
+
+
+def window_suppresses_timestamp(
+    windows_by_entity: dict[str, list[tuple[datetime, datetime]]],
+    entity_id: str,
+    when_utc: datetime,
+) -> bool:
+    """Whether an active override window suppresses a regular event for `entity_id` at `when_utc`.
+
+    Closed windows `(start, end)` with `end > start` suppress `[start, end)` so
+    the mode owns the entire window and hands control back cleanly at `end`.
+    Point intervals `(at, at)` suppress only exact-timestamp collisions.
+    """
+    for start_utc, end_utc in windows_by_entity.get(entity_id, ()):
+        if end_utc > start_utc:
+            if start_utc <= when_utc < end_utc:
+                return True
+        elif when_utc == start_utc:
+            return True
+    return False

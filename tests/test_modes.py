@@ -500,3 +500,40 @@ async def test_deleting_a_mode_removes_its_binary_sensor(
     assert state is None or (
         state.state == "unavailable" and state.attributes.get("restored")
     )
+
+
+def test_override_overlapping_window_suppression():
+    from datetime import datetime, timezone
+    from custom_components.scheduler_plus.modes import (
+        override_owner_schedule_ids,
+        window_suppresses_timestamp,
+    )
+
+    chanukah = {
+        "id": "m_ch",
+        "name": "Chanukah",
+        "weekdays": [],
+        "dates": {"2026-12-06": True},
+        "run_schedules": ["ch_main"],
+        "skip_schedules": [],
+        "override_overlapping": True,
+    }
+    regular_mode = {
+        "id": "m_reg",
+        "name": "Regular",
+        "weekdays": ["sun"],
+        "dates": {},
+        "run_schedules": ["other"],
+        "skip_schedules": [],
+        "override_overlapping": False,
+    }
+    assert override_owner_schedule_ids([chanukah, regular_mode], date(2026, 12, 6)) == {"ch_main"}
+    assert override_owner_schedule_ids([chanukah, regular_mode], date(2026, 12, 13)) == set()
+
+    t = lambda h, m: datetime(2026, 12, 6, h, m, tzinfo=timezone.utc)
+    wins = {"climate.unit_2": [(t(20, 30), t(23, 45))]}
+    assert not window_suppresses_timestamp(wins, "climate.unit_2", t(16, 0))
+    assert window_suppresses_timestamp(wins, "climate.unit_2", t(20, 30))
+    assert window_suppresses_timestamp(wins, "climate.unit_2", t(23, 0))
+    assert not window_suppresses_timestamp(wins, "climate.unit_2", t(23, 45))
+    assert not window_suppresses_timestamp(wins, "climate.unit_5", t(23, 0))

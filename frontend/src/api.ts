@@ -48,6 +48,8 @@ export interface OperatingMode {
   dates: Record<string, boolean>;
   run_schedules: string[];
   skip_schedules: string[];
+  /** When true, active scheduled windows in run_schedules suppress overlapping regular events on the same devices. */
+  override_overlapping?: boolean;
   /**
    * Bumped by the backend on every write. saveMode sends back the `rev` the
    * editor was opened with, so a form left open can't overwrite a date
@@ -85,6 +87,7 @@ export function saveMode(hass: HomeAssistant, mode: OperatingMode) {
     weekdays: mode.weekdays,
     run_schedules: mode.run_schedules,
     skip_schedules: mode.skip_schedules,
+    override_overlapping: Boolean(mode.override_overlapping),
     ...(mode.id ? { mode_id: mode.id, rev: mode.rev } : {}),
   });
 }

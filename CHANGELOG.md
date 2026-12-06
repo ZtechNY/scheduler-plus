@@ -4,6 +4,12 @@ All notable changes to Scheduler+ are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.6.9] - 2026-12-06
+
+### Added
+- **Override overlapping schedules (Modes):** Modes now include an optional **Override overlapping schedules** toggle. When enabled and active, scheduled windows owned by the mode automatically suppress overlapping regular schedule events on the same devices across live execution, catch-up, next-event calculation, and Day/Week schedule previews — without needing manual date exclusions or splitting regular schedules.
+- **Mode card priority badge:** Modes with overlap override enabled display an `Overrides overlap` badge on the Modes dashboard.
+
 ## [0.6.8] - 2026-12-06
 
 ### Changed

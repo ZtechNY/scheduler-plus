@@ -41,7 +41,11 @@ from homeassistant.helpers.start import async_at_started
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .modes import schedule_allowed
+from .modes import (
+    override_owner_schedule_ids,
+    schedule_allowed,
+    window_suppresses_timestamp,
+)
 from .const import DOMAIN, DeviceType, EVENT_RULE_TRIGGERED
 from .coordinator import SchedulerPlusCoordinator
 from .day_conditions import DEFAULT_DAY_CONDITIONS, DayConditionRegistry
@@ -505,8 +509,19 @@ class SchedulerEngine:
                         candidates.append((on_at, "on"))
                     if rule.off_enabled:
                         candidates.append((off_at, "off"))
+                override_ids, override_windows = await self.async_override_windows(
+                    [reference_date]
+                )
+                check_override = bool(override_windows) and schedule.id not in override_ids
                 for when, label in candidates:
                     if when <= now:
+                        continue
+                    if check_override and all(
+                        window_suppresses_timestamp(
+                            override_windows, eid, dt_util.as_utc(when)
+                        )
+                        for eid in schedule.entities
+                    ):
                         continue
                     if soonest is None or when < soonest[0]:
                         soonest = (when, label)
@@ -516,6 +531,77 @@ class SchedulerEngine:
     def mode_allows(self, schedule_id: str, day: date) -> bool:
         """Whether modes allow an occurrence starting on this date."""
         return schedule_allowed(self._coordinator.data.get("modes", []), schedule_id, day)
+
+    async def async_override_windows(
+        self, reference_dates: Sequence[date]
+    ) -> tuple[set[str], dict[str, list[tuple[datetime, datetime]]]]:
+        """Resolve active mode-override windows across `reference_dates` (plus prior day for overnight).
+
+        Returns `(override_schedule_ids, windows_by_entity)` where every interval is
+        `(start_utc, end_utc)`. When no active mode has `override_overlapping` enabled,
+        returns `(set(), {})` immediately without resolving any rules.
+        """
+        if not reference_dates:
+            return set(), {}
+        modes = self._coordinator.data.get("modes", [])
+        if not any(m.get("override_overlapping") for m in modes):
+            return set(), {}
+
+        dates_to_check = sorted(
+            set(reference_dates) | {min(reference_dates) - timedelta(days=1)}
+        )
+        owners_by_day: dict[date, set[str]] = {}
+        all_owner_ids: set[str] = set()
+        for day in dates_to_check:
+            ids = override_owner_schedule_ids(modes, day)
+            if ids:
+                owners_by_day[day] = ids
+                all_owner_ids.update(ids)
+        if not all_owner_ids:
+            return set(), {}
+
+        windows_by_entity: dict[str, list[tuple[datetime, datetime]]] = {}
+        for raw_schedule in self._coordinator.data.get("schedules", []):
+            sid = raw_schedule.get("id")
+            if sid not in all_owner_ids:
+                continue
+            schedule = Schedule.from_dict(raw_schedule)
+            if not schedule.enabled:
+                continue
+            for day, day_owners in owners_by_day.items():
+                if (
+                    sid not in day_owners
+                    or not schedule.is_active_on(day)
+                    or schedule.is_overridden(day)
+                    or not self.mode_allows(sid, day)
+                ):
+                    continue
+                for rule in schedule.rules:
+                    if not rule.enabled:
+                        continue
+                    intervals: list[tuple[datetime, datetime]] = []
+                    if rule.time_plan and rule.time_plan.get("enabled") and rule.time_plan.get("periods"):
+                        tp_windows = await self._async_resolve_time_plan_windows(rule, day)
+                        for start_at, end_at in tp_windows or []:
+                            intervals.append((dt_util.as_utc(start_at), dt_util.as_utc(end_at)))
+                    else:
+                        occ = await self._async_resolve_occurrence(rule, day)
+                        if occ is None:
+                            continue
+                        on_at, off_at = occ
+                        on_utc = dt_util.as_utc(on_at)
+                        off_utc = dt_util.as_utc(off_at)
+                        if rule.on_enabled and rule.off_enabled and off_utc > on_utc:
+                            intervals.append((on_utc, off_utc))
+                        else:
+                            if rule.on_enabled:
+                                intervals.append((on_utc, on_utc))
+                            if rule.off_enabled:
+                                intervals.append((off_utc, off_utc))
+                    if intervals:
+                        for eid in schedule.entities:
+                            windows_by_entity.setdefault(eid, []).extend(intervals)
+        return all_owner_ids, windows_by_entity
 
     def pending_override_revert_at(self, entity_ids: Sequence[str]) -> datetime | None:
         """Soonest pending override-reapply time among `entity_ids`, if any.
@@ -1346,8 +1432,13 @@ class SchedulerEngine:
         # compare by wall clock, which misorders the repeated DST hour.
         now_utc = dt_util.as_utc(now)
         lookback = _MAX_WINDOW_DAYS if both_enabled else 1
-        for days_ago in range(lookback, -1, -1):
-            reference_date = (now - timedelta(days=days_ago)).date()
+        ref_dates = [
+            (now - timedelta(days=days_ago)).date()
+            for days_ago in range(lookback, -1, -1)
+        ]
+        override_ids, override_windows = await self.async_override_windows(ref_dates)
+        check_override = bool(override_windows) and schedule.id not in override_ids
+        for reference_date in ref_dates:
             if not schedule.is_active_on(reference_date) or not self.mode_allows(schedule.id, reference_date):
                 continue
             occurrence = await self._async_resolve_occurrence(rule, reference_date)
@@ -1372,6 +1463,10 @@ class SchedulerEngine:
                     (rule.off_enabled, False, off_at),
                 ):
                     if not enabled:
+                        continue
+                    if check_override and window_suppresses_timestamp(
+                        override_windows, entity_id, dt_util.as_utc(when)
+                    ):
                         continue
                     if when > now_utc:
                         unsub_list.append(
@@ -1401,7 +1496,16 @@ class SchedulerEngine:
                         )
 
                 window_open = both_enabled and on_at <= now_utc < off_at
-                if window_open and not rule.allow_override:
+                if (
+                    window_open
+                    and not rule.allow_override
+                    and not (
+                        check_override
+                        and window_suppresses_timestamp(
+                            override_windows, entity_id, now_utc
+                        )
+                    )
+                ):
                     # Restarted/rescanned mid-window: keep enforcing it.
                     unsub_list.append(
                         self._arm_override_enforcement(
@@ -1447,8 +1551,10 @@ class SchedulerEngine:
         unsub_list: list[CALLBACK_TYPE] = []
         due: list[_DueEvent] = []
         now_utc = dt_util.as_utc(now)  # see _async_refresh_rule
-        for days_ago in (1, 0):
-            reference_date = (now - timedelta(days=days_ago)).date()
+        tp_dates = [(now - timedelta(days=days_ago)).date() for days_ago in (1, 0)]
+        override_ids, override_windows = await self.async_override_windows(tp_dates)
+        check_override = bool(override_windows) and schedule.id not in override_ids
+        for reference_date in tp_dates:
             if not schedule.is_active_on(reference_date) or not self.mode_allows(
                 schedule.id, reference_date
             ):
@@ -1469,6 +1575,10 @@ class SchedulerEngine:
                     continue
 
                 for when, action in transitions:
+                    if check_override and window_suppresses_timestamp(
+                        override_windows, entity_id, dt_util.as_utc(when)
+                    ):
+                        continue
                     if when <= now_utc:
                         window_end = max(
                             (end for start, end in windows if start <= when),

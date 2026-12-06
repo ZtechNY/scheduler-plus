@@ -273,6 +273,7 @@ export class SchedulerPlusDashboard extends LitElement {
       dates: {},
       run_schedules: [],
       skip_schedules: [],
+      override_overlapping: false,
     });
   }
 
@@ -546,6 +547,33 @@ export class SchedulerPlusDashboard extends LitElement {
             `}
       </div>
 
+      <div class="editor-toggle-row">
+        <div class="editor-toggle-copy">
+          <div class="editor-toggle-title">Override overlapping schedules</div>
+          <div class="editor-toggle-sub">
+            Pause normal events on the same devices during this mode’s scheduled windows.
+          </div>
+        </div>
+        <button
+          type="button"
+          class="switch-btn ${m.override_overlapping ? "checked" : ""}"
+          role="switch"
+          aria-label="Override overlapping schedules"
+          aria-checked=${Boolean(m.override_overlapping)}
+          ?disabled=${this._busy}
+          @click=${() => {
+            if (!this._editing) return;
+            this._editing = {
+              ...this._editing,
+              override_overlapping: !this._editing.override_overlapping,
+            };
+          }}
+        >
+          <span class="switch-state">${m.override_overlapping ? "On" : "Off"}</span>
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </button>
+      </div>
+
       <p class="editor-note">
         Changes take effect right away. Single-day overrides are set from the Modes view.
       </p>
@@ -636,6 +664,9 @@ export class SchedulerPlusDashboard extends LitElement {
           <h3 class="mode-name">${renderBidi(m.name)}</h3>
           <div class="mode-subline">
             <span class="repeat-text">${formatRepeatDays(m.weekdays)}</span>
+            ${m.override_overlapping
+              ? html`<span class="overlap-badge">Overrides overlap</span>`
+              : nothing}
             ${overridden
               ? html`<span class="override-badge">Override</span>
                   <button
@@ -1468,6 +1499,39 @@ export class SchedulerPlusDashboard extends LitElement {
       color: var(--sp-warn);
       font-size: 11px;
       font-weight: 600;
+    }
+    .overlap-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--sp-primary-soft);
+      color: var(--sp-primary);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .editor-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--sp-border);
+      background: var(--sp-subtle);
+    }
+    .editor-toggle-copy {
+      min-width: 0;
+    }
+    .editor-toggle-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--sp-fg);
+    }
+    .editor-toggle-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--sp-muted);
     }
     .inline-reset-btn {
       display: inline-flex;

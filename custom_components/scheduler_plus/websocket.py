@@ -47,6 +47,7 @@ from .modes import (
     orphaned_run_schedules,
     prune_dates,
     revise,
+    window_suppresses_timestamp,
     with_date,
 )
 from .report import MAX_REPORT_ENTITIES, ReportError, ReportRangeError, async_build_report
@@ -849,30 +850,70 @@ async def _collect_day_events(
     read-only reports stay backed by the exact same
     SchedulerEngine.async_get_day_events resolution logic.
     """
+    override_ids, override_windows = await engine.async_override_windows(
+        [reference_date]
+    )
     events: list[dict[str, Any]] = []
     for raw_schedule in coordinator.data["schedules"]:
         schedule = Schedule.from_dict(raw_schedule)
         if device_type_filter is not None and schedule.device_type != device_type_filter:
             continue
 
+        is_override_owner = schedule.id in override_ids
         for rule, on_at, off_at in await engine.async_get_day_events(
             schedule, reference_date
         ):
-            events.append(
-                {
-                    "schedule_id": schedule.id,
-                    "schedule_name": schedule.name,
-                    "device_type": schedule.device_type.value,
-                    "entities": list(schedule.entities),
-                    "rule_id": rule.id,
-                    "rule_name": rule.name,
-                    "action": engine.action_at(rule, reference_date, on_at),
-                    "off_action": rule.off_action,
-                    "outdoor_condition": rule.outdoor_condition,
-                    "on_at": on_at.isoformat() if on_at else None,
-                    "off_at": off_at.isoformat() if off_at else None,
-                }
-            )
+            if is_override_owner or not override_windows:
+                events.append(
+                    {
+                        "schedule_id": schedule.id,
+                        "schedule_name": schedule.name,
+                        "device_type": schedule.device_type.value,
+                        "entities": list(schedule.entities),
+                        "rule_id": rule.id,
+                        "rule_name": rule.name,
+                        "action": engine.action_at(rule, reference_date, on_at),
+                        "off_action": rule.off_action,
+                        "outdoor_condition": rule.outdoor_condition,
+                        "on_at": on_at.isoformat() if on_at else None,
+                        "off_at": off_at.isoformat() if off_at else None,
+                    }
+                )
+                continue
+
+            on_utc = dt_util.as_utc(on_at) if on_at is not None else None
+            off_utc = dt_util.as_utc(off_at) if off_at is not None else None
+            # Group entities by which endpoints survive override suppression so
+            # partial-device overrides preserve unaffected devices accurately.
+            buckets: dict[tuple[bool, bool], list[str]] = {}
+            for eid in schedule.entities:
+                keep_on = on_utc is not None and not window_suppresses_timestamp(
+                    override_windows, eid, on_utc
+                )
+                keep_off = off_utc is not None and not window_suppresses_timestamp(
+                    override_windows, eid, off_utc
+                )
+                if keep_on or keep_off:
+                    buckets.setdefault((keep_on, keep_off), []).append(eid)
+
+            for (keep_on, keep_off), ents in buckets.items():
+                eff_on = on_at if keep_on else None
+                eff_off = off_at if keep_off else None
+                events.append(
+                    {
+                        "schedule_id": schedule.id,
+                        "schedule_name": schedule.name,
+                        "device_type": schedule.device_type.value,
+                        "entities": ents,
+                        "rule_id": rule.id,
+                        "rule_name": rule.name,
+                        "action": engine.action_at(rule, reference_date, eff_on),
+                        "off_action": rule.off_action if keep_off else None,
+                        "outdoor_condition": rule.outdoor_condition,
+                        "on_at": eff_on.isoformat() if eff_on else None,
+                        "off_at": eff_off.isoformat() if eff_off else None,
+                    }
+                )
     return events
 
 
@@ -1109,6 +1150,7 @@ _MODE_FIELDS = {
     vol.Optional("weekdays", default=list): [vol.In([day.value for day in Weekday])],
     vol.Optional("run_schedules", default=list): [str],
     vol.Optional("skip_schedules", default=list): [str],
+    vol.Optional("override_overlapping", default=False): bool,
 }
 
 
@@ -1202,6 +1244,7 @@ async def websocket_save_mode(
         weekdays=msg["weekdays"],
         run_schedules=sorted(run),
         skip_schedules=sorted(skip),
+        override_overlapping=bool(msg.get("override_overlapping", False)),
     )
     updated = (
         [mode if m["id"] == mode["id"] else m for m in modes]
