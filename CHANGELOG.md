@@ -4,6 +4,21 @@ All notable changes to Scheduler+ are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.6.8] - 2026-12-06
+
+### Changed
+
+- Redesign the Modes view and Mode Editor for mobile and desktop:
+  - Add a quick 7-day date strip with active-mode and override indicators alongside the full date picker.
+  - Show plain-English repeat days, linked schedule chips, tactile ON/OFF switches, and one-tap next-occurrence skip/restore controls directly on each mode card.
+  - Simplify the Mode Editor into a focused single-list view: pin assigned schedules at the top with `Off | Run | Skip` segmented controls, collapse unassigned schedules under a searchable drawer, and fit all seven repeat-day pills on one row.
+  - Keep Activity Outlook and Live Devices clean and compact with collapsible device status and full light/dark Home Assistant theme support.
+
+### Fixed
+
+- Preserve natural reading order on mixed right-to-left (Hebrew/Arabic) and English schedule titles and device names.
+- Fix singular/plural wording on rule and device counts.
+
 ## [0.6.7] - 2026-12-02
 
 ### Fixed
