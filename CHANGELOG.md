@@ -4,6 +4,38 @@ All notable changes to Scheduler+ are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2026-12-07
+
+### Added
+
+- **Change one day without editing the rule:** In the Day and Week views,
+  each upcoming event has **Skip this day**, **Delay 30 min** (each press
+  adds 30 minutes), and **Change time**, which sets new On and Off times for
+  that day only. **Restore** undoes the change. Changed events show their
+  usual times. A change that would turn a device on after it turns off is
+  refused. Time plan rules can be skipped or delayed for the whole day.
+- **Stagger devices:** A schedule with more than one device can shift each
+  device's on and off times by up to 4 hours either way, under **Stagger
+  devices** in the schedule editor. **Stagger every 5 min** fills the
+  offsets in for you. One schedule can now replace a set of duplicate
+  schedules that differed only by a few minutes.
+- **Hebrew dates:** Rules can run (or be skipped) on yearly Hebrew dates or
+  ranges, e.g. 25 Kislev – 2 Teves, with Adar handled in leap years.
+- **More special days:** Rosh Chodesh, Chanukah, Chol Hamoed, Purim, and fast
+  days, alongside Shabbos and Yom Tov. A Hebrew date starts at sunset, so a
+  rule at candle lighting on 24 Kislev counts as the first night of
+  Chanukah. Minor fasts count only during the day; Tisha B'Av starts the
+  evening before. "Next event" now finds these dates ahead of time.
+- **Print:** The Day view has a **Print** button for the day or week shown,
+  in English, Yiddish, or both. The sheet shows the Hebrew date, holidays,
+  the parsha, and every scheduled event. The Day and Week views also show
+  the Hebrew date and holidays on screen.
+
+### Changed
+
+- Scheduler+ now requires the `pyluach` Python package, which Home
+  Assistant installs automatically.
+
 ## [0.6.9] - 2026-12-06
 
 ### Added

@@ -74,6 +74,11 @@ class DayConditionType(StrEnum):
     YOM_TOV = "yom_tov"
     EREV_SHABBOS = "erev_shabbos"
     EREV_YOM_TOV = "erev_yom_tov"
+    ROSH_CHODESH = "rosh_chodesh"
+    CHANUKAH = "chanukah"
+    CHOL_HAMOED = "chol_hamoed"
+    PURIM = "purim"
+    FAST_DAY = "fast_day"
 
 
 # Options-flow keys and defaults for scheduling preferences (weekday/weekend

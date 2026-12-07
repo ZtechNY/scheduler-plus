@@ -15,6 +15,9 @@ pytest-homeassistant-custom-component
 # here too so the test environment has it as well).
 fpdf2>=2.7,<3
 
+# Hebrew dates, minor holidays and parshiyos (day_conditions/hebrew_dates.py).
+pyluach>=2.2,<3
+
 # The logbook integration (used by test_report.py) sets up the frontend,
 # which pytest-homeassistant-custom-component doesn't install. Keep it on
 # the release matching Home Assistant's own pin for the version under test.

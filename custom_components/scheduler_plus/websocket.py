@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 import uuid
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any, Final
 
 import voluptuous as vol
@@ -42,6 +42,7 @@ from .const import (
     TimeProviderType,
 )
 from .coordinator import SchedulerPlusCoordinator
+from .day_conditions.hebrew_dates import describe_day, parse_hebrew_day
 from .models import Rule, RuleDateMode, Schedule, ScheduleTemplate, TemplateScope, Weekday
 from .modes import (
     orphaned_run_schedules,
@@ -51,7 +52,7 @@ from .modes import (
     with_date,
 )
 from .report import MAX_REPORT_ENTITIES, ReportError, ReportRangeError, async_build_report
-from .scheduler import ScheduleConflict, SchedulerEngine
+from .scheduler import ScheduleConflict, SchedulerEngine, apply_edit
 from .storage import SchedulerPlusStoreData
 
 
@@ -84,6 +85,19 @@ def _validate_date_range(value: Any) -> tuple[str, str]:
     if start > end:
         raise vol.Invalid("date_ranges start must not be after end")
     return (start, end)
+
+
+def _validate_hebrew_range(value: Any) -> tuple[str, str]:
+    """Validate a ["kislev-25", "teves-2"] pair of yearly Hebrew dates."""
+    if not isinstance(value, (list, tuple)) or len(value) != 2:
+        raise vol.Invalid("hebrew_date_ranges entries must be a [start, end] pair")
+    start, end = value
+    try:
+        parse_hebrew_day(str(start))
+        parse_hebrew_day(str(end))
+    except ValueError as err:
+        raise vol.Invalid(str(err)) from err
+    return (str(start), str(end))
 
 
 def _validate_time_enabled(value: dict[str, Any]) -> dict[str, Any]:
@@ -175,6 +189,9 @@ _RULE_SCHEMA = vol.All(
             vol.Optional("day_conditions", default=list): vol.All(
                 cv.ensure_list, [vol.Coerce(DayConditionType)]
             ),
+            vol.Optional("hebrew_date_ranges", default=list): vol.All(
+                cv.ensure_list, [_validate_hebrew_range]
+            ),
             vol.Required("on_time"): _TIME_SPEC_SCHEMA,
             vol.Required("off_time"): _TIME_SPEC_SCHEMA,
             vol.Optional("on_enabled", default=True): bool,
@@ -250,6 +267,10 @@ _SCHEDULE_FIELDS = {
     # datetime), reusing the same _DATE_RE every other date field already
     # validates against.
     vol.Optional("override_until", default=None): vol.Any(None, vol.Match(_DATE_RE)),
+    # Per-device stagger, entity_id -> minutes - see Schedule.entity_offsets.
+    vol.Optional("entity_offsets", default=dict): {
+        cv.entity_id: vol.All(vol.Coerce(int), vol.Range(min=-240, max=240))
+    },
 }
 
 
@@ -310,6 +331,11 @@ def _build_schedule(schedule_id: str, msg: dict[str, Any]) -> Schedule:
         active_date_mode=msg["active_date_mode"],
         active_date_ranges=frozenset(msg["active_date_ranges"]),
         override_until=msg["override_until"],
+        entity_offsets={
+            entity_id: minutes
+            for entity_id, minutes in msg["entity_offsets"].items()
+            if minutes and entity_id in msg["entities"]
+        },
     )
 
 
@@ -362,6 +388,42 @@ async def _async_persist(
         **coordinator.data,
         "schedules": schedules,
         "modes": prune_dates(modes, dt_util.now().date()),
+        "occurrence_edits": _prune_edits(
+            coordinator.data.get("occurrence_edits") or [], schedules
+        ),
+    }
+    coordinator.async_set_updated_data(new_data)
+    await coordinator.async_save()
+
+
+# One-day edits older than this are dropped on the next save: the engine
+# looks back at most three days (an open Shabbos/Yom Tov window).
+_EDIT_RETENTION_DAYS: Final = 4
+
+
+def _prune_edits(
+    edits: list[dict[str, Any]], schedules: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Drop edits for past dates and for rules or schedules that are gone."""
+    rule_keys = {
+        (raw["id"], rule["id"]) for raw in schedules for rule in raw.get("rules", [])
+    }
+    cutoff = (dt_util.now().date() - timedelta(days=_EDIT_RETENTION_DAYS)).isoformat()
+    return [
+        edit
+        for edit in edits
+        if (edit.get("schedule_id"), edit.get("rule_id")) in rule_keys
+        and edit.get("date", "") >= cutoff
+    ]
+
+
+async def _async_persist_edits(
+    coordinator: SchedulerPlusCoordinator, edits: list[dict[str, Any]]
+) -> None:
+    """Replace the one-day edits, notify listeners, and persist to storage."""
+    new_data: SchedulerPlusStoreData = {
+        **coordinator.data,
+        "occurrence_edits": _prune_edits(edits, coordinator.data["schedules"]),
     }
     coordinator.async_set_updated_data(new_data)
     await coordinator.async_save()
@@ -848,7 +910,15 @@ async def _collect_day_events(
     Shared by websocket_get_day_schedule (one date) and
     websocket_get_week_schedule (called once per day of the week) so both
     read-only reports stay backed by the exact same
-    SchedulerEngine.async_get_day_events resolution logic.
+    SchedulerEngine.async_get_day_occurrences resolution logic.
+
+    One occurrence becomes one event per group of entities that run at
+    the same times: a per-device offset, or a mode override suppressing
+    some devices, splits it. `on_at`/`off_at` are when each side actually
+    runs (None if disabled, skipped or suppressed); `planned_on_at`/
+    `planned_off_at` are the rule's own times before any one-day edit, and
+    `edits` holds those edits by side, so the Day view can show and undo
+    them. An occurrence skipped outright is still listed.
     """
     override_ids, override_windows = await engine.async_override_windows(
         [reference_date]
@@ -859,46 +929,36 @@ async def _collect_day_events(
         if device_type_filter is not None and schedule.device_type != device_type_filter:
             continue
 
-        is_override_owner = schedule.id in override_ids
-        for rule, on_at, off_at in await engine.async_get_day_events(
+        check_override = bool(override_windows) and schedule.id not in override_ids
+        for rule, occurrence in await engine.async_get_day_occurrences(
             schedule, reference_date
         ):
-            if is_override_owner or not override_windows:
-                events.append(
-                    {
-                        "schedule_id": schedule.id,
-                        "schedule_name": schedule.name,
-                        "device_type": schedule.device_type.value,
-                        "entities": list(schedule.entities),
-                        "rule_id": rule.id,
-                        "rule_name": rule.name,
-                        "action": engine.action_at(rule, reference_date, on_at),
-                        "off_action": rule.off_action,
-                        "outdoor_condition": rule.outdoor_condition,
-                        "on_at": on_at.isoformat() if on_at else None,
-                        "off_at": off_at.isoformat() if off_at else None,
-                    }
-                )
-                continue
-
-            on_utc = dt_util.as_utc(on_at) if on_at is not None else None
-            off_utc = dt_util.as_utc(off_at) if off_at is not None else None
-            # Group entities by which endpoints survive override suppression so
-            # partial-device overrides preserve unaffected devices accurately.
-            buckets: dict[tuple[bool, bool], list[str]] = {}
+            # Group entities by their effective times (offset, and which
+            # sides survive override suppression).
+            buckets: dict[
+                tuple[int, datetime | None, datetime | None], list[str]
+            ] = {}
             for eid in schedule.entities:
-                keep_on = on_utc is not None and not window_suppresses_timestamp(
-                    override_windows, eid, on_utc
-                )
-                keep_off = off_utc is not None and not window_suppresses_timestamp(
-                    override_windows, eid, off_utc
-                )
-                if keep_on or keep_off:
-                    buckets.setdefault((keep_on, keep_off), []).append(eid)
+                offset = schedule.offset_for(eid)
+                eff_on = occurrence.on_when + offset if occurrence.on_when else None
+                eff_off = occurrence.off_when + offset if occurrence.off_when else None
+                if check_override:
+                    scheduled = eff_on is not None or eff_off is not None
+                    if eff_on is not None and window_suppresses_timestamp(
+                        override_windows, eid, dt_util.as_utc(eff_on)
+                    ):
+                        eff_on = None
+                    if eff_off is not None and window_suppresses_timestamp(
+                        override_windows, eid, dt_util.as_utc(eff_off)
+                    ):
+                        eff_off = None
+                    if scheduled and eff_on is None and eff_off is None:
+                        continue  # wholly taken over by a mode's schedule
+                minutes = int(offset.total_seconds() // 60)
+                buckets.setdefault((minutes, eff_on, eff_off), []).append(eid)
 
-            for (keep_on, keep_off), ents in buckets.items():
-                eff_on = on_at if keep_on else None
-                eff_off = off_at if keep_off else None
+            for (minutes, eff_on, eff_off), ents in buckets.items():
+                offset = timedelta(minutes=minutes)
                 events.append(
                     {
                         "schedule_id": schedule.id,
@@ -907,14 +967,35 @@ async def _collect_day_events(
                         "entities": ents,
                         "rule_id": rule.id,
                         "rule_name": rule.name,
-                        "action": engine.action_at(rule, reference_date, eff_on),
-                        "off_action": rule.off_action if keep_off else None,
+                        "date": reference_date.isoformat(),
+                        "action": engine.action_at(
+                            rule, reference_date, occurrence.on_at
+                        ),
+                        "off_action": rule.off_action if eff_off else None,
                         "outdoor_condition": rule.outdoor_condition,
                         "on_at": eff_on.isoformat() if eff_on else None,
                         "off_at": eff_off.isoformat() if eff_off else None,
+                        "on_enabled": rule.on_enabled,
+                        "off_enabled": rule.off_enabled,
+                        "planned_on_at": (occurrence.on_at + offset).isoformat()
+                        if rule.on_enabled
+                        else None,
+                        "planned_off_at": (occurrence.off_at + offset).isoformat()
+                        if rule.off_enabled
+                        else None,
+                        "offset_minutes": minutes,
+                        "time_plan": bool(
+                            rule.time_plan and rule.time_plan.get("enabled")
+                        ),
+                        "edits": occurrence.edits,
                     }
                 )
     return events
+
+
+def _calendar(hass: HomeAssistant, day: date) -> dict[str, Any]:
+    """Hebrew date, holidays and parsha for `day` - see hebrew_dates.describe_day."""
+    return describe_day(day, israel=hass.config.country == "IL")
 
 
 @websocket_api.websocket_command(
@@ -955,7 +1036,9 @@ async def websocket_get_day_schedule(
         device_type_filter,
     )
 
-    connection.send_result(msg["id"], {"events": events})
+    connection.send_result(
+        msg["id"], {"events": events, "calendar": _calendar(hass, reference_date)}
+    )
 
 
 @websocket_api.websocket_command(
@@ -996,7 +1079,13 @@ async def websocket_get_week_schedule(
         events = await _collect_day_events(
             coordinator, engine, reference_date, device_type_filter
         )
-        days.append({"date": reference_date.isoformat(), "events": events})
+        days.append(
+            {
+                "date": reference_date.isoformat(),
+                "events": events,
+                "calendar": _calendar(hass, reference_date),
+            }
+        )
 
     connection.send_result(msg["id"], {"days": days})
 
@@ -1338,6 +1427,184 @@ async def websocket_delete_mode(
 
 
 
+_EDIT_SIDES: Final = ("on", "off", "all")
+_EDIT_ACTIONS: Final = ("skip", "delay", "move")
+_LOCAL_DATETIME_RE = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$"
+
+
+def _edit_error(rule: Rule, side: str, action: str, msg: dict[str, Any]) -> str | None:
+    """Why this edit can't apply to `rule`, or None if its shape is fine."""
+    if rule.time_plan and rule.time_plan.get("enabled"):
+        if side != "all" or action == "move":
+            return "A Time plan can only be skipped or delayed for the whole day"
+    if side == "on" and not rule.on_enabled:
+        return "This rule has no On time"
+    if side == "off" and not rule.off_enabled:
+        return "This rule has no Off time"
+    if action == "move":
+        if side == "all":
+            return "Move one side at a time: choose On or Off"
+        if not msg.get("at"):
+            return "Choose the new time"
+    if action == "delay" and not msg.get("minutes"):
+        return "Choose how many minutes to delay"
+    return None
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/set_occurrence_edit",
+        vol.Required("schedule_id"): str,
+        vol.Required("rule_id"): str,
+        vol.Required("date"): _mode_date,
+        vol.Required("side"): vol.In(_EDIT_SIDES),
+        vol.Required("action"): vol.In(_EDIT_ACTIONS),
+        vol.Optional("minutes"): vol.All(vol.Coerce(int), vol.Range(min=-720, max=720)),
+        vol.Optional("at"): vol.Match(_LOCAL_DATETIME_RE),
+    }
+)
+@websocket_api.async_response
+async def websocket_set_occurrence_edit(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+) -> None:
+    """Skip, delay or move one rule occurrence, for that date only.
+
+    `date` is the occurrence's own date (the Day view date it is listed
+    under), even when its off time falls after midnight. `side` "all"
+    applies to the whole occurrence and replaces any on/off edit for it;
+    an on/off edit replaces an "all" one. The rule itself is unchanged.
+    """
+    entry = _get_entry(hass)
+    if entry is None:
+        connection.send_error(
+            msg["id"], websocket_api.ERR_NOT_FOUND, "Scheduler+ is not set up"
+        )
+        return
+    coordinator = entry.runtime_data.coordinator
+    engine = entry.runtime_data.engine
+
+    raw = next(
+        (s for s in coordinator.data["schedules"] if s["id"] == msg["schedule_id"]), None
+    )
+    schedule = Schedule.from_dict(raw) if raw is not None else None
+    rule = next(
+        (r for r in schedule.rules if r.id == msg["rule_id"]), None
+    ) if schedule is not None else None
+    if schedule is None or rule is None:
+        connection.send_error(
+            msg["id"], websocket_api.ERR_NOT_FOUND, "Schedule or rule not found"
+        )
+        return
+
+    side, action = msg["side"], msg["action"]
+    if (problem := _edit_error(rule, side, action, msg)) is not None:
+        connection.send_error(msg["id"], websocket_api.ERR_INVALID_FORMAT, problem)
+        return
+
+    day = date.fromisoformat(msg["date"])
+    if day < dt_util.now().date() - timedelta(days=1):
+        connection.send_error(
+            msg["id"], websocket_api.ERR_INVALID_FORMAT, "That date has already passed"
+        )
+        return
+
+    edit: dict[str, Any] = {
+        "schedule_id": schedule.id,
+        "rule_id": rule.id,
+        "date": day.isoformat(),
+        "side": side,
+        "action": action,
+    }
+    if action == "delay":
+        edit["minutes"] = msg["minutes"]
+    elif action == "move":
+        edit["at"] = msg["at"]
+
+    if rule.time_plan and rule.time_plan.get("enabled"):
+        runs = await engine._async_resolve_time_plan_windows(rule, day)  # noqa: SLF001
+    else:
+        runs = await engine._async_resolve_occurrence(rule, day)  # noqa: SLF001
+        if runs is not None and rule.on_enabled and rule.off_enabled:
+            current = engine.occurrence_edits(schedule.id, rule.id, day)
+            on_edit = edit if side in ("on", "all") else current.get("on")
+            off_edit = edit if side in ("off", "all") else current.get("off")
+            on_when = apply_edit(runs[0], on_edit)
+            off_when = apply_edit(runs[1], off_edit)
+            if on_when is not None and off_when is not None and on_when >= off_when:
+                connection.send_error(
+                    msg["id"],
+                    websocket_api.ERR_INVALID_FORMAT,
+                    "That would turn it on after it turns off. "
+                    "Change the Off time too, or skip the Off instead.",
+                )
+                return
+    if not runs:
+        connection.send_error(
+            msg["id"],
+            websocket_api.ERR_INVALID_FORMAT,
+            "This rule doesn't run on that date",
+        )
+        return
+
+    def _replaced(existing: dict[str, Any]) -> bool:
+        return (
+            existing.get("schedule_id") == schedule.id
+            and existing.get("rule_id") == rule.id
+            and existing.get("date") == edit["date"]
+            and (side == "all" or existing.get("side") in (side, "all"))
+        )
+
+    edits = [
+        e for e in coordinator.data.get("occurrence_edits") or [] if not _replaced(e)
+    ]
+    await _async_persist_edits(coordinator, [*edits, edit])
+    connection.send_result(
+        msg["id"], {"occurrence_edits": coordinator.data["occurrence_edits"]}
+    )
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/clear_occurrence_edit",
+        vol.Required("schedule_id"): str,
+        vol.Required("rule_id"): str,
+        vol.Required("date"): _mode_date,
+        vol.Optional("side"): vol.In(_EDIT_SIDES),
+    }
+)
+@websocket_api.async_response
+async def websocket_clear_occurrence_edit(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+) -> None:
+    """Undo a one-day edit (one side, or every side if `side` is omitted)."""
+    coordinator = get_coordinator(hass)
+    if coordinator is None:
+        connection.send_error(
+            msg["id"], websocket_api.ERR_NOT_FOUND, "Scheduler+ is not set up"
+        )
+        return
+
+    side = msg.get("side")
+    edits = [
+        e
+        for e in coordinator.data.get("occurrence_edits") or []
+        if not (
+            e.get("schedule_id") == msg["schedule_id"]
+            and e.get("rule_id") == msg["rule_id"]
+            and e.get("date") == msg["date"]
+            and (side is None or e.get("side") == side)
+        )
+    ]
+    await _async_persist_edits(coordinator, edits)
+    connection.send_result(
+        msg["id"], {"occurrence_edits": coordinator.data["occurrence_edits"]}
+    )
+
+
 def async_register_websocket_commands(hass: HomeAssistant) -> None:
     """Register all Scheduler+ websocket commands."""
     websocket_api.async_register_command(hass, websocket_delete_mode)
@@ -1357,3 +1624,5 @@ def async_register_websocket_commands(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, websocket_list_templates)
     websocket_api.async_register_command(hass, websocket_create_template)
     websocket_api.async_register_command(hass, websocket_delete_template)
+    websocket_api.async_register_command(hass, websocket_set_occurrence_edit)
+    websocket_api.async_register_command(hass, websocket_clear_occurrence_edit)

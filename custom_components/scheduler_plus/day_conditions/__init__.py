@@ -1,6 +1,6 @@
 """Day-condition plugins for Scheduler+.
 
-Each concrete condition (currently, the Shabbos/Yom Tov ones) implements the
+Each concrete condition (the Shabbos/Yom Tov ones, and the minor holidays) implements the
 DayCondition interface defined in base.py. This module assembles the
 default DayConditionRegistry from the conditions that ship with
 Scheduler+. Adding a new condition means adding one registration line here,
@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from ..const import DayConditionType
 from .base import DayCondition, DayConditionRegistry
+from .hebrew_days import HebrewDayCondition
 from .yidcal import YidCalDayCondition
 
 # Candle lighting on the eve of Shabbos/Yom Tov and havdalah at its end -
@@ -28,6 +29,16 @@ DEFAULT_DAY_CONDITIONS = DayConditionRegistry(
             DayConditionType.YOM_TOV,
             DayConditionType.EREV_SHABBOS,
             DayConditionType.EREV_YOM_TOV,
+        )
+    }
+    | {
+        condition_type: HebrewDayCondition(condition_type)
+        for condition_type in (
+            DayConditionType.ROSH_CHODESH,
+            DayConditionType.CHANUKAH,
+            DayConditionType.CHOL_HAMOED,
+            DayConditionType.PURIM,
+            DayConditionType.FAST_DAY,
         )
     }
 )

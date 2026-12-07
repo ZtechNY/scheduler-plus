@@ -3498,3 +3498,225 @@ async def test_skip_climate_start_retry_but_keep_failed_shutoff_retry(
         await _advance_to(hass, freezer, _at(_SATURDAY, 13, 1, 2))
         assert stop.await_count == 2
     assert engine._retries == {}
+
+
+# --- One-day occurrence edits and per-entity offsets -----------------------
+
+
+def _edit(side: str, action: str, **extra: Any) -> dict[str, Any]:
+    return {
+        "schedule_id": "sched-1",
+        "rule_id": "rule-1",
+        "date": _MONDAY.isoformat(),
+        "side": side,
+        "action": action,
+        **extra,
+    }
+
+
+def _set_edits(engine: SchedulerEngine, *edits: dict[str, Any]) -> None:
+    engine._coordinator.data["occurrence_edits"] = list(edits)
+
+
+async def test_day_events_apply_delay_and_move(engine: SchedulerEngine) -> None:
+    """A delayed on and a moved off show at their new times."""
+    rule = _make_rule(on_time="06:00", off_time="21:00")
+    schedule = _make_schedule(rule)
+    _set_edits(
+        engine,
+        _edit("on", "delay", minutes=30),
+        _edit("off", "move", at="2024-01-01T22:15"),
+    )
+
+    [(_, on_at, off_at)] = await engine.async_get_day_events(schedule, _MONDAY)
+
+    assert (on_at.hour, on_at.minute) == (6, 30)
+    assert (off_at.hour, off_at.minute) == (22, 15)
+
+
+async def test_edits_only_apply_to_their_own_date(engine: SchedulerEngine) -> None:
+    rule = _make_rule(on_time="06:00", off_time="21:00")
+    schedule = _make_schedule(rule)
+    _set_edits(engine, _edit("on", "delay", minutes=30))
+
+    [(_, on_at, _)] = await engine.async_get_day_events(
+        schedule, _MONDAY + timedelta(days=1)
+    )
+
+    assert (on_at.hour, on_at.minute) == (6, 0)
+
+
+async def test_whole_day_skip_hides_events_but_keeps_occurrence(
+    engine: SchedulerEngine,
+) -> None:
+    """Skipped outright: no events, but the Day view can still list it."""
+    rule = _make_rule()
+    schedule = _make_schedule(rule)
+    _set_edits(engine, _edit("all", "skip"))
+
+    assert await engine.async_get_day_events(schedule, _MONDAY) == []
+    [(_, occurrence)] = await engine.async_get_day_occurrences(schedule, _MONDAY)
+    assert occurrence.on_when is None and occurrence.off_when is None
+    assert occurrence.edits["all"]["action"] == "skip"
+
+
+async def test_skipped_on_is_not_scheduled(
+    engine: SchedulerEngine, fake_device_handler: FakeDeviceHandler
+) -> None:
+    """Skipping today's on leaves only today's off scheduled."""
+    rule = _make_rule(on_time="06:00", off_time="21:00")
+    schedule = _make_schedule(rule)
+    _set_edits(engine, _edit("on", "skip"))
+    now = datetime(2024, 1, 1, 3, 0, tzinfo=dt_util.DEFAULT_TIME_ZONE)
+
+    await engine._async_refresh_rule(schedule, rule, now)
+
+    # Yesterday's off is caught up; today only the off is pending.
+    assert fake_device_handler.turn_off_calls == ["light.test"]
+    assert len(engine._unsub_rules[rule.id]) == 1
+
+
+async def test_skipped_on_is_not_caught_up_mid_window(
+    engine: SchedulerEngine, fake_device_handler: FakeDeviceHandler
+) -> None:
+    rule = _make_rule(on_time="06:00", off_time="21:00")
+    schedule = _make_schedule(rule)
+    _set_edits(engine, _edit("on", "skip"))
+    now = datetime(2024, 1, 1, 12, 0, tzinfo=dt_util.DEFAULT_TIME_ZONE)
+
+    await engine._async_refresh_rule(schedule, rule, now)
+
+    assert fake_device_handler.turn_on_calls == []
+
+
+async def test_delayed_on_is_caught_up_once_due(
+    engine: SchedulerEngine, fake_device_handler: FakeDeviceHandler
+) -> None:
+    rule = _make_rule(on_time="06:00", off_time="21:00")
+    schedule = _make_schedule(rule)
+    _set_edits(engine, _edit("on", "delay", minutes=30))
+
+    await engine._async_refresh_rule(
+        schedule, rule, datetime(2024, 1, 1, 6, 10, tzinfo=dt_util.DEFAULT_TIME_ZONE)
+    )
+    assert fake_device_handler.turn_on_calls == []
+
+    await engine._async_refresh_rule(
+        schedule, rule, datetime(2024, 1, 1, 6, 40, tzinfo=dt_util.DEFAULT_TIME_ZONE)
+    )
+    assert fake_device_handler.turn_on_calls == [("light.test", rule.action)]
+
+
+async def test_skipped_off_still_ends_enforcement_at_planned_time(
+    hass: HomeAssistant,
+    engine: SchedulerEngine,
+    fake_climate_handler: FakeClimateDeviceHandler,
+) -> None:
+    """With the off skipped, override enforcement stops at the planned off."""
+    rule = _make_climate_rule(allow_override=False)
+    schedule = _make_schedule(
+        rule, entities=["climate.test"], device_type=DeviceType.CLIMATE
+    )
+    _set_edits(engine, _edit("off", "skip"))
+    now = datetime(2024, 1, 1, 12, 0, tzinfo=dt_util.DEFAULT_TIME_ZONE)
+
+    await engine._async_refresh_rule(schedule, rule, now)
+    assert "climate.test" in engine._active_enforcement
+    assert fake_climate_handler.turn_off_calls == []
+
+    async_fire_time_changed(
+        hass, datetime(2024, 1, 1, 21, 0, 1, tzinfo=dt_util.DEFAULT_TIME_ZONE)
+    )
+    await hass.async_block_till_done()
+    assert "climate.test" not in engine._active_enforcement
+    assert fake_climate_handler.turn_off_calls == []
+
+
+async def test_entity_offset_staggers_one_device(
+    engine: SchedulerEngine, fake_device_handler: FakeDeviceHandler
+) -> None:
+    """At 06:02 the first unit is on; the +5 min unit waits for 06:05."""
+    rule = _make_rule(on_time="06:00", off_time="21:00")
+    schedule = replace(
+        _make_schedule(rule, entities=["light.unit_1", "light.unit_6"]),
+        entity_offsets={"light.unit_6": 5},
+    )
+    now = datetime(2024, 1, 1, 6, 2, tzinfo=dt_util.DEFAULT_TIME_ZONE)
+
+    await engine._async_refresh_rule(schedule, rule, now)
+
+    assert fake_device_handler.turn_on_calls == [("light.unit_1", rule.action)]
+    # unit_1's off, unit_6's on and off.
+    assert len(engine._unsub_rules[rule.id]) == 3
+
+
+async def test_next_event_includes_entity_offset(
+    engine: SchedulerEngine, freezer: FrozenDateTimeFactory
+) -> None:
+    freezer.move_to(datetime(2024, 1, 1, 5, 0, tzinfo=dt_util.DEFAULT_TIME_ZONE))
+    rule = _make_rule(on_time="06:00", off_time="21:00")
+    schedule = replace(
+        _make_schedule(rule, entities=["light.a", "light.b"]),
+        entity_offsets={"light.b": -10},
+    )
+
+    when, label = await engine.async_get_next_event(schedule)
+
+    assert label == "on"
+    assert (when.hour, when.minute) == (5, 50)
+
+
+async def test_next_event_skips_a_skipped_occurrence(
+    engine: SchedulerEngine, freezer: FrozenDateTimeFactory
+) -> None:
+    freezer.move_to(datetime(2024, 1, 1, 5, 0, tzinfo=dt_util.DEFAULT_TIME_ZONE))
+    rule = _make_rule(on_time="06:00", off_time="21:00", on_enabled=True, off_enabled=False)
+    schedule = _make_schedule(rule)
+    _set_edits(engine, _edit("all", "skip"))
+
+    when, _ = await engine.async_get_next_event(schedule)
+
+    assert when.date() == _MONDAY + timedelta(days=1)
+
+
+def test_fingerprint_unchanged_for_rules_saved_before_upgrade() -> None:
+    """New empty fields don't change a fingerprint, so no event is re-sent."""
+    import hashlib
+    import json
+
+    from custom_components.scheduler_plus.scheduler import _fingerprint
+
+    rule = _make_rule()
+    schedule = _make_schedule(rule)
+    legacy = rule.to_dict()
+    legacy.pop("hebrew_date_ranges")
+    expected = hashlib.sha256(
+        json.dumps([legacy, schedule.entities], sort_keys=True, default=str).encode()
+    ).hexdigest()
+
+    assert _fingerprint(schedule, rule) == expected
+    assert _fingerprint(replace(schedule, entity_offsets={"light.test": 5}), rule) != expected
+
+
+async def test_hebrew_date_range_filters_rule(engine: SchedulerEngine) -> None:
+    """An INCLUDE rule on 25 Kislev - 2 Teves runs on Chanukah only."""
+    rule = replace(
+        _make_rule(date_mode=RuleDateMode.INCLUDE, on_time="12:00", off_time="13:00"),
+        hebrew_date_ranges=frozenset({("kislev-25", "teves-2")}),
+    )
+
+    assert await engine._async_resolve_occurrence(rule, date(2026, 12, 7)) is not None
+    assert await engine._async_resolve_occurrence(rule, date(2026, 12, 15)) is None
+
+
+def test_candidate_dates_find_upcoming_hebrew_range() -> None:
+    rule = replace(
+        _make_rule(date_mode=RuleDateMode.INCLUDE),
+        hebrew_date_ranges=frozenset({("kislev-25", "kislev-25")}),
+    )
+    now = datetime(2026, 6, 1, 12, 0, tzinfo=dt_util.DEFAULT_TIME_ZONE)
+
+    candidates = SchedulerEngine._candidate_dates(rule, now)
+
+    assert date(2026, 12, 5) in candidates
+    assert date(2026, 12, 4) in candidates  # the evening before

@@ -164,7 +164,16 @@ export const RULE_DATE_MODE_LABELS: Record<RuleDateMode, string> = {
  * an alternative to listing literal dates - e.g. "except every Yom Tov"
  * instead of maintaining a Yom Tov date list by hand.
  */
-export type DayConditionType = "shabbos" | "yom_tov" | "erev_shabbos" | "erev_yom_tov";
+export type DayConditionType =
+  | "shabbos"
+  | "yom_tov"
+  | "erev_shabbos"
+  | "erev_yom_tov"
+  | "rosh_chodesh"
+  | "chanukah"
+  | "chol_hamoed"
+  | "purim"
+  | "fast_day";
 
 /** Selectable in the rule editor - every DayConditionType now has a registered plugin. */
 export const DAY_CONDITION_TYPES: readonly DayConditionType[] = [
@@ -172,6 +181,11 @@ export const DAY_CONDITION_TYPES: readonly DayConditionType[] = [
   "yom_tov",
   "erev_shabbos",
   "erev_yom_tov",
+  "rosh_chodesh",
+  "chanukah",
+  "chol_hamoed",
+  "purim",
+  "fast_day",
 ];
 
 export const DAY_CONDITION_LABELS: Record<DayConditionType, string> = {
@@ -179,7 +193,48 @@ export const DAY_CONDITION_LABELS: Record<DayConditionType, string> = {
   yom_tov: "Yom Tov",
   erev_shabbos: "Erev Shabbos",
   erev_yom_tov: "Erev Yom Tov",
+  rosh_chodesh: "Rosh Chodesh",
+  chanukah: "Chanukah",
+  chol_hamoed: "Chol Hamoed",
+  purim: "Purim",
+  fast_day: "Fast day",
 };
+
+/**
+ * Hebrew months for yearly Hebrew-date ranges, in calendar order from
+ * Tishrei. "adar" is Adar II in a leap year; "adar_1" is Adar I in a leap
+ * year and plain Adar otherwise (see day_conditions/hebrew_dates.py).
+ */
+export const HEBREW_MONTHS: readonly { key: string; label: string }[] = [
+  { key: "tishrei", label: "Tishrei" },
+  { key: "cheshvan", label: "Cheshvan" },
+  { key: "kislev", label: "Kislev" },
+  { key: "teves", label: "Teves" },
+  { key: "shevat", label: "Shevat" },
+  { key: "adar_1", label: "Adar I" },
+  { key: "adar", label: "Adar (Adar II in a leap year)" },
+  { key: "nisan", label: "Nisan" },
+  { key: "iyar", label: "Iyar" },
+  { key: "sivan", label: "Sivan" },
+  { key: "tammuz", label: "Tammuz" },
+  { key: "av", label: "Av" },
+  { key: "elul", label: "Elul" },
+];
+
+/** "kislev-25" -> "25 Kislev". */
+export function formatHebrewDay(value: string): string {
+  const cut = value.lastIndexOf("-");
+  const month = value.slice(0, cut);
+  const label = HEBREW_MONTHS.find((m) => m.key === month)?.label.replace(/ \(.*\)$/, "") ?? month;
+  return `${value.slice(cut + 1)} ${label}`;
+}
+
+/** e.g. "25 Kislev – 2 Teves", or "14 Adar" for a single day. */
+export function formatHebrewRange([start, end]: [string, string]): string {
+  return start === end
+    ? formatHebrewDay(start)
+    : `${formatHebrewDay(start)} – ${formatHebrewDay(end)}`;
+}
 
 export interface Rule {
   id: string;
@@ -191,6 +246,8 @@ export interface Rule {
   /** [start, end] pairs of "YYYY-MM-DD" strings, inclusive on both ends. */
   date_ranges: [string, string][];
   day_conditions: DayConditionType[];
+  /** Yearly Hebrew-date ranges, e.g. [["kislev-25", "teves-2"]]. Missing on older rules. */
+  hebrew_date_ranges?: [string, string][];
   on_time: TimeSpec;
   off_time: TimeSpec;
   /** Whether the engine acts on each side - a rule can be on-only or off-only, but not neither. */
@@ -271,6 +328,11 @@ export interface Schedule {
   active_date_ranges: [string, string][];
   /** Manager-triggered pause, "YYYY-MM-DD" (paused through and including this date) or null. */
   override_until: string | null;
+  /**
+   * Per-device stagger: entity_id -> minutes added to every on/off time of
+   * every rule for that device. Missing/empty means no stagger.
+   */
+  entity_offsets?: Record<string, number>;
   /**
    * Whether the schedule can run today at all: its seasonal window (if any)
    * includes today, it isn't paused, and no operating mode is holding it

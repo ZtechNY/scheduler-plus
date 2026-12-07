@@ -1,9 +1,17 @@
 import { LitElement, css, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 
-import type { DayScheduleEvent, HomeAssistant, WeekScheduleDay } from "./api";
-import { fetchDaySchedule, fetchWeekSchedule } from "./api";
+import type { DayCalendar, DayScheduleEvent, HomeAssistant, WeekScheduleDay } from "./api";
+import {
+  clearOccurrenceEdit,
+  fetchDayScheduleWithCalendar,
+  fetchWeekSchedule,
+  formatApiError,
+  setOccurrenceEdit,
+} from "./api";
 import { formatAction } from "./format-action";
+import type { PrintLanguage } from "./print-sheet";
+import { PRINT_LANGUAGE_LABELS, buildPrintHtml } from "./print-sheet";
 import type { DeviceType } from "./types";
 import { describeOutdoorCondition } from "./types";
 
@@ -18,6 +26,42 @@ function localDateIso(date: Date): string {
 /** "YYYY-MM-DD" for the caller's local today. */
 function todayIso(): string {
   return localDateIso(new Date());
+}
+
+/** "HH:MM" (24h) for an ISO datetime, in local time - a time input's value. */
+function localTimeValue(iso: string): string {
+  const d = new Date(iso);
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+
+/** Local "YYYY-MM-DDTHH:MM" for a Date - the shape a one-day "move" takes. */
+function localDateTimeValue(d: Date): string {
+  return `${localDateIso(d)}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+
+/** Identifies one Day view row (an occurrence, split by device offset). */
+function eventKey(event: DayScheduleEvent): string {
+  return `${event.schedule_id}|${event.rule_id}|${event.date ?? ""}|${event.offset_minutes ?? 0}`;
+}
+
+const PRINT_LANGUAGE_STORAGE_KEY = "scheduler-plus-print-language";
+
+/** The saved print language; localStorage can throw where storage is blocked. */
+function loadPrintLanguage(): PrintLanguage {
+  try {
+    const saved = window.localStorage.getItem(PRINT_LANGUAGE_STORAGE_KEY);
+    return saved === "yi" || saved === "both" ? saved : "en";
+  } catch {
+    return "en";
+  }
+}
+
+function savePrintLanguage(lang: PrintLanguage): void {
+  try {
+    window.localStorage.setItem(PRINT_LANGUAGE_STORAGE_KEY, lang);
+  } catch {
+    // Not remembered between visits - printing still works.
+  }
 }
 
 /** Renders an ISO datetime's time portion, e.g. "6:00 AM". */
@@ -51,8 +95,11 @@ interface TimelineSegment {
   title: string;
 }
 
-/** Builds one event's horizontal-bar segment (or thin point-marker for an on-only/off-only event). */
-function segmentForEvent(event: DayScheduleEvent, dayIso: string): TimelineSegment {
+/**
+ * Builds one event's horizontal-bar segment (or thin point-marker for an
+ * on-only/off-only event); null for an occurrence skipped for the day.
+ */
+function segmentForEvent(event: DayScheduleEvent, dayIso: string): TimelineSegment | null {
   const label = `${event.schedule_name} · ${event.rule_name}`;
   if (event.on_at !== null && event.off_at !== null) {
     const left = dayPositionPct(event.on_at, dayIso);
@@ -70,16 +117,21 @@ function segmentForEvent(event: DayScheduleEvent, dayIso: string): TimelineSegme
       title: `${label} (on at ${formatTime(event.on_at)})`,
     };
   }
+  if (event.off_at === null) {
+    return null;
+  }
   return {
-    leftPct: dayPositionPct(event.off_at!, dayIso),
+    leftPct: dayPositionPct(event.off_at, dayIso),
     widthPct: 1,
-    title: `${label} (off at ${formatTime(event.off_at!)})`,
+    title: `${label} (off at ${formatTime(event.off_at)})`,
   };
 }
 
 /** One segment per event, for a day's combined bar - see segmentForEvent. */
 function timelineSegments(day: WeekScheduleDay): TimelineSegment[] {
-  return day.events.map((event) => segmentForEvent(event, day.date));
+  return day.events
+    .map((event) => segmentForEvent(event, day.date))
+    .filter((segment): segment is TimelineSegment => segment !== null);
 }
 
 /** Whether two [on_at, off_at) ISO-datetime windows overlap at all. */
@@ -143,10 +195,10 @@ function scheduleSwimlanes(events: DayScheduleEvent[], dayIso: string): Schedule
         DayScheduleEvent,
         ...DayScheduleEvent[],
       ];
-      const segments = scheduleEvents.map((event): TimelineSegment & { conflict: boolean } => ({
-        ...segmentForEvent(event, dayIso),
-        conflict: eventOverlapsOtherSchedule(event, events),
-      }));
+      const segments = scheduleEvents.flatMap((event): (TimelineSegment & { conflict: boolean })[] => {
+        const segment = segmentForEvent(event, dayIso);
+        return segment ? [{ ...segment, conflict: eventOverlapsOtherSchedule(event, events) }] : [];
+      });
       return { scheduleId, scheduleName, segments };
     })
     .sort((a, b) => a.scheduleName.localeCompare(b.scheduleName));
@@ -223,11 +275,30 @@ export class SchedulerPlusDayView extends LitElement {
 
   @state() private _weekDays: WeekScheduleDay[] = [];
 
+  @state() private _calendar?: DayCalendar;
+
+  /** The row whose "Change time" panel is open. */
+  @state() private _editingKey?: string;
+
+  @state() private _editOn = "";
+
+  @state() private _editOff = "";
+
+  /** The row with a one-day edit being saved. */
+  @state() private _busyKey?: string;
+
+  @state() private _editError?: { key: string; message: string };
+
+  @state() private _printLanguage: PrintLanguage = "en";
+
   @state() private _loading = false;
 
   @state() private _error?: string;
 
   public showDialog(): void {
+    this._printLanguage = loadPrintLanguage();
+    this._editingKey = undefined;
+    this._editError = undefined;
     this._viewMode = "day";
     this._date = todayIso();
     this._reportFilter = "all";
@@ -268,12 +339,13 @@ export class SchedulerPlusDayView extends LitElement {
     this._error = undefined;
     try {
       if (this._viewMode === "day") {
-        const events = await fetchDaySchedule(this.hass, this._date);
-        this._events = events.filter((event) => this._matchesFilters(event));
+        const result = await fetchDayScheduleWithCalendar(this.hass, this._date);
+        this._calendar = result.calendar;
+        this._events = result.events.filter((event) => this._matchesFilters(event));
       } else {
         const days = await fetchWeekSchedule(this.hass, this._date);
         this._weekDays = days.map((day) => ({
-          date: day.date,
+          ...day,
           events: day.events.filter((event) => this._matchesFilters(event)),
         }));
       }
@@ -298,6 +370,140 @@ export class SchedulerPlusDayView extends LitElement {
     this._reportFilter = (e.target as HTMLSelectElement).value as ReportFilter;
     void this._load();
   };
+
+  /** One-day edits can't be made for dates already over. */
+  private _canEdit(event: DayScheduleEvent): boolean {
+    if (!event.date) return false;
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    return event.date >= localDateIso(yesterday);
+  }
+
+  private async _runEdit(event: DayScheduleEvent, work: () => Promise<unknown>): Promise<void> {
+    const key = eventKey(event);
+    this._busyKey = key;
+    this._editError = undefined;
+    try {
+      await work();
+      this._editingKey = undefined;
+      await this._load();
+    } catch (err) {
+      this._editError = { key, message: formatApiError(err) };
+    } finally {
+      this._busyKey = undefined;
+    }
+  }
+
+  private _occurrenceKey(event: DayScheduleEvent) {
+    return { schedule_id: event.schedule_id, rule_id: event.rule_id, date: event.date! };
+  }
+
+  private _skipDay(event: DayScheduleEvent): void {
+    void this._runEdit(event, () =>
+      setOccurrenceEdit(this.hass, { ...this._occurrenceKey(event), side: "all", action: "skip" }),
+    );
+  }
+
+  /** Each press adds 30 minutes to the day's delay. */
+  private _delayDay(event: DayScheduleEvent): void {
+    const current = event.edits?.all?.action === "delay" ? (event.edits.all.minutes ?? 0) : 0;
+    void this._runEdit(event, () =>
+      setOccurrenceEdit(this.hass, {
+        ...this._occurrenceKey(event),
+        side: "all",
+        action: "delay",
+        minutes: current + 30,
+      }),
+    );
+  }
+
+  private _restoreDay(event: DayScheduleEvent): void {
+    void this._runEdit(event, () => clearOccurrenceEdit(this.hass, this._occurrenceKey(event)));
+  }
+
+  private _openChangeTime(event: DayScheduleEvent): void {
+    const key = eventKey(event);
+    if (this._editingKey === key) {
+      this._editingKey = undefined;
+      return;
+    }
+    const on = event.on_at ?? event.planned_on_at;
+    const off = event.off_at ?? event.planned_off_at;
+    this._editOn = on ? localTimeValue(on) : "";
+    this._editOff = off ? localTimeValue(off) : "";
+    this._editingKey = key;
+    this._editError = undefined;
+  }
+
+  /**
+   * Moves each changed side to its new time, for this day only. The time
+   * shown includes this row's device offset, but the edit moves the rule
+   * itself, so the offset is taken back off before sending. The side that
+   * would otherwise cross the other is sent first.
+   */
+  private _saveChangeTime(event: DayScheduleEvent): void {
+    const offset = event.offset_minutes ?? 0;
+    const target = (iso: string | null | undefined, value: string): Date | null => {
+      if (!iso || !value) return null;
+      const moved = new Date(`${localDateIso(new Date(iso))}T${value}`);
+      return localTimeValue(iso) === value ? null : moved;
+    };
+    const onIso = event.on_at ?? event.planned_on_at;
+    const offIso = event.off_at ?? event.planned_off_at;
+    const newOn = target(onIso, this._editOn);
+    const newOff = target(offIso, this._editOff);
+    const send = (side: "on" | "off", at: Date) =>
+      setOccurrenceEdit(this.hass, {
+        ...this._occurrenceKey(event),
+        side,
+        action: "move",
+        at: localDateTimeValue(new Date(at.getTime() - offset * 60_000)),
+      });
+    void this._runEdit(event, async () => {
+      const offFirst = newOn !== null && offIso !== null && offIso !== undefined && newOn >= new Date(offIso);
+      if (offFirst && newOff) await send("off", newOff);
+      if (newOn) await send("on", newOn);
+      if (!offFirst && newOff) await send("off", newOff);
+    });
+  }
+
+  private _handlePrintLanguageChange = (e: Event): void => {
+    this._printLanguage = (e.target as HTMLSelectElement).value as PrintLanguage;
+    savePrintLanguage(this._printLanguage);
+  };
+
+  /** Opens the current day or week as a printable page (respecting the filters). */
+  private _print = (): void => {
+    const days: WeekScheduleDay[] =
+      this._viewMode === "day"
+        ? [{ date: this._date, events: this._events, calendar: this._calendar }]
+        : this._weekDays;
+    const page = window.open("", "_blank");
+    if (!page) {
+      this._error = "Allow pop-ups for Home Assistant to print.";
+      return;
+    }
+    page.document.open();
+    page.document.write(buildPrintHtml(days, this._printLanguage, (id) => this._entityName(id)));
+    page.document.close();
+    page.focus();
+    page.setTimeout(() => page.print(), 250);
+  };
+
+  /** "26 Kislev 5787 · כ״ו כסלו · Chanuka" for a header. */
+  private _renderCalendarLine(calendar: DayCalendar | undefined) {
+    if (!calendar) return nothing;
+    const notes = [
+      ...calendar.holidays.map((h) => h.en),
+      ...(calendar.parsha ? [`Parshas ${calendar.parsha.en}`] : []),
+    ];
+    return html`
+      <div class="calendar-line">
+        <span>${calendar.hebrew_date.en}</span>
+        ${notes.length ? html`<span class="calendar-notes">${notes.join(" · ")}</span>` : nothing}
+      </div>
+    `;
+  }
 
   protected override render() {
     if (!this._open) {
@@ -353,11 +559,29 @@ export class SchedulerPlusDayView extends LitElement {
             </div>
           </div>
 
+          ${this._viewMode === "day" ? this._renderCalendarLine(this._calendar) : nothing}
+
           <div class="content">
             ${this._viewMode === "day" ? this._renderContent() : this._renderWeekContent()}
           </div>
 
           <div class="dialog-actions">
+            <select
+              class="native-select print-language"
+              aria-label="Print language"
+              .value=${this._printLanguage}
+              @change=${this._handlePrintLanguageChange}
+            >
+              ${(Object.keys(PRINT_LANGUAGE_LABELS) as PrintLanguage[]).map(
+                (lang) => html`<option value=${lang} ?selected=${lang === this._printLanguage}>
+                  ${PRINT_LANGUAGE_LABELS[lang]}
+                </option>`,
+              )}
+            </select>
+            <button type="button" class="btn" ?disabled=${this._loading} @click=${this._print}>
+              Print
+            </button>
+            <span class="spacer"></span>
             <button type="button" class="btn" @click=${this._closeDialog}>Close</button>
           </div>
         </div>
@@ -380,7 +604,11 @@ export class SchedulerPlusDayView extends LitElement {
       group,
       events: this._events
         .filter((event) => reportGroupFor(event.device_type) === group)
-        .sort((a, b) => (a.on_at ?? a.off_at ?? "").localeCompare(b.on_at ?? b.off_at ?? "")),
+        .sort((a, b) =>
+          (a.on_at ?? a.off_at ?? a.planned_on_at ?? "").localeCompare(
+            b.on_at ?? b.off_at ?? b.planned_on_at ?? "",
+          ),
+        ),
     })).filter((g) => g.events.length > 0);
 
     return html`
@@ -463,7 +691,9 @@ export class SchedulerPlusDayView extends LitElement {
     });
     const isToday = day.date === todayIso();
     const sorted = [...day.events].sort((a, b) =>
-      (a.on_at ?? a.off_at ?? "").localeCompare(b.on_at ?? b.off_at ?? ""),
+      (a.on_at ?? a.off_at ?? a.planned_on_at ?? "").localeCompare(
+        b.on_at ?? b.off_at ?? b.planned_on_at ?? "",
+      ),
     );
     const segments = timelineSegments(day);
     const now = new Date();
@@ -474,6 +704,7 @@ export class SchedulerPlusDayView extends LitElement {
           <span class=${isToday ? "today" : ""}>${label}</span>
           ${isToday ? html`<span class="today-badge">Today</span>` : nothing}
         </div>
+        ${this._renderCalendarLine(day.calendar)}
         <div class="day-timeline" title="12 AM to 12 AM">
           <span class="day-timeline-tick" style="left: 25%"></span>
           <span class="day-timeline-tick" style="left: 50%"></span>
@@ -505,18 +736,43 @@ export class SchedulerPlusDayView extends LitElement {
       event.off_at.slice(0, 10) !== event.on_at.slice(0, 10);
     const action = formatAction(event.device_type, event.action);
     const entities = summarizeEntityNames(event.entities.map((id) => this._entityName(id)));
+    const edits = event.edits ?? {};
+    const skippedDay = edits.all?.action === "skip";
+    const edited = Object.keys(edits).length > 0;
+    const key = eventKey(event);
+    const busy = this._busyKey === key;
+    const planned =
+      event.planned_on_at && event.planned_off_at
+        ? `${formatTime(event.planned_on_at)} → ${formatTime(event.planned_off_at)}`
+        : event.planned_on_at
+          ? `on at ${formatTime(event.planned_on_at)}`
+          : event.planned_off_at
+            ? `off at ${formatTime(event.planned_off_at)}`
+            : "";
     return html`
-      <li class="event">
+      <li class="event ${skippedDay ? "skipped" : ""}">
         <div class="event-top">
           <span class="event-time">
-            ${event.on_at !== null && event.off_at !== null
-              ? html`${formatTime(event.on_at)} → ${formatTime(event.off_at)}`
-              : event.on_at !== null
-                ? html`On at ${formatTime(event.on_at)}`
-                : html`Off at ${formatTime(event.off_at!)}`}
+            ${skippedDay || (event.on_at === null && event.off_at === null)
+              ? html`Skipped this day`
+              : event.on_at !== null && event.off_at !== null
+                ? html`${formatTime(event.on_at)} → ${formatTime(event.off_at)}`
+                : event.on_at !== null
+                  ? html`On at ${formatTime(event.on_at)}${event.off_enabled
+                      ? html` <span class="hint">· off skipped</span>`
+                      : nothing}`
+                  : html`Off at ${formatTime(event.off_at!)}${event.on_enabled
+                      ? html` <span class="hint">· on skipped</span>`
+                      : nothing}`}
           </span>
           ${overnight ? html`<span class="hint">next day</span>` : nothing}
+          ${event.offset_minutes
+            ? html`<span class="hint">${event.offset_minutes > 0 ? "+" : ""}${event.offset_minutes} min stagger</span>`
+            : nothing}
         </div>
+        ${edited && planned
+          ? html`<span class="edit-note">Changed for this day only · usually ${planned}</span>`
+          : nothing}
         <span class="event-name">${event.schedule_name} · ${event.rule_name}</span>
         ${action ? html`<span class="event-action">${action}</span>` : nothing}
         ${event.outdoor_condition
@@ -527,7 +783,87 @@ export class SchedulerPlusDayView extends LitElement {
             ? html` <span class="event-entities-more">+${entities.overflow} more</span>`
             : nothing}
         </span>
+        ${this._canEdit(event) ? this._renderEventActions(event, edited, skippedDay, busy) : nothing}
+        ${this._editError?.key === key
+          ? html`<span class="edit-error">${this._editError.message}</span>`
+          : nothing}
       </li>
+    `;
+  }
+
+  /** Skip / Delay 30 min / Change time / Restore - for this one day only. */
+  private _renderEventActions(
+    event: DayScheduleEvent,
+    edited: boolean,
+    skippedDay: boolean,
+    busy: boolean,
+  ) {
+    const editing = this._editingKey === eventKey(event);
+    const canMove = !event.time_plan;
+    return html`
+      <div class="event-actions">
+        ${skippedDay
+          ? nothing
+          : html`
+              <button type="button" class="chip-btn" ?disabled=${busy} @click=${() => this._skipDay(event)}>
+                Skip this day
+              </button>
+              <button type="button" class="chip-btn" ?disabled=${busy} @click=${() => this._delayDay(event)}>
+                Delay 30 min
+              </button>
+              ${canMove
+                ? html`<button
+                    type="button"
+                    class="chip-btn ${editing ? "active" : ""}"
+                    ?disabled=${busy}
+                    @click=${() => this._openChangeTime(event)}
+                  >
+                    Change time
+                  </button>`
+                : nothing}
+            `}
+        ${edited
+          ? html`<button type="button" class="chip-btn" ?disabled=${busy} @click=${() => this._restoreDay(event)}>
+              Restore
+            </button>`
+          : nothing}
+      </div>
+      ${editing
+        ? html`
+            <div class="change-time">
+              ${event.on_enabled !== false
+                ? html`<label>
+                    On
+                    <input
+                      type="time"
+                      class="native-input"
+                      .value=${this._editOn}
+                      @input=${(e: Event) => {
+                        this._editOn = (e.target as HTMLInputElement).value;
+                      }}
+                    />
+                  </label>`
+                : nothing}
+              ${event.off_enabled !== false
+                ? html`<label>
+                    Off
+                    <input
+                      type="time"
+                      class="native-input"
+                      .value=${this._editOff}
+                      @input=${(e: Event) => {
+                        this._editOff = (e.target as HTMLInputElement).value;
+                      }}
+                    />
+                  </label>`
+                : nothing}
+              <button type="button" class="btn" ?disabled=${busy} @click=${() => this._saveChangeTime(event)}>
+                Save for this day
+              </button>
+              <span class="hint">Only this day changes; the rule stays as it is.</span>
+            </div>
+          `
+        : nothing}
     `;
   }
 
@@ -752,9 +1088,76 @@ export class SchedulerPlusDayView extends LitElement {
       font-size: 0.85em;
       color: var(--secondary-text-color);
     }
+    .calendar-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      font-size: 0.85em;
+      color: var(--secondary-text-color);
+      margin: -6px 0 6px;
+    }
+    .calendar-notes {
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+    .event.skipped .event-time {
+      color: var(--secondary-text-color);
+      text-decoration: line-through;
+    }
+    .edit-note {
+      font-size: 0.8em;
+      color: var(--warning-color, #b26a00);
+    }
+    .edit-error {
+      font-size: 0.8em;
+      color: var(--error-color);
+    }
+    .event-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .chip-btn {
+      font: inherit;
+      font-size: 0.78em;
+      color: var(--primary-color);
+      background: transparent;
+      border: 1px solid var(--divider-color);
+      border-radius: 14px;
+      padding: 3px 10px;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      border-color: var(--primary-color);
+    }
+    .chip-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    .change-time {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.85em;
+    }
+    .change-time label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .spacer {
+      flex: 1;
+    }
+    .print-language {
+      padding: 6px;
+    }
     .dialog-actions {
       display: flex;
       justify-content: flex-end;
+      align-items: center;
       gap: 8px;
       padding-top: 8px;
       border-top: 1px solid var(--divider-color);

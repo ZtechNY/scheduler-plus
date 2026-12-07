@@ -130,6 +130,7 @@ export interface ScheduleInput {
   active_date_mode?: RuleDateMode;
   active_date_ranges?: [string, string][];
   override_until?: string | null;
+  entity_offsets?: Record<string, number>;
 }
 
 /**
@@ -150,6 +151,7 @@ export function toScheduleInput(schedule: Schedule): ScheduleInput {
     active_date_mode: schedule.active_date_mode,
     active_date_ranges: schedule.active_date_ranges,
     override_until: schedule.override_until,
+    entity_offsets: schedule.entity_offsets ?? {},
   };
 }
 
@@ -238,7 +240,21 @@ export async function updatePreferences(
   });
 }
 
-/** One rule's on/off occurrence on a specific date, for the read-only Day view report. */
+export type OccurrenceSide = "on" | "off" | "all";
+
+/** A one-day change to a single rule occurrence - see set_occurrence_edit in websocket.py. */
+export interface OccurrenceEdit {
+  schedule_id: string;
+  rule_id: string;
+  date: string;
+  side: OccurrenceSide;
+  action: "skip" | "delay" | "move";
+  minutes?: number;
+  /** Local "YYYY-MM-DDTHH:MM" for a move. */
+  at?: string;
+}
+
+/** One rule's on/off occurrence on a specific date, for the Day view report. */
 export interface DayScheduleEvent {
   schedule_id: string;
   schedule_name: string;
@@ -246,11 +262,70 @@ export interface DayScheduleEvent {
   entities: string[];
   rule_id: string;
   rule_name: string;
+  /** The occurrence's own date - the key for one-day edits. */
+  date?: string;
   action: Action;
   off_action?: Action | null;
   outdoor_condition?: OutdoorCondition | null;
+  /** When each side actually runs: null if disabled, skipped, or taken over by a mode. */
   on_at: string | null;
   off_at: string | null;
+  on_enabled?: boolean;
+  off_enabled?: boolean;
+  /** The rule's own times, before any one-day edit (per-device offset included). */
+  planned_on_at?: string | null;
+  planned_off_at?: string | null;
+  offset_minutes?: number;
+  /** Time plan rules can only be skipped or delayed for the whole day. */
+  time_plan?: boolean;
+  edits?: Partial<Record<OccurrenceSide, OccurrenceEdit>>;
+}
+
+/** A Hebrew-calendar label in English and Hebrew. */
+export interface CalendarLabel {
+  en: string;
+  he: string;
+}
+
+/** Hebrew date, holidays and (on Shabbos) parsha for one civil date. */
+export interface DayCalendar {
+  hebrew_date: CalendarLabel;
+  holidays: CalendarLabel[];
+  parsha: CalendarLabel | null;
+}
+
+export async function fetchDayScheduleWithCalendar(
+  hass: HomeAssistant,
+  date: string,
+): Promise<{ events: DayScheduleEvent[]; calendar?: DayCalendar }> {
+  return hass.callWS<{ events: DayScheduleEvent[]; calendar?: DayCalendar }>({
+    type: `${DOMAIN}/get_day_schedule`,
+    date,
+  });
+}
+
+export function setOccurrenceEdit(
+  hass: HomeAssistant,
+  edit: Omit<OccurrenceEdit, "schedule_id" | "rule_id" | "date"> & {
+    schedule_id: string;
+    rule_id: string;
+    date: string;
+  },
+) {
+  return hass.callWS<{ occurrence_edits: OccurrenceEdit[] }>({
+    type: `${DOMAIN}/set_occurrence_edit`,
+    ...edit,
+  });
+}
+
+export function clearOccurrenceEdit(
+  hass: HomeAssistant,
+  key: { schedule_id: string; rule_id: string; date: string; side?: OccurrenceSide },
+) {
+  return hass.callWS<{ occurrence_edits: OccurrenceEdit[] }>({
+    type: `${DOMAIN}/clear_occurrence_edit`,
+    ...key,
+  });
 }
 
 export async function fetchDaySchedule(
@@ -270,6 +345,7 @@ export async function fetchDaySchedule(
 export interface WeekScheduleDay {
   date: string;
   events: DayScheduleEvent[];
+  calendar?: DayCalendar;
 }
 
 export async function fetchWeekSchedule(

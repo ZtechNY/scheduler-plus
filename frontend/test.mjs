@@ -1,22 +1,24 @@
 import * as esbuild from "esbuild";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const tempDir = mkdtempSync(join(tmpdir(), "scheduler-plus-test-"));
-const outFile = join(tempDir, "modes-helpers.test.mjs");
+const testFiles = readdirSync("tests").filter((name) => name.endsWith(".test.ts"));
+const outFiles = testFiles.map((name) => join(tempDir, name.replace(/\.ts$/, ".mjs")));
 
 try {
   await esbuild.build({
-    entryPoints: ["tests/modes-helpers.test.ts"],
+    entryPoints: testFiles.map((name) => `tests/${name}`),
     bundle: true,
     platform: "node",
     format: "esm",
     target: "node20",
-    outfile: outFile,
+    outdir: tempDir,
+    outExtension: { ".js": ".mjs" },
   });
-  const result = spawnSync(process.execPath, ["--test", outFile], {
+  const result = spawnSync(process.execPath, ["--test", ...outFiles], {
     stdio: "inherit",
   });
   process.exitCode = result.status ?? 1;

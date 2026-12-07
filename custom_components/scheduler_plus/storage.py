@@ -33,6 +33,11 @@ class SchedulerPlusStoreData(TypedDict):
     `templates` holds reusable, entity-agnostic ScheduleTemplate payloads
     (see models.py) - kept separate from `schedules` since a template is
     never itself scheduled/dispatched.
+
+    `occurrence_edits` holds one-day changes to a single rule occurrence
+    (skip it, delay it, or move one side) - see SchedulerEngine.
+    occurrence_edits. Kept apart from `schedules` so the schedule editor,
+    which always resends a whole schedule, can never overwrite them.
     """
 
     modes: list[dict[str, Any]]
@@ -40,6 +45,7 @@ class SchedulerPlusStoreData(TypedDict):
     schedules: list[dict[str, Any]]
     user_preferences: dict[str, dict[str, Any]]
     templates: list[dict[str, Any]]
+    occurrence_edits: list[dict[str, Any]]
 
 
 def _default_data() -> SchedulerPlusStoreData:
@@ -50,6 +56,7 @@ def _default_data() -> SchedulerPlusStoreData:
         "user_preferences": {},
         "templates": [],
         "modes": [],
+        "occurrence_edits": [],
     }
 
 
@@ -75,6 +82,7 @@ class SchedulerPlusStore:
         data.setdefault("user_preferences", {})
         data.setdefault("templates", [])
         data.setdefault("modes", [])
+        data.setdefault("occurrence_edits", [])
         return data
 
     async def async_save(self, data: SchedulerPlusStoreData) -> None:

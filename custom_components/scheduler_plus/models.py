@@ -14,7 +14,7 @@ scheduling engine never has to know about lights, climate, or YidCal.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from enum import StrEnum
 from typing import Any
 
@@ -115,6 +115,10 @@ class Rule:
     dates: frozenset[str] = field(default_factory=frozenset)
     date_ranges: frozenset[tuple[str, str]] = field(default_factory=frozenset)
     day_conditions: frozenset[DayConditionType] = field(default_factory=frozenset)
+    # Yearly Hebrew-calendar ranges, e.g. ("kislev-25", "teves-2") - see
+    # day_conditions/hebrew_calendar.py for the "<month>-<day>" format. A
+    # single day is a range whose start and end are the same.
+    hebrew_date_ranges: frozenset[tuple[str, str]] = field(default_factory=frozenset)
     on_time: TimeSpec
     off_time: TimeSpec
     on_enabled: bool = True
@@ -153,6 +157,7 @@ class Rule:
             "dates": sorted(self.dates),
             "date_ranges": sorted([list(r) for r in self.date_ranges]),
             "day_conditions": sorted(cond.value for cond in self.day_conditions),
+            "hebrew_date_ranges": sorted([list(r) for r in self.hebrew_date_ranges]),
             "on_time": self.on_time.to_dict(),
             "off_time": self.off_time.to_dict(),
             "on_enabled": self.on_enabled,
@@ -199,6 +204,9 @@ class Rule:
             day_conditions=frozenset(
                 DayConditionType(cond) for cond in data.get("day_conditions", [])
             ),
+            hebrew_date_ranges=frozenset(
+                (start, end) for start, end in data.get("hebrew_date_ranges", [])
+            ),
             on_time=TimeSpec.from_dict(data["on_time"]),
             off_time=TimeSpec.from_dict(data["off_time"]),
             on_enabled=bool(data.get("on_enabled", True)),
@@ -238,6 +246,11 @@ class Schedule:
     regardless of `enabled`/`active_date_mode`, auto-reverting once that
     date has passed. Date-granularity (not datetime) so it piggybacks on
     the engine's existing midnight rescan instead of needing its own timer.
+
+    `entity_offsets` staggers devices within one schedule: entity_id ->
+    minutes added to every on/off time of every rule for that entity (e.g.
+    a second unit on a shared breaker starting 5 minutes after the first).
+    Entities not listed run at the rule's own times.
     """
 
     id: str
@@ -249,6 +262,11 @@ class Schedule:
     active_date_mode: RuleDateMode = RuleDateMode.ALWAYS
     active_date_ranges: frozenset[tuple[str, str]] = field(default_factory=frozenset)
     override_until: str | None = None
+    entity_offsets: dict[str, int] = field(default_factory=dict)
+
+    def offset_for(self, entity_id: str) -> timedelta:
+        """How far `entity_id`'s events are shifted from the rule's own times."""
+        return timedelta(minutes=self.entity_offsets.get(entity_id, 0))
 
     def is_active_on(self, reference_date: date) -> bool:
         """Whether this schedule's seasonal active window includes `reference_date`.
@@ -286,6 +304,7 @@ class Schedule:
             "active_date_mode": self.active_date_mode.value,
             "active_date_ranges": sorted([list(r) for r in self.active_date_ranges]),
             "override_until": self.override_until,
+            "entity_offsets": dict(self.entity_offsets),
         }
 
     @classmethod
@@ -311,6 +330,10 @@ class Schedule:
                 (start, end) for start, end in data.get("active_date_ranges", [])
             ),
             override_until=data.get("override_until"),
+            entity_offsets={
+                str(entity_id): int(minutes)
+                for entity_id, minutes in (data.get("entity_offsets") or {}).items()
+            },
         )
 
 

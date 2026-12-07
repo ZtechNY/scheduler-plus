@@ -19,6 +19,7 @@ import type { SchedulerPlusTemplateEditor } from "./template-editor-dialog";
 import type { DeviceType, RuleDateMode, Schedule, TimePlanPeriod, TimeSpec, YidcalZmanType } from "./types";
 import {
   DAY_CONDITION_LABELS,
+  formatHebrewRange,
   DEVICE_TYPES,
   DEVICE_TYPE_DOMAINS,
   DEVICE_TYPE_LABELS,
@@ -123,6 +124,11 @@ export class SchedulerPlusScheduleEditor extends LitElement {
 
   @state() private _rules: RuleInput[] = [];
 
+  /** Per-device stagger in minutes - see Schedule.entity_offsets. */
+  @state() private _entityOffsets: Record<string, number> = {};
+
+  @state() private _showStagger = false;
+
   private _draggedRuleIndex: number | null = null;
 
   @state() private _dropTargetIndex: number | null = null;
@@ -158,6 +164,8 @@ export class SchedulerPlusScheduleEditor extends LitElement {
     this._deviceType = schedule?.device_type ?? "light_switch";
     this._enabled = schedule?.enabled ?? true;
     this._entities = schedule ? [...schedule.entities] : [];
+    this._entityOffsets = { ...(schedule?.entity_offsets ?? {}) };
+    this._showStagger = Object.keys(this._entityOffsets).length > 0;
     this._rules = schedule ? schedule.rules.map((rule) => ({ ...rule })) : [];
     this._activeDateMode = schedule?.active_date_mode ?? "always";
     this._activeDateRanges = schedule?.active_date_ranges ? [...schedule.active_date_ranges] : [];
@@ -183,6 +191,8 @@ export class SchedulerPlusScheduleEditor extends LitElement {
     this._deviceType = schedule.device_type;
     this._enabled = schedule.enabled;
     this._entities = [...schedule.entities];
+    this._entityOffsets = { ...(schedule.entity_offsets ?? {}) };
+    this._showStagger = Object.keys(this._entityOffsets).length > 0;
     this._rules = schedule.rules.map((rule) => {
       const { id: _id, ...rest } = rule;
       return { ...rest };
@@ -213,6 +223,7 @@ export class SchedulerPlusScheduleEditor extends LitElement {
     this._deviceType = template.device_type;
     this._enabled = true;
     this._entities = [];
+    this._entityOffsets = {};
     this._rules = template.rules.map((rule) => {
       const { id: _id, ...rest } = rule;
       return { ...rest };
@@ -239,6 +250,7 @@ export class SchedulerPlusScheduleEditor extends LitElement {
     // vs hvac_mode/target_temperature) would no longer make sense either -
     // neither can carry over.
     this._entities = [];
+    this._entityOffsets = {};
     this._rules = [];
   };
 
@@ -336,6 +348,11 @@ export class SchedulerPlusScheduleEditor extends LitElement {
       entities: this._entities,
       enabled: this._enabled,
       rules: this._rules,
+      entity_offsets: Object.fromEntries(
+        Object.entries(this._entityOffsets).filter(
+          ([entityId, minutes]) => minutes !== 0 && this._entities.includes(entityId),
+        ),
+      ),
       active_date_mode: this._activeDateMode,
       active_date_ranges: this._activeDateRanges,
       // Not editable from this dialog (see override-dialog.ts) - carried
@@ -511,6 +528,7 @@ export class SchedulerPlusScheduleEditor extends LitElement {
               this._entities = e.detail.value;
             }}
           ></scheduler-plus-entity-multi-picker>
+          ${this._entities.length > 1 ? this._renderStagger() : nothing}
 
           <div class="rules-header">
             <label class="field-label">Rules</label>
@@ -650,6 +668,73 @@ export class SchedulerPlusScheduleEditor extends LitElement {
     `;
   }
 
+  private _entityName(entityId: string): string {
+    const name = this.hass.states[entityId]?.attributes.friendly_name;
+    return typeof name === "string" ? name : entityId;
+  }
+
+  /**
+   * "Stagger devices": a per-device minute offset, so devices on a shared
+   * breaker (or a row of lights) turn on one after another from a single
+   * schedule instead of needing a duplicate schedule per device.
+   */
+  private _renderStagger() {
+    const staggered = this._entities.filter((id) => this._entityOffsets[id]);
+    return html`
+      <details
+        class="stagger"
+        ?open=${this._showStagger}
+        @toggle=${(e: Event) => {
+          this._showStagger = (e.target as HTMLDetailsElement).open;
+        }}
+      >
+        <summary>
+          Stagger devices${staggered.length > 0 ? html` <span class="hint">(${staggered.length} delayed)</span>` : nothing}
+        </summary>
+        <span class="hint">
+          Shift a device's on and off times by a few minutes - e.g. start the
+          second unit on a shared breaker 5 minutes after the first. Use a
+          negative number for earlier.
+        </span>
+        <div class="stagger-rows">
+          ${this._entities.map(
+            (entityId) => html`
+              <label class="stagger-row">
+                <span class="stagger-name" title=${entityId}>${this._entityName(entityId)}</span>
+                <input
+                  type="number"
+                  class="native-input stagger-input"
+                  min="-240"
+                  max="240"
+                  step="1"
+                  .value=${String(this._entityOffsets[entityId] ?? 0)}
+                  @change=${(e: Event) => {
+                    const raw = Math.round(Number((e.target as HTMLInputElement).value) || 0);
+                    const minutes = Math.max(-240, Math.min(240, raw));
+                    (e.target as HTMLInputElement).value = String(minutes);
+                    this._entityOffsets = { ...this._entityOffsets, [entityId]: minutes };
+                  }}
+                />
+                <span class="hint">min</span>
+              </label>
+            `,
+          )}
+        </div>
+        <button
+          type="button"
+          class="btn"
+          @click=${() => {
+            this._entityOffsets = Object.fromEntries(
+              this._entities.map((id, i) => [id, i * 5]),
+            );
+          }}
+        >
+          Stagger every 5 min
+        </button>
+      </details>
+    `;
+  }
+
   private _renderRule(rule: RuleInput, index: number) {
     const days = [...rule.days]
       .sort((a, b) => WEEKDAYS.indexOf(a) - WEEKDAYS.indexOf(b))
@@ -662,6 +747,7 @@ export class SchedulerPlusScheduleEditor extends LitElement {
       ...(rule.date_ranges.length > 0
         ? [`${rule.date_ranges.length} range${rule.date_ranges.length === 1 ? "" : "s"}`]
         : []),
+      ...(rule.hebrew_date_ranges ?? []).map((range) => formatHebrewRange(range)),
       ...rule.day_conditions.map((condition) => DAY_CONDITION_LABELS[condition]),
     ];
     const dateNote =
@@ -807,6 +893,43 @@ export class SchedulerPlusScheduleEditor extends LitElement {
       border: 1px solid var(--divider-color);
       border-radius: 4px;
       padding: 8px;
+    }
+    .stagger {
+      border: 1px solid var(--divider-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stagger summary {
+      cursor: pointer;
+      color: var(--primary-text-color);
+      font-weight: 500;
+    }
+    .stagger[open] summary {
+      margin-bottom: 8px;
+    }
+    .stagger-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .stagger-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stagger-name {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .stagger-input {
+      width: 5em;
     }
     .rules-header {
       display: flex;

@@ -46,9 +46,11 @@ from .modes import (
     schedule_allowed,
     window_suppresses_timestamp,
 )
-from .const import DOMAIN, DeviceType, EVENT_RULE_TRIGGERED
+from .const import DOMAIN, DayConditionType, DeviceType, EVENT_RULE_TRIGGERED
 from .coordinator import SchedulerPlusCoordinator
 from .day_conditions import DEFAULT_DAY_CONDITIONS, DayConditionRegistry
+from .day_conditions.hebrew_dates import day_kinds, in_hebrew_ranges
+from .day_conditions.hebrew_days import hebrew_day_for
 from .device_handlers import (
     DEFAULT_DEVICE_HANDLERS,
     DeviceHandler,
@@ -80,6 +82,20 @@ _WEEKDAY_BY_ISO_INDEX: tuple[Weekday, ...] = (
 # for overlaps with other schedules - a bounded preview, not an unbounded
 # scan; see async_find_conflicts' own docstring for what this misses.
 _DEFAULT_CONFLICT_LOOKAHEAD_DAYS = 14
+
+# How far ahead async_get_next_event looks for an INCLUDE rule's Hebrew
+# dates or minor holidays, and how many candidate dates it collects.
+_HEBREW_LOOKAHEAD_DAYS = 400
+_HEBREW_MAX_CANDIDATES = 16
+_HEBREW_DAY_KINDS = frozenset(
+    {
+        DayConditionType.ROSH_CHODESH,
+        DayConditionType.CHANUKAH,
+        DayConditionType.CHOL_HAMOED,
+        DayConditionType.PURIM,
+        DayConditionType.FAST_DAY,
+    }
+)
 
 # Cap on how many days of an INCLUDE rule's date_range get checked at once
 # (see _dates_in_range, used by both _candidate_dates and
@@ -160,6 +176,46 @@ class _DueEvent:
     action_override: dict[str, Any] | None = None
 
 
+@dataclass(slots=True, kw_only=True, frozen=True)
+class Occurrence:
+    """A rule's occurrence on one date, with that date's one-day edits applied.
+
+    `on_at`/`off_at` are the rule's own times, as _async_resolve_occurrence
+    returns them. `on_when`/`off_when` are when each side actually runs -
+    moved or delayed by a one-day edit - or None if that side is skipped
+    or disabled. `edits` maps side ("on", "off", "all") to the edit used.
+    """
+
+    on_at: datetime
+    off_at: datetime
+    on_when: datetime | None
+    off_when: datetime | None
+    edits: dict[str, dict[str, Any]]
+
+
+def apply_edit(when: datetime, edit: dict[str, Any] | None) -> datetime | None:
+    """Where a one-day edit puts an event planned for `when`; None if skipped.
+
+    "delay" adds minutes (negative is earlier); "move" names the new local
+    time as "YYYY-MM-DDTHH:MM".
+    """
+    if edit is None:
+        return when
+    action = edit.get("action")
+    if action == "skip":
+        return None
+    if action == "delay":
+        return when + timedelta(minutes=int(edit.get("minutes", 0)))
+    if action == "move":
+        moved = dt_util.parse_datetime(str(edit.get("at", "")))
+        if moved is None:
+            return when
+        if moved.tzinfo is None:
+            moved = moved.replace(tzinfo=dt_util.DEFAULT_TIME_ZONE)
+        return moved
+    return when
+
+
 def _period_window(
     period: Any, reference_date: date
 ) -> tuple[datetime, datetime] | None:
@@ -179,6 +235,24 @@ def _period_window(
     if end_at <= start_at:
         end_at += timedelta(days=1)
     return (start_at, end_at)
+
+
+def _fingerprint(schedule: Schedule, rule: Rule) -> str:
+    """A digest of everything that decides when `rule` acts on which entity.
+
+    Fields added after v0.6.7 are left out while empty, so upgrading
+    doesn't change an existing rule's fingerprint - a change makes the
+    next refresh forget the rule's sent events and send its latest again.
+    """
+    rule_data = rule.to_dict()
+    if not rule_data.get("hebrew_date_ranges"):
+        rule_data.pop("hebrew_date_ranges", None)
+    parts: list[Any] = [rule_data, schedule.entities]
+    if schedule.entity_offsets:
+        parts.append(schedule.entity_offsets)
+    return hashlib.sha256(
+        json.dumps(parts, sort_keys=True, default=str).encode()
+    ).hexdigest()
 
 
 def _is_window_rule(rule: Rule) -> bool:
@@ -492,41 +566,123 @@ class SchedulerEngine:
                     continue
                 candidates: list[tuple[datetime, str]] = []
                 if rule.time_plan and rule.time_plan.get("enabled"):
-                    transitions = await self._async_resolve_time_plan(
-                        rule, reference_date
-                    )
-                    if transitions is None:
+                    plan = await self._async_time_plan_for(schedule, rule, reference_date)
+                    if plan is None:
                         continue
-                    candidates.extend(transitions)
+                    candidates.extend(plan[1])
                 else:
-                    occurrence = await self._async_resolve_occurrence(
-                        rule, reference_date
+                    occurrence = await self.async_resolve_edited(
+                        schedule, rule, reference_date
                     )
                     if occurrence is None:
                         continue
-                    on_at, off_at = occurrence
-                    if rule.on_enabled:
-                        candidates.append((on_at, "on"))
-                    if rule.off_enabled:
-                        candidates.append((off_at, "off"))
+                    if occurrence.on_when is not None:
+                        candidates.append((occurrence.on_when, "on"))
+                    if occurrence.off_when is not None:
+                        candidates.append((occurrence.off_when, "off"))
+                if not candidates:
+                    continue
                 override_ids, override_windows = await self.async_override_windows(
                     [reference_date]
                 )
                 check_override = bool(override_windows) and schedule.id not in override_ids
-                for when, label in candidates:
-                    if when <= now:
-                        continue
-                    if check_override and all(
-                        window_suppresses_timestamp(
-                            override_windows, eid, dt_util.as_utc(when)
-                        )
-                        for eid in schedule.entities
-                    ):
-                        continue
-                    if soonest is None or when < soonest[0]:
-                        soonest = (when, label)
+                for planned, label in candidates:
+                    for entity_id in schedule.entities:
+                        when = planned + schedule.offset_for(entity_id)
+                        if when <= now:
+                            continue
+                        if check_override and window_suppresses_timestamp(
+                            override_windows, entity_id, dt_util.as_utc(when)
+                        ):
+                            continue
+                        if soonest is None or when < soonest[0]:
+                            soonest = (when, label)
 
         return soonest
+
+    def occurrence_edits(
+        self, schedule_id: str, rule_id: str, day: date
+    ) -> dict[str, dict[str, Any]]:
+        """One-day edits for a rule's occurrence on `day`, keyed by side.
+
+        Stored apart from the schedule (coordinator.data["occurrence_edits"])
+        so adding one never counts as editing the rule - see _fingerprint.
+        """
+        key = day.isoformat()
+        return {
+            edit["side"]: edit
+            for edit in self._coordinator.data.get("occurrence_edits") or []
+            if edit.get("schedule_id") == schedule_id
+            and edit.get("rule_id") == rule_id
+            and edit.get("date") == key
+        }
+
+    def _whole_day_edit(
+        self, schedule_id: str, rule_id: str, day: date
+    ) -> tuple[bool, timedelta]:
+        """(skipped, shift) for a whole occurrence: its "all" edit, if any."""
+        edit = self.occurrence_edits(schedule_id, rule_id, day).get("all")
+        if edit is None:
+            return False, timedelta()
+        if edit.get("action") == "skip":
+            return True, timedelta()
+        if edit.get("action") == "delay":
+            return False, timedelta(minutes=int(edit.get("minutes", 0)))
+        return False, timedelta()
+
+    async def async_resolve_edited(
+        self, schedule: Schedule, rule: Rule, day: date
+    ) -> Occurrence | None:
+        """Resolve `rule` on `day` and apply that day's one-day edits.
+
+        None when the rule doesn't run that day at all. A Time plan rule is
+        not resolved here - see _async_resolve_time_plan.
+        """
+        occurrence = await self._async_resolve_occurrence(rule, day)
+        if occurrence is None:
+            return None
+        on_at, off_at = occurrence
+        edits = self.occurrence_edits(schedule.id, rule.id, day)
+        whole = edits.get("all")
+        if whole is not None:
+            return Occurrence(
+                on_at=on_at,
+                off_at=off_at,
+                on_when=apply_edit(on_at, whole) if rule.on_enabled else None,
+                off_when=apply_edit(off_at, whole) if rule.off_enabled else None,
+                edits=edits,
+            )
+        return Occurrence(
+            on_at=on_at,
+            off_at=off_at,
+            on_when=apply_edit(on_at, edits.get("on")) if rule.on_enabled else None,
+            off_when=apply_edit(off_at, edits.get("off")) if rule.off_enabled else None,
+            edits=edits,
+        )
+
+    async def _async_time_plan_for(
+        self, schedule: Schedule, rule: Rule, day: date
+    ) -> tuple[
+        list[tuple[datetime, datetime]], list[tuple[datetime, str]], timedelta
+    ] | None:
+        """A Time plan's (windows, transitions, shift) on `day`, after a whole-day edit.
+
+        `shift` is how far a whole-day delay moved it (already applied to
+        the windows and transitions). None if the plan doesn't run that day
+        or the day is skipped.
+        """
+        skipped, shift = self._whole_day_edit(schedule.id, rule.id, day)
+        if skipped:
+            return None
+        windows = await self._async_resolve_time_plan_windows(rule, day)
+        transitions = await self._async_resolve_time_plan(rule, day)
+        if not windows or not transitions:
+            return None
+        return (
+            [(start + shift, end + shift) for start, end in windows],
+            [(when + shift, action) for when, action in transitions],
+            shift,
+        )
 
     def mode_allows(self, schedule_id: str, day: date) -> bool:
         """Whether modes allow an occurrence starting on this date."""
@@ -581,26 +737,28 @@ class SchedulerEngine:
                         continue
                     intervals: list[tuple[datetime, datetime]] = []
                     if rule.time_plan and rule.time_plan.get("enabled") and rule.time_plan.get("periods"):
-                        tp_windows = await self._async_resolve_time_plan_windows(rule, day)
-                        for start_at, end_at in tp_windows or []:
+                        plan = await self._async_time_plan_for(schedule, rule, day)
+                        for start_at, end_at in plan[0] if plan else []:
                             intervals.append((dt_util.as_utc(start_at), dt_util.as_utc(end_at)))
                     else:
-                        occ = await self._async_resolve_occurrence(rule, day)
+                        occ = await self.async_resolve_edited(schedule, rule, day)
                         if occ is None:
                             continue
-                        on_at, off_at = occ
-                        on_utc = dt_util.as_utc(on_at)
-                        off_utc = dt_util.as_utc(off_at)
-                        if rule.on_enabled and rule.off_enabled and off_utc > on_utc:
+                        on_utc = dt_util.as_utc(occ.on_when) if occ.on_when else None
+                        off_utc = dt_util.as_utc(occ.off_when) if occ.off_when else None
+                        if on_utc and off_utc and off_utc > on_utc:
                             intervals.append((on_utc, off_utc))
                         else:
-                            if rule.on_enabled:
+                            if on_utc:
                                 intervals.append((on_utc, on_utc))
-                            if rule.off_enabled:
+                            if off_utc:
                                 intervals.append((off_utc, off_utc))
                     if intervals:
                         for eid in schedule.entities:
-                            windows_by_entity.setdefault(eid, []).extend(intervals)
+                            offset = schedule.offset_for(eid)
+                            windows_by_entity.setdefault(eid, []).extend(
+                                (start + offset, end + offset) for start, end in intervals
+                            )
         return all_owner_ids, windows_by_entity
 
     def pending_override_revert_at(self, entity_ids: Sequence[str]) -> datetime | None:
@@ -632,8 +790,27 @@ class SchedulerEngine:
         occurrences, not an overnight rule's bookkeeping window.
 
         on_at/off_at are None when the corresponding side is disabled
-        (rule.on_enabled/off_enabled) - an on-only or off-only rule only
-        ever reports the side it actually acts on.
+        (rule.on_enabled/off_enabled) or skipped for the day - an on-only
+        or off-only rule only ever reports the side it actually acts on.
+        Times include that day's one-day edits but not per-entity offsets;
+        see async_get_day_occurrences for both, and for skipped sides.
+        """
+        return [
+            (rule, occurrence.on_when, occurrence.off_when)
+            for rule, occurrence in await self.async_get_day_occurrences(
+                schedule, reference_date
+            )
+            if occurrence.on_when is not None or occurrence.off_when is not None
+        ]
+
+    async def async_get_day_occurrences(
+        self, schedule: Schedule, reference_date: date
+    ) -> list[tuple[Rule, Occurrence]]:
+        """Every enabled rule's occurrences on `reference_date`, edits applied.
+
+        Unlike async_get_day_events this keeps occurrences whose sides are
+        all skipped, so a Day view can offer to restore them. A Time plan
+        contributes one Occurrence per period.
         """
         if (
             not schedule.enabled
@@ -643,7 +820,7 @@ class SchedulerEngine:
         ):
             return []
 
-        events: list[tuple[Rule, datetime | None, datetime | None]] = []
+        occurrences: list[tuple[Rule, Occurrence]] = []
         for rule in schedule.rules:
             if not rule.enabled:
                 continue
@@ -653,26 +830,32 @@ class SchedulerEngine:
                 windows = await self._async_resolve_time_plan_windows(
                     rule, reference_date
                 )
+                skipped, shift = self._whole_day_edit(
+                    schedule.id, rule.id, reference_date
+                )
+                edits = self.occurrence_edits(schedule.id, rule.id, reference_date)
                 for on_at, off_at in windows or []:
-                    events.append(
+                    occurrences.append(
                         (
                             rule,
-                            on_at if rule.on_enabled else None,
-                            off_at if rule.off_enabled else None,
+                            Occurrence(
+                                on_at=on_at,
+                                off_at=off_at,
+                                on_when=None
+                                if skipped or not rule.on_enabled
+                                else on_at + shift,
+                                off_when=None
+                                if skipped or not rule.off_enabled
+                                else off_at + shift,
+                                edits=edits,
+                            ),
                         )
                     )
                 continue
-            occurrence = await self._async_resolve_occurrence(rule, reference_date)
+            occurrence = await self.async_resolve_edited(schedule, rule, reference_date)
             if occurrence is not None:
-                on_at, off_at = occurrence
-                events.append(
-                    (
-                        rule,
-                        on_at if rule.on_enabled else None,
-                        off_at if rule.off_enabled else None,
-                    )
-                )
-        return events
+                occurrences.append((rule, occurrence))
+        return occurrences
 
     async def async_find_conflicts(
         self,
@@ -960,8 +1143,35 @@ class SchedulerEngine:
                 )
             if rule.day_conditions:
                 candidates.add(now.date())
+            candidates.update(SchedulerEngine._hebrew_candidate_dates(rule, now))
             return sorted(candidates)
         return [(now + timedelta(days=offset)).date() for offset in range(-1, 8)]
+
+    @staticmethod
+    def _hebrew_candidate_dates(rule: Rule, now: datetime) -> set[date]:
+        """Upcoming dates an INCLUDE rule's Hebrew dates/holidays can fall on.
+
+        These come from the calendar, so unlike a sensor-backed condition
+        they can be found ahead of time: scan up to a year ahead for the
+        first few matching days. The day before each is offered too, since
+        an evening occurrence belongs to the next Hebrew day.
+        """
+        kinds = {
+            cond.value for cond in rule.day_conditions if cond in _HEBREW_DAY_KINDS
+        }
+        if not rule.hebrew_date_ranges and not kinds:
+            return set()
+        found: set[date] = set()
+        start = (now - timedelta(days=1)).date()
+        for offset in range(_HEBREW_LOOKAHEAD_DAYS):
+            day = start + timedelta(days=offset)
+            if (
+                rule.hebrew_date_ranges and in_hebrew_ranges(day, rule.hebrew_date_ranges)
+            ) or kinds & (day_kinds(day) | day_kinds(day, israel=True)):
+                found.update((day - timedelta(days=1), day))
+                if len(found) >= _HEBREW_MAX_CANDIDATES:
+                    break
+        return found
 
     @callback
     def _handle_coordinator_update(self) -> None:
@@ -1083,13 +1293,7 @@ class SchedulerEngine:
                     async_clear_missing_entity(self.hass, entity_id)
 
             for rule in schedule.rules:
-                fingerprint = hashlib.sha256(
-                    json.dumps(
-                        [rule.to_dict(), schedule.entities],
-                        sort_keys=True,
-                        default=str,
-                    ).encode()
-                ).hexdigest()
+                fingerprint = _fingerprint(schedule, rule)
                 if self._rule_fingerprints.get(rule.id) != fingerprint:
                     self._rule_fingerprints[rule.id] = fingerprint
                     self._forget_fired(rule.id)
@@ -1441,12 +1645,16 @@ class SchedulerEngine:
         for reference_date in ref_dates:
             if not schedule.is_active_on(reference_date) or not self.mode_allows(schedule.id, reference_date):
                 continue
-            occurrence = await self._async_resolve_occurrence(rule, reference_date)
+            occurrence = await self.async_resolve_edited(schedule, rule, reference_date)
             if occurrence is None:
                 continue
 
-            on_at, off_at = occurrence
-            window_end = off_at if both_enabled else None
+            # A one-day edit can skip or move either side. The window (for
+            # catch-up, enforcement and manual auto-off) runs from when the
+            # device actually turns on to when it actually turns off; a
+            # skipped off still ends it at the planned time.
+            base_on = occurrence.on_when or occurrence.on_at
+            base_off = occurrence.off_when or occurrence.off_at
 
             for entity_id in schedule.entities:
                 device_handler = self._handler_for_entity(entity_id)
@@ -1458,12 +1666,18 @@ class SchedulerEngine:
                     )
                     continue
 
-                for enabled, turning_on, when in (
-                    (rule.on_enabled, True, on_at),
-                    (rule.off_enabled, False, off_at),
+                offset = schedule.offset_for(entity_id)
+                on_at = base_on + offset
+                off_at = base_off + offset
+                window_end = off_at if both_enabled else None
+
+                for turning_on, planned in (
+                    (True, occurrence.on_when),
+                    (False, occurrence.off_when),
                 ):
-                    if not enabled:
+                    if planned is None:
                         continue
+                    when = planned + offset
                     if check_override and window_suppresses_timestamp(
                         override_windows, entity_id, dt_util.as_utc(when)
                     ):
@@ -1495,7 +1709,11 @@ class SchedulerEngine:
                             )
                         )
 
-                window_open = both_enabled and on_at <= now_utc < off_at
+                window_open = (
+                    both_enabled
+                    and occurrence.on_when is not None
+                    and on_at <= now_utc < off_at
+                )
                 if (
                     window_open
                     and not rule.allow_override
@@ -1512,7 +1730,22 @@ class SchedulerEngine:
                             rule, entity_id, device_handler, schedule.name
                         )
                     )
-                if rule.manual_auto_off_minutes and both_enabled and off_at > now_utc:
+                if (
+                    both_enabled
+                    and not rule.allow_override
+                    and occurrence.on_when is not None
+                    and occurrence.off_when is None
+                    and off_at > now_utc
+                ):
+                    # The off is skipped for today, so nothing would end
+                    # enforcement at the planned off time - do that alone.
+                    unsub_list.append(self._schedule_enforcement_end(entity_id, off_at))
+                if (
+                    rule.manual_auto_off_minutes
+                    and both_enabled
+                    and occurrence.on_when is not None
+                    and off_at > now_utc
+                ):
                     unsub_list.append(
                         self._schedule_manual_auto_off_window(
                             device_handler,
@@ -1529,10 +1762,11 @@ class SchedulerEngine:
                 rule.outdoor_condition
                 and rule.outdoor_condition.get("watch")
                 and both_enabled
-                and off_at > now_utc
+                and occurrence.on_when is not None
+                and base_off > now_utc
             ):
                 unsub_list.append(
-                    self._schedule_outdoor_watch(schedule, rule, on_at, off_at)
+                    self._schedule_outdoor_watch(schedule, rule, base_on, base_off)
                 )
 
         if unsub_list:
@@ -1559,11 +1793,11 @@ class SchedulerEngine:
                 schedule.id, reference_date
             ):
                 continue
-            windows = await self._async_resolve_time_plan_windows(rule, reference_date)
-            transitions = await self._async_resolve_time_plan(rule, reference_date)
-            if not windows or not transitions:
+            plan = await self._async_time_plan_for(schedule, rule, reference_date)
+            if plan is None:
                 continue
-            overrides = self._time_plan_overrides(rule, reference_date)
+            plan_windows, plan_transitions, shift = plan
+            plan_overrides = self._time_plan_overrides(rule, reference_date)
             for entity_id in schedule.entities:
                 device_handler = self._handler_for_entity(entity_id)
                 if device_handler is None:
@@ -1574,6 +1808,13 @@ class SchedulerEngine:
                     )
                     continue
 
+                offset = schedule.offset_for(entity_id)
+                windows = [(start + offset, end + offset) for start, end in plan_windows]
+                transitions = [(when + offset, action) for when, action in plan_transitions]
+                overrides = {
+                    start + shift + offset: action
+                    for start, action in plan_overrides.items()
+                }
                 for when, action in transitions:
                     if check_override and window_suppresses_timestamp(
                         override_windows, entity_id, dt_util.as_utc(when)
@@ -1899,7 +2140,11 @@ class SchedulerEngine:
     async def _matches_date_filter(
         self, rule: Rule, reference_date: date, start: datetime | None = None
     ) -> bool:
-        """Return whether `reference_date` matches rule.dates/date_ranges/day_conditions.
+        """Return whether `reference_date` matches the rule's date filter.
+
+        That is rule.dates, date_ranges, hebrew_date_ranges or day_conditions.
+        A Hebrew date turns over at sunset, so an evening `start` is judged
+        by the next day's Hebrew date (see hebrew_days.hebrew_day_for).
 
         `start` is the occurrence's start, for day conditions that depend on
         the time of day (see DayCondition.async_check_at).
@@ -1917,6 +2162,11 @@ class SchedulerEngine:
             return True
 
         if any(start <= date_str <= end for start, end in rule.date_ranges):
+            return True
+
+        if rule.hebrew_date_ranges and in_hebrew_ranges(
+            hebrew_day_for(self.hass, reference_date, start), rule.hebrew_date_ranges
+        ):
             return True
 
         for condition_type in rule.day_conditions:
@@ -2219,6 +2469,19 @@ class SchedulerEngine:
                 teardown()
 
         return async_track_point_in_time(self.hass, _fire, when)
+
+    def _schedule_enforcement_end(
+        self, entity_id: str, when: datetime
+    ) -> CALLBACK_TYPE:
+        """Disarm `entity_id`'s override enforcement at `when`, sending nothing."""
+
+        @callback
+        def _end(_now: datetime) -> None:
+            teardown = self._active_enforcement.get(entity_id)
+            if teardown is not None:
+                teardown()
+
+        return async_track_point_in_time(self.hass, _end, when)
 
     def _schedule_manual_auto_off_window(
         self,

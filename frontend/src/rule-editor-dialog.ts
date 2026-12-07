@@ -8,11 +8,13 @@ import type { SchedulerPlusRuleTemplatePicker } from "./rule-template-picker-dia
 import "./template-editor-dialog";
 import type { SchedulerPlusTemplateEditor } from "./template-editor-dialog";
 import type { Action, DayConditionType, DeviceType, Rule, RuleDateMode, TimePlanPeriod, TimeSpec, Weekday } from "./types";
+import { formatHebrewRange } from "./types";
 import {
   CLIMATE_HVAC_MODES,
   CLIMATE_HVAC_MODE_LABELS,
   DAY_CONDITION_LABELS,
   DAY_CONDITION_TYPES,
+  HEBREW_MONTHS,
   RULE_DATE_MODE_LABELS,
   RULE_DATE_MODES,
   TIME_PROVIDER_LABELS,
@@ -135,6 +137,13 @@ export class SchedulerPlusRuleEditor extends LitElement {
 
   @state() private _dayConditions: DayConditionType[] = [];
 
+  @state() private _hebrewRanges: [string, string][] = [];
+
+  @state() private _newHebrewStart = { month: "kislev", day: 25 };
+
+  /** null = same as the start (a single day). */
+  @state() private _newHebrewEnd: { month: string; day: number } | null = null;
+
   @state() private _onTime: TimeSpec = { provider: "fixed", params: { time: "06:00" } };
 
   @state() private _offTime: TimeSpec = { provider: "fixed", params: { time: "21:00" } };
@@ -235,6 +244,9 @@ export class SchedulerPlusRuleEditor extends LitElement {
     this._newRangeStart = "";
     this._newRangeEnd = "";
     this._dayConditions = rule ? [...rule.day_conditions] : [];
+    this._hebrewRanges = (rule?.hebrew_date_ranges ?? []).map(([start, end]) => [start, end]);
+    this._newHebrewStart = { month: "kislev", day: 25 };
+    this._newHebrewEnd = null;
     this._onTime = rule?.on_time ?? { provider: "fixed", params: { time: "06:00" } };
     this._offTime = rule?.off_time ?? { provider: "fixed", params: { time: "21:00" } };
     this._onEnabled = rule?.on_enabled ?? true;
@@ -347,8 +359,54 @@ export class SchedulerPlusRuleEditor extends LitElement {
       this._dates = [];
       this._dateRanges = [];
       this._dayConditions = [];
+      this._hebrewRanges = [];
     }
   };
+
+  private _addHebrewRange = (): void => {
+    const start = `${this._newHebrewStart.month}-${this._newHebrewStart.day}`;
+    const endValue = this._newHebrewEnd ?? this._newHebrewStart;
+    const end = `${endValue.month}-${endValue.day}`;
+    if (!this._hebrewRanges.some(([s, e]) => s === start && e === end)) {
+      this._hebrewRanges = [...this._hebrewRanges, [start, end]];
+    }
+    this._newHebrewEnd = null;
+  };
+
+  private _removeHebrewRange = (index: number): void => {
+    this._hebrewRanges = this._hebrewRanges.filter((_, i) => i !== index);
+  };
+
+  /** Day-number input plus month select for one end of a Hebrew range. */
+  private _renderHebrewDayPicker(
+    value: { month: string; day: number },
+    onChange: (value: { month: string; day: number }) => void,
+    label: string,
+  ) {
+    return html`
+      <input
+        type="number"
+        class="native-input hebrew-day"
+        min="1"
+        max="30"
+        aria-label="${label} day"
+        .value=${String(value.day)}
+        @change=${(e: Event) => {
+          const day = Math.min(30, Math.max(1, Number((e.target as HTMLInputElement).value) || 1));
+          onChange({ ...value, day });
+        }}
+      />
+      <select
+        class="native-select"
+        aria-label="${label} month"
+        @change=${(e: Event) => onChange({ ...value, month: (e.target as HTMLSelectElement).value })}
+      >
+        ${HEBREW_MONTHS.map(
+          (m) => html`<option value=${m.key} ?selected=${m.key === value.month}>${m.label}</option>`,
+        )}
+      </select>
+    `;
+  }
 
   private _addDate = (): void => {
     if (!this._newDate || this._dates.includes(this._newDate)) {
@@ -386,6 +444,7 @@ export class SchedulerPlusRuleEditor extends LitElement {
     const parts = [
       ...this._dates.map((d) => formatDate(d)),
       ...this._dateRanges.map(([start, end]) => `${formatDate(start)}–${formatDate(end)}`),
+      ...this._hebrewRanges.map((range) => formatHebrewRange(range)),
       ...this._dayConditions.map((c) => DAY_CONDITION_LABELS[c]),
     ];
     if (this._dateMode === "include") {
@@ -513,9 +572,10 @@ export class SchedulerPlusRuleEditor extends LitElement {
       this._dateMode !== "always" &&
       this._dates.length === 0 &&
       this._dateRanges.length === 0 &&
+      this._hebrewRanges.length === 0 &&
       this._dayConditions.length === 0
     ) {
-      return "At least one date, date range, or special condition is required.";
+      return "At least one date, date range, Hebrew date, or special condition is required.";
     }
     if (!this._onEnabled && !this._offEnabled) {
       return "At least one of On time or Off time must be enabled.";
@@ -583,6 +643,7 @@ export class SchedulerPlusRuleEditor extends LitElement {
       dates: this._dates,
       date_ranges: this._dateRanges,
       day_conditions: this._dayConditions,
+      hebrew_date_ranges: this._hebrewRanges,
       on_time: planOnTime,
       off_time: planOffTime,
       on_enabled: this._onEnabled,
@@ -806,7 +867,50 @@ export class SchedulerPlusRuleEditor extends LitElement {
                       </div>
                     </div>
 
-                    <label class="panel-label">Special conditions (YidCal)</label>
+                    <label class="panel-label">Hebrew dates (every year)</label>
+                    <div class="dates">
+                      ${this._hebrewRanges.map(
+                        (range, index) => html`
+                          <div class="date-row">
+                            <span>${formatHebrewRange(range)}</span>
+                            <button
+                              type="button"
+                              class="btn"
+                              @click=${() => this._removeHebrewRange(index)}
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        `,
+                      )}
+                      <div class="range-add-row">
+                        ${this._renderHebrewDayPicker(
+                          this._newHebrewStart,
+                          (value) => {
+                            this._newHebrewStart = value;
+                          },
+                          "From",
+                        )}
+                        <span class="sep">to</span>
+                        ${this._renderHebrewDayPicker(
+                          this._newHebrewEnd ?? this._newHebrewStart,
+                          (value) => {
+                            this._newHebrewEnd = value;
+                          },
+                          "To",
+                        )}
+                        <button type="button" class="btn" @click=${this._addHebrewRange}>
+                          Add
+                        </button>
+                      </div>
+                      <span class="hint">
+                        For one day, leave "to" the same as "from". A Hebrew
+                        date starts at sunset the evening before, so a rule
+                        at candle lighting on 24 Kislev counts as 25 Kislev.
+                      </span>
+                    </div>
+
+                    <label class="panel-label">Special days</label>
                     <div class="days">
                       ${DAY_CONDITION_TYPES.map(
                         (condition) => html`
@@ -823,10 +927,10 @@ export class SchedulerPlusRuleEditor extends LitElement {
                       )}
                     </div>
                     <span class="hint">
-                      Reflects YidCal's current state, so this can only be
-                      confirmed for today - a future Shabbos/Yom Tov won't
-                      show up in "Next event" ahead of time, but the rule
-                      still applies correctly once that day arrives.
+                      From the Hebrew calendar. Shabbos and Yom Tov run from
+                      candle lighting to havdalah (YidCal's times when it is
+                      installed); the others follow the Hebrew day from
+                      sunset, except minor fasts, which are daytime only.
                     </span>
                   </div>
                 `
@@ -1472,6 +1576,7 @@ export class SchedulerPlusRuleEditor extends LitElement {
     }
     .range-add-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
     }
@@ -1584,6 +1689,9 @@ export class SchedulerPlusRuleEditor extends LitElement {
     }
     .date-row span {
       flex: 1;
+    }
+    .range-add-row .hebrew-day {
+      flex: 0 0 4.5em;
     }
     .time-columns {
       display: flex;

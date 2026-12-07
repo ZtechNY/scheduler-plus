@@ -8,6 +8,10 @@ Scheduler+ is a Home Assistant scheduling engine for creating and managing time-
 - Run actions for lights, switches, and climate entities.
 - Use fixed times, sunrise, sunset, and YidCal-based time providers.
 - Add date, weekday, holiday, and active-period conditions to rules.
+- Run rules on Hebrew dates every year (e.g. 25 Kislev – 2 Teves), or on Rosh Chodesh, Chanukah, Chol Hamoed, Purim, and fast days.
+- Stagger devices within one schedule, e.g. start the second unit on a shared breaker 5 minutes after the first.
+- Skip, delay, or change the time of a single day's event from the Day view, without editing the rule.
+- Print a day or week as a sheet in English, Yiddish, or both, with the Hebrew date, holidays, and parsha.
 - Schedule one-time events or recurring rules.
 - Create Time plans with multiple independent start/end periods.
 - Automatically turn a manually activated light off after a configurable delay.
