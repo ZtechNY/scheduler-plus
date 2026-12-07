@@ -514,3 +514,18 @@ export function reportPdfUrl(entityIds: string[], startDate: string, endDate: st
   return `/api/scheduler_plus/report/pdf?${params.toString()}`;
 }
 
+
+/**
+ * The site's report logo from Scheduler+'s options (the one on PDF reports) as a
+ * PNG data URL, or null if none is set or it can't be fetched.
+ */
+export async function fetchReportLogo(hass: HomeAssistant): Promise<string | null> {
+  try {
+    const result = await hass.callWS<{ png: string | null }>({ type: `${DOMAIN}/get_report_logo` });
+    return result.png && /^[A-Za-z0-9+/]+={0,2}$/.test(result.png)
+      ? `data:image/png;base64,${result.png}`
+      : null;
+  } catch {
+    return null;
+  }
+}

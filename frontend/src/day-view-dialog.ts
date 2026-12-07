@@ -5,6 +5,7 @@ import type { DayCalendar, DayScheduleEvent, HomeAssistant, WeekScheduleDay } fr
 import {
   clearOccurrenceEdit,
   fetchDayScheduleWithCalendar,
+  fetchReportLogo,
   fetchWeekSchedule,
   formatApiError,
   setOccurrenceEdit,
@@ -478,17 +479,29 @@ export class SchedulerPlusDayView extends LitElement {
       this._viewMode === "day"
         ? [{ date: this._date, events: this._events, calendar: this._calendar }]
         : this._weekDays;
+    // Open the window now, while the click still counts, or pop-up blockers stop it.
     const page = window.open("", "_blank");
     if (!page) {
       this._error = "Allow pop-ups for Home Assistant to print.";
       return;
     }
-    page.document.open();
-    page.document.write(buildPrintHtml(days, this._printLanguage, (id) => this._entityName(id)));
-    page.document.close();
-    page.focus();
-    page.setTimeout(() => page.print(), 250);
+    const language = this._printLanguage;
+    this._printLogo ??= fetchReportLogo(this.hass);
+    void this._printLogo.then((logo) => {
+      if (page.closed) return;
+      page.document.open();
+      page.document.write(
+        buildPrintHtml(days, language, (id) => this._entityName(id), { logo }),
+      );
+      page.document.close();
+      page.focus();
+      // Let the logo load before the print dialog opens.
+      page.setTimeout(() => page.print(), 350);
+    });
   };
+
+  /** The site's report logo, fetched once per dialog. */
+  private _printLogo?: Promise<string | null>;
 
   /** "26 Kislev 5787 · כ״ו כסלו · Chanuka" for a header. */
   private _renderCalendarLine(calendar: DayCalendar | undefined) {

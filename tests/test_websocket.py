@@ -321,3 +321,26 @@ async def test_week_schedule_includes_hebrew_calendar(
     assert shabbos["date"] == "2026-12-12"
     assert shabbos["calendar"]["parsha"]["en"] == "Mikeitz"
     assert days[0]["calendar"]["hebrew_date"]["en"] == "26 Kislev 5787"
+
+
+async def test_get_report_logo_returns_site_logo_or_null(
+    recorder_mock, hass: HomeAssistant, hass_ws_client
+) -> None:
+    """The printed sheet gets the same logo the PDF report uses, or null if none is set."""
+    import base64
+
+    from custom_components.scheduler_plus.report_branding import report_logo_store
+
+    entry = await _setup_entry(hass)
+    client = await hass_ws_client(hass)
+
+    await client.send_json_auto_id({"type": f"{DOMAIN}/get_report_logo"})
+    resp = await client.receive_json()
+    assert resp["success"] is True
+    assert resp["result"] == {"png": None}
+
+    png = b"\x89PNG\r\n\x1a\nfake"
+    await report_logo_store(hass, entry.entry_id).async_replace(png)
+    await client.send_json_auto_id({"type": f"{DOMAIN}/get_report_logo"})
+    resp = await client.receive_json()
+    assert base64.b64decode(resp["result"]["png"]) == png

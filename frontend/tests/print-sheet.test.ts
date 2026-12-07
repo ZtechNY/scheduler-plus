@@ -85,6 +85,21 @@ test("week header shows the date range and column headings", () => {
   assert.ok(page.includes(" – "));
 });
 
+test("shows the Scheduler+ mark without a site logo, and the site logo when set", () => {
+  const plain = buildPrintHtml([shabbos], "en", (id) => id);
+  assert.ok(plain.includes('class="mark"'));
+  const logo = "data:image/png;base64,iVBORw0KGgo=";
+  const branded = buildPrintHtml([shabbos], "en", (id) => id, { logo });
+  assert.ok(branded.includes(`<img class="logo" src="${logo}"`));
+  assert.ok(!branded.includes('class="mark"'));
+});
+
+test("a logo that is not a plain image data URL is ignored", () => {
+  const page = buildPrintHtml([shabbos], "en", (id) => id, { logo: 'javascript:alert(1)"' });
+  assert.ok(!page.includes("javascript:"));
+  assert.ok(page.includes('class="mark"'));
+});
+
 test("escapeHtml covers quotes", () => {
   assert.equal(escapeHtml(`"a" 'b'`), "&quot;a&quot; &#39;b&#39;");
 });

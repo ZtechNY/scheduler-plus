@@ -51,6 +51,29 @@ const EN = {
 
 type Label = keyof typeof EN;
 
+/** The Scheduler+ mark (assets/icon.svg), used when the site has no logo of its own. */
+const SCHEDULER_PLUS_MARK = `<svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" role="img" aria-label="Scheduler+">
+  <rect x="9" y="13" width="34" height="14" rx="7" fill="#FFFFFF" stroke="#14181F" stroke-width="4"/>
+  <circle cx="37" cy="20" r="8.5" fill="#14181F"/>
+  <rect x="9" y="31" width="34" height="14" rx="7" fill="#FFFFFF" stroke="#14181F" stroke-width="4"/>
+  <circle cx="15" cy="38" r="8.5" fill="#14181F"/>
+  <circle cx="47" cy="47" r="12" fill="#F2A93B" stroke="#FFFFFF" stroke-width="3.5"/>
+  <line x1="41" y1="47" x2="53" y2="47" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <line x1="47" y1="41" x2="47" y2="53" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+</svg>`;
+
+export interface PrintOptions {
+  /** The site's own logo as a data URL; the Scheduler+ mark is used without one. */
+  logo?: string | null;
+}
+
+function logoHtml(logo: string | null | undefined): string {
+  if (logo && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(logo)) {
+    return `<img class="logo" src="${logo}" alt="">`;
+  }
+  return `<div class="brand">${SCHEDULER_PLUS_MARK}<span>${ltr("Scheduler+")}</span></div>`;
+}
+
 export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -216,62 +239,65 @@ function renderDay(
 }
 
 const STYLE = `
-  @page { size: auto; margin: 14mm 12mm 16mm; }
+  @page { size: auto; margin: 16mm 18mm; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
     font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    color: #1d2330; margin: 28px auto; max-width: 900px; padding: 0 24px;
-    font-size: 12.5px; line-height: 1.35;
+    color: #1d2330; margin: 40px auto; max-width: 560px; padding: 0 28px;
+    font-size: 12px; line-height: 1.35;
   }
   .yi { margin-inline-start: 6px; font-weight: inherit; }
+  .brand { display: flex; align-items: center; gap: 7px; margin-bottom: 10px;
+    font-size: 12px; font-weight: 700; letter-spacing: .02em; color: #14181f; }
+  .brand .mark { width: 30px; height: 30px; }
+  img.logo { display: block; max-height: 52px; max-width: 200px; object-fit: contain; margin-bottom: 10px; }
   .masthead {
     display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
-    padding-bottom: 12px; border-bottom: 3px solid #1f4e79; margin-bottom: 18px;
+    padding-bottom: 10px; border-bottom: 3px solid #1f4e79; margin-bottom: 16px;
   }
-  .brand { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #1f4e79; font-weight: 700; }
-  h1 { font-size: 26px; margin: 2px 0 2px; font-weight: 700; letter-spacing: -.01em; }
-  .range { font-size: 14px; color: #4a5468; }
+  h1 { font-size: 22px; margin: 0 0 2px; font-weight: 700; letter-spacing: -.01em; }
+  .range { font-size: 13px; color: #4a5468; }
   .mast-side { text-align: end; }
-  .mast-side .heb { font-size: 16px; font-weight: 600; }
+  .mast-side .heb { font-size: 15px; font-weight: 600; }
   .mast-side .sub { color: #4a5468; margin-top: 2px; }
   .day {
-    break-inside: avoid; page-break-inside: avoid; margin-bottom: 16px;
+    break-inside: avoid; page-break-inside: avoid; margin-bottom: 14px;
     border: 1px solid #d5dbe5; border-radius: 6px; overflow: hidden;
   }
   .day-head {
     display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-    padding: 8px 12px; background: #eef2f8; border-bottom: 1px solid #d5dbe5;
+    padding: 6px 10px; background: #eef2f8; border-bottom: 1px solid #d5dbe5;
     border-inline-start: 5px solid #1f4e79;
   }
   .day.special .day-head { background: #fbf5e4; border-inline-start-color: #b8892b; }
-  .day-name { font-size: 15px; font-weight: 700; }
-  .hebrew-date { font-size: 13.5px; color: #3b4558; font-weight: 600; }
-  .badges { display: flex; flex-wrap: wrap; gap: 6px; padding: 7px 12px 0; }
+  .day-name { font-size: 14px; font-weight: 700; }
+  .hebrew-date { font-size: 13px; color: #3b4558; font-weight: 600; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 10px 0; }
   .badge {
     display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
     background: #fdf1cf; color: #6b4e0e; border: 1px solid #ecd28a;
   }
   table { width: 100%; border-collapse: collapse; }
   .badges + table { margin-top: 4px; }
-  col.c-time { width: 84px; }
-  col.c-sched { width: 38%; }
+  col.c-time { width: 70px; }
+  col.c-sched { width: 40%; }
   th {
     text-align: start; font-size: 10px; text-transform: uppercase; letter-spacing: .08em;
-    color: #6a7386; font-weight: 700; padding: 6px 12px 5px; border-bottom: 1px solid #d5dbe5;
+    color: #6a7386; font-weight: 700; padding: 5px 10px 4px; border-bottom: 1px solid #d5dbe5;
   }
-  td { padding: 7px 12px; vertical-align: top; border-bottom: 1px solid #edf0f5; }
+  td { padding: 5px 10px; vertical-align: top; border-bottom: 1px solid #edf0f5; }
   tbody tr:last-child td { border-bottom: none; }
   tbody tr:nth-child(even) td { background: #f8f9fc; }
   td.time { white-space: nowrap; font-variant-numeric: tabular-nums; }
-  td.time .t { font-weight: 700; font-size: 13px; }
+  td.time .t { font-weight: 700; font-size: 12.5px; }
   .plus { font-size: 9px; font-weight: 700; color: #1f4e79; margin-inline-start: 2px; }
   .was { font-size: 10.5px; color: #8a93a5; }
   .cancelled { color: #9aa2b2; }
   .dash { color: #b3b9c6; }
   .sched .name { font-weight: 700; }
-  .sched .rule { color: #5b6476; font-size: 11.5px; }
-  td.devices { color: #3b4558; }
+  .sched .rule { color: #5b6476; font-size: 11px; }
+  td.devices { color: #3b4558; font-size: 11.5px; }
   td.empty { color: #7a8396; font-style: italic; text-align: center; padding: 14px; }
   tr.skipped .name, tr.skipped .rule, tr.skipped td.devices { color: #9aa2b2; }
   .tag {
@@ -282,11 +308,11 @@ const STYLE = `
   .tag-changed { background: #e3edfb; color: #1f4e79; }
   [dir="rtl"] .tag { text-transform: none; letter-spacing: 0; }
   footer.foot {
-    margin-top: 22px; padding-top: 8px; border-top: 1px solid #d5dbe5;
-    display: flex; justify-content: space-between; color: #7a8396; font-size: 10.5px;
+    margin-top: 18px; padding-top: 6px; border-top: 1px solid #d5dbe5;
+    text-align: end; color: #7a8396; font-size: 10.5px;
   }
   @media print {
-    body { margin: 0; padding: 0; max-width: none; }
+    body { margin: 0 auto; padding: 0; max-width: 560px; }
   }
 `;
 
@@ -299,6 +325,7 @@ export function buildPrintHtml(
   days: WeekScheduleDay[],
   lang: PrintLanguage,
   entityName: (entityId: string) => string,
+  options: PrintOptions = {},
 ): string {
   const single = days.length === 1;
   const first = days[0];
@@ -359,7 +386,7 @@ export function buildPrintHtml(
 <body>
   <header class="masthead">
     <div>
-      <div class="brand">${ltr("Scheduler+")}</div>
+      ${logoHtml(options.logo)}
       <h1>${label(lang, single ? "dayTitle" : "title")}</h1>
       <div class="range">${rangeHtml}</div>
     </div>
@@ -367,7 +394,6 @@ export function buildPrintHtml(
   </header>
   ${days.map((day) => renderDay(day, lang, entityName, !single)).join("")}
   <footer class="foot">
-    <span>${ltr("Scheduler+")}</span>
     <span>${label(lang, "printed")} ${ltr(printed)}</span>
   </footer>
 </body>

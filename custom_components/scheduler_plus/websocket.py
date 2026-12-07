@@ -9,6 +9,7 @@ engine assume any data reaching them is already well-formed.
 
 from __future__ import annotations
 
+import base64
 import re
 import uuid
 from datetime import date, datetime, timedelta
@@ -52,6 +53,7 @@ from .modes import (
     with_date,
 )
 from .report import MAX_REPORT_ENTITIES, ReportError, ReportRangeError, async_build_report
+from .report_branding import async_get_site_logo
 from .scheduler import ScheduleConflict, SchedulerEngine, apply_edit
 from .storage import SchedulerPlusStoreData
 
@@ -1605,6 +1607,24 @@ async def websocket_clear_occurrence_edit(
     )
 
 
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/get_report_logo"})
+@websocket_api.async_response
+async def websocket_get_report_logo(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+) -> None:
+    """Return the site's report logo (set in the options flow) as base64 PNG, or null.
+
+    Signed-in users can already see it on every PDF report, so the printed
+    day and week sheets use the same image.
+    """
+    png = await async_get_site_logo(hass)
+    connection.send_result(
+        msg["id"], {"png": base64.b64encode(png).decode("ascii") if png else None}
+    )
+
+
 def async_register_websocket_commands(hass: HomeAssistant) -> None:
     """Register all Scheduler+ websocket commands."""
     websocket_api.async_register_command(hass, websocket_delete_mode)
@@ -1626,3 +1646,4 @@ def async_register_websocket_commands(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, websocket_delete_template)
     websocket_api.async_register_command(hass, websocket_set_occurrence_edit)
     websocket_api.async_register_command(hass, websocket_clear_occurrence_edit)
+    websocket_api.async_register_command(hass, websocket_get_report_logo)

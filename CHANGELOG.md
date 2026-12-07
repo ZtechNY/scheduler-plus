@@ -4,6 +4,21 @@ All notable changes to Scheduler+ are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.7.2] - 2026-12-07
+
+### Changed
+
+- **Printed schedule is narrower and easier to read:** The day and week
+  sheets are now a centered column with white space on both sides, slightly
+  smaller text and tighter rows. Long device lists wrap instead of running
+  across the page. The footer shows only the print time.
+
+### Added
+
+- **Logo on the printed schedule:** The sheet shows the site logo from
+  Scheduler+'s options (**Configure > Report branding**, the same logo used
+  on PDF reports). Without one, it shows the Scheduler+ logo.
+
 ## [0.7.1] - 2026-12-07
 
 ### Changed
