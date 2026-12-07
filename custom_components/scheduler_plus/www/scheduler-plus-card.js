@@ -1,20 +1,20 @@
-var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C,H)=>{for(var e=H>1?void 0:H?a3(V,C):V,r=L.length-1,M;r>=0;r--)(M=L[r])&&(e=(H?M(V,C,e):M(e))||e);return H&&e&&i3(V,C,e),e};var K2="M10.63,14.1C12.23,10.58 16.38,9.03 19.9,10.63C23.42,12.23 24.97,16.38 23.37,19.9C22.24,22.4 19.75,24 17,24C14.3,24 11.83,22.44 10.67,20H1V18C1.06,16.86 1.84,15.93 3.34,15.18C4.84,14.43 6.72,14.04 9,14C9.57,14 10.11,14.05 10.63,14.1V14.1M9,4C10.12,4.03 11.06,4.42 11.81,5.17C12.56,5.92 12.93,6.86 12.93,8C12.93,9.14 12.56,10.08 11.81,10.83C11.06,11.58 10.12,11.95 9,11.95C7.88,11.95 6.94,11.58 6.19,10.83C5.44,10.08 5.07,9.14 5.07,8C5.07,6.86 5.44,5.92 6.19,5.17C6.94,4.42 7.88,4.03 9,4M17,22A5,5 0 0,0 22,17A5,5 0 0,0 17,12A5,5 0 0,0 12,17A5,5 0 0,0 17,22M16,14H17.5V16.82L19.94,18.23L19.19,19.53L16,17.69V14Z";var j2="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z";var q2="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z";var Y2="M15,13H16.5V15.82L18.94,17.23L18.19,18.53L15,16.69V13M19,8H5V19H9.67C9.24,18.09 9,17.07 9,16A7,7 0 0,1 16,9C17.07,9 18.09,9.24 19,9.67V8M5,21C3.89,21 3,20.1 3,19V5C3,3.89 3.89,3 5,3H6V1H8V3H16V1H18V3H19A2,2 0 0,1 21,5V11.1C22.24,12.36 23,14.09 23,16A7,7 0 0,1 16,23C14.09,23 12.36,22.24 11.1,21H5M16,11.15A4.85,4.85 0 0,0 11.15,16C11.15,18.68 13.32,20.85 16,20.85A4.85,4.85 0 0,0 20.85,16C20.85,13.32 18.68,11.15 16,11.15Z";var X2="M19 19V8H5V19H19M16 1H18V3H19C20.11 3 21 3.9 21 5V19C21 20.11 20.11 21 19 21H5C3.89 21 3 20.1 3 19V5C3 3.89 3.89 3 5 3H6V1H8V3H16V1M11 9.5H13V12.5H16V14.5H13V17.5H11V14.5H8V12.5H11V9.5Z";var b1="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z";var m2="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z";var J2="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z";var C5="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z";var X="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z";var H5="M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19M8,9H16V19H8V9M15.5,4L14.5,3H9.5L8.5,4H5V6H19V4H15.5Z";var V5="M9,3H11V5H9V3M13,3H15V5H13V3M9,7H11V9H9V7M13,7H15V9H13V7M9,11H11V13H9V11M13,11H15V13H13V11M9,15H11V17H9V15M13,15H15V17H13V15M9,19H11V21H9V19M13,19H15V21H13V19Z";var L5="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z";var e5="M13,16V8H15V16H13M9,16V8H11V16H9M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4Z";var p1="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z";var r5="M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M10,16.5L16,12L10,7.5V16.5Z";var t5="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z";var M5="M13,3A9,9 0 0,0 4,12H1L4.89,15.89L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3Z";var i5="M3 21H11V13H3M5 15H9V19H5M3 11H11V3H3M5 5H9V9H5M13 3V11H21V3M19 9H15V5H19M18 16H21V18H18V21H16V18H13V16H16V13H18Z";var W1=globalThis,z1=W1.ShadowRoot&&(W1.ShadyCSS===void 0||W1.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,v2=Symbol(),a5=new WeakMap,O1=class{constructor(V,C,H){if(this._$cssResult$=!0,H!==v2)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=V,this.t=C}get styleSheet(){let V=this.o,C=this.t;if(z1&&V===void 0){let H=C!==void 0&&C.length===1;H&&(V=a5.get(C)),V===void 0&&((this.o=V=new CSSStyleSheet).replaceSync(this.cssText),H&&a5.set(C,V))}return V}toString(){return this.cssText}},o5=L=>new O1(typeof L=="string"?L:L+"",void 0,v2),u=(L,...V)=>{let C=L.length===1?L[0]:V.reduce((H,e,r)=>H+(M=>{if(M._$cssResult$===!0)return M.cssText;if(typeof M=="number")return M;throw Error("Value passed to 'css' function must be a 'css' function result: "+M+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(e)+L[r+1],L[0]);return new O1(C,L,v2)},A5=(L,V)=>{if(z1)L.adoptedStyleSheets=V.map(C=>C instanceof CSSStyleSheet?C:C.styleSheet);else for(let C of V){let H=document.createElement("style"),e=W1.litNonce;e!==void 0&&H.setAttribute("nonce",e),H.textContent=C.cssText,L.appendChild(H)}},x2=z1?L=>L:L=>L instanceof CSSStyleSheet?(V=>{let C="";for(let H of V.cssRules)C+=H.cssText;return o5(C)})(L):L;var{is:o3,defineProperty:A3,getOwnPropertyDescriptor:n3,getOwnPropertyNames:d3,getOwnPropertySymbols:p3,getPrototypeOf:l3}=Object,U1=globalThis,n5=U1.trustedTypes,s3=n5?n5.emptyScript:"",m3=U1.reactiveElementPolyfillSupport,y1=(L,V)=>L,_1={toAttribute(L,V){switch(V){case Boolean:L=L?s3:null;break;case Object:case Array:L=L==null?L:JSON.stringify(L)}return L},fromAttribute(L,V){let C=L;switch(V){case Boolean:C=L!==null;break;case Number:C=L===null?null:Number(L);break;case Object:case Array:try{C=JSON.parse(L)}catch{C=null}}return C}},G1=(L,V)=>!o3(L,V),d5={attribute:!0,type:String,converter:_1,reflect:!1,useDefault:!1,hasChanged:G1};Symbol.metadata??=Symbol("metadata"),U1.litPropertyMetadata??=new WeakMap;var G=class extends HTMLElement{static addInitializer(V){this._$Ei(),(this.l??=[]).push(V)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(V,C=d5){if(C.state&&(C.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(V)&&((C=Object.create(C)).wrapped=!0),this.elementProperties.set(V,C),!C.noAccessor){let H=Symbol(),e=this.getPropertyDescriptor(V,H,C);e!==void 0&&A3(this.prototype,V,e)}}static getPropertyDescriptor(V,C,H){let{get:e,set:r}=n3(this.prototype,V)??{get(){return this[C]},set(M){this[C]=M}};return{get:e,set(M){let A=e?.call(this);r?.call(this,M),this.requestUpdate(V,A,H)},configurable:!0,enumerable:!0}}static getPropertyOptions(V){return this.elementProperties.get(V)??d5}static _$Ei(){if(this.hasOwnProperty(y1("elementProperties")))return;let V=l3(this);V.finalize(),V.l!==void 0&&(this.l=[...V.l]),this.elementProperties=new Map(V.elementProperties)}static finalize(){if(this.hasOwnProperty(y1("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(y1("properties"))){let C=this.properties,H=[...d3(C),...p3(C)];for(let e of H)this.createProperty(e,C[e])}let V=this[Symbol.metadata];if(V!==null){let C=litPropertyMetadata.get(V);if(C!==void 0)for(let[H,e]of C)this.elementProperties.set(H,e)}this._$Eh=new Map;for(let[C,H]of this.elementProperties){let e=this._$Eu(C,H);e!==void 0&&this._$Eh.set(e,C)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(V){let C=[];if(Array.isArray(V)){let H=new Set(V.flat(1/0).reverse());for(let e of H)C.unshift(x2(e))}else V!==void 0&&C.push(x2(V));return C}static _$Eu(V,C){let H=C.attribute;return H===!1?void 0:typeof H=="string"?H:typeof V=="string"?V.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(V=>this.enableUpdating=V),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(V=>V(this))}addController(V){(this._$EO??=new Set).add(V),this.renderRoot!==void 0&&this.isConnected&&V.hostConnected?.()}removeController(V){this._$EO?.delete(V)}_$E_(){let V=new Map,C=this.constructor.elementProperties;for(let H of C.keys())this.hasOwnProperty(H)&&(V.set(H,this[H]),delete this[H]);V.size>0&&(this._$Ep=V)}createRenderRoot(){let V=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return A5(V,this.constructor.elementStyles),V}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(V=>V.hostConnected?.())}enableUpdating(V){}disconnectedCallback(){this._$EO?.forEach(V=>V.hostDisconnected?.())}attributeChangedCallback(V,C,H){this._$AK(V,H)}_$ET(V,C){let H=this.constructor.elementProperties.get(V),e=this.constructor._$Eu(V,H);if(e!==void 0&&H.reflect===!0){let r=(H.converter?.toAttribute!==void 0?H.converter:_1).toAttribute(C,H.type);this._$Em=V,r==null?this.removeAttribute(e):this.setAttribute(e,r),this._$Em=null}}_$AK(V,C){let H=this.constructor,e=H._$Eh.get(V);if(e!==void 0&&this._$Em!==e){let r=H.getPropertyOptions(e),M=typeof r.converter=="function"?{fromAttribute:r.converter}:r.converter?.fromAttribute!==void 0?r.converter:_1;this._$Em=e;let A=M.fromAttribute(C,r.type);this[e]=A??this._$Ej?.get(e)??A,this._$Em=null}}requestUpdate(V,C,H,e=!1,r){if(V!==void 0){let M=this.constructor;if(e===!1&&(r=this[V]),H??=M.getPropertyOptions(V),!((H.hasChanged??G1)(r,C)||H.useDefault&&H.reflect&&r===this._$Ej?.get(V)&&!this.hasAttribute(M._$Eu(V,H))))return;this.C(V,C,H)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(V,C,{useDefault:H,reflect:e,wrapped:r},M){H&&!(this._$Ej??=new Map).has(V)&&(this._$Ej.set(V,M??C??this[V]),r!==!0||M!==void 0)||(this._$AL.has(V)||(this.hasUpdated||H||(C=void 0),this._$AL.set(V,C)),e===!0&&this._$Em!==V&&(this._$Eq??=new Set).add(V))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(C){Promise.reject(C)}let V=this.scheduleUpdate();return V!=null&&await V,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(let[e,r]of this._$Ep)this[e]=r;this._$Ep=void 0}let H=this.constructor.elementProperties;if(H.size>0)for(let[e,r]of H){let{wrapped:M}=r,A=this[e];M!==!0||this._$AL.has(e)||A===void 0||this.C(e,void 0,r,A)}}let V=!1,C=this._$AL;try{V=this.shouldUpdate(C),V?(this.willUpdate(C),this._$EO?.forEach(H=>H.hostUpdate?.()),this.update(C)):this._$EM()}catch(H){throw V=!1,this._$EM(),H}V&&this._$AE(C)}willUpdate(V){}_$AE(V){this._$EO?.forEach(C=>C.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(V)),this.updated(V)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(V){return!0}update(V){this._$Eq&&=this._$Eq.forEach(C=>this._$ET(C,this[C])),this._$EM()}updated(V){}firstUpdated(V){}};G.elementStyles=[],G.shadowRootOptions={mode:"open"},G[y1("elementProperties")]=new Map,G[y1("finalized")]=new Map,m3?.({ReactiveElement:G}),(U1.reactiveElementVersions??=[]).push("2.1.2");var f2=globalThis,p5=L=>L,Q1=f2.trustedTypes,l5=Q1?Q1.createPolicy("lit-html",{createHTML:L=>L}):void 0,u5="$lit$",J=`lit$${Math.random().toFixed(9).slice(2)}$`,Z5="?"+J,v3=`<${Z5}>`,e1=document,k1=()=>e1.createComment(""),T1=L=>L===null||typeof L!="object"&&typeof L!="function",b2=Array.isArray,x3=L=>b2(L)||typeof L?.[Symbol.iterator]=="function",c2=`[ 	
-\f\r]`,w1=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,s5=/-->/g,m5=/>/g,V1=RegExp(`>|${c2}(?:([^\\s"'>=/]+)(${c2}*=${c2}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`,"g"),v5=/'/g,x5=/"/g,h5=/^(?:script|style|textarea|title)$/i,O2=L=>(V,...C)=>({_$litType$:L,strings:V,values:C}),t=O2(1),C1=O2(2),l0=O2(3),r1=Symbol.for("lit-noChange"),o=Symbol.for("lit-nothing"),c5=new WeakMap,L1=e1.createTreeWalker(e1,129);function S5(L,V){if(!b2(L)||!L.hasOwnProperty("raw"))throw Error("invalid template strings array");return l5!==void 0?l5.createHTML(V):V}var c3=(L,V)=>{let C=L.length-1,H=[],e,r=V===2?"<svg>":V===3?"<math>":"",M=w1;for(let A=0;A<C;A++){let n=L[A],d,p,s=-1,x=0;for(;x<n.length&&(M.lastIndex=x,p=M.exec(n),p!==null);)x=M.lastIndex,M===w1?p[1]==="!--"?M=s5:p[1]!==void 0?M=m5:p[2]!==void 0?(h5.test(p[2])&&(e=RegExp("</"+p[2],"g")),M=V1):p[3]!==void 0&&(M=V1):M===V1?p[0]===">"?(M=e??w1,s=-1):p[1]===void 0?s=-2:(s=M.lastIndex-p[2].length,d=p[1],M=p[3]===void 0?V1:p[3]==='"'?x5:v5):M===x5||M===v5?M=V1:M===s5||M===m5?M=w1:(M=V1,e=void 0);let _=M===V1&&L[A+1].startsWith("/>")?" ":"";r+=M===w1?n+v3:s>=0?(H.push(d),n.slice(0,s)+u5+n.slice(s)+J+_):n+J+(s===-2?A:_)}return[S5(L,r+(L[C]||"<?>")+(V===2?"</svg>":V===3?"</math>":"")),H]},B1=class L{constructor({strings:V,_$litType$:C},H){let e;this.parts=[];let r=0,M=0,A=V.length-1,n=this.parts,[d,p]=c3(V,C);if(this.el=L.createElement(d,H),L1.currentNode=this.el.content,C===2||C===3){let s=this.el.content.firstChild;s.replaceWith(...s.childNodes)}for(;(e=L1.nextNode())!==null&&n.length<A;){if(e.nodeType===1){if(e.hasAttributes())for(let s of e.getAttributeNames())if(s.endsWith(u5)){let x=p[M++],_=e.getAttribute(s).split(J),d1=/([.?@])?(.*)/.exec(x);n.push({type:1,index:r,name:d1[2],strings:_,ctor:d1[1]==="."?Z2:d1[1]==="?"?h2:d1[1]==="@"?S2:s1}),e.removeAttribute(s)}else s.startsWith(J)&&(n.push({type:6,index:r}),e.removeAttribute(s));if(h5.test(e.tagName)){let s=e.textContent.split(J),x=s.length-1;if(x>0){e.textContent=Q1?Q1.emptyScript:"";for(let _=0;_<x;_++)e.append(s[_],k1()),L1.nextNode(),n.push({type:2,index:++r});e.append(s[x],k1())}}}else if(e.nodeType===8)if(e.data===Z5)n.push({type:2,index:r});else{let s=-1;for(;(s=e.data.indexOf(J,s+1))!==-1;)n.push({type:7,index:r}),s+=J.length-1}r++}}static createElement(V,C){let H=e1.createElement("template");return H.innerHTML=V,H}};function l1(L,V,C=L,H){if(V===r1)return V;let e=H!==void 0?C._$Co?.[H]:C._$Cl,r=T1(V)?void 0:V._$litDirective$;return e?.constructor!==r&&(e?._$AO?.(!1),r===void 0?e=void 0:(e=new r(L),e._$AT(L,C,H)),H!==void 0?(C._$Co??=[])[H]=e:C._$Cl=e),e!==void 0&&(V=l1(L,e._$AS(L,V.values),e,H)),V}var u2=class{constructor(V,C){this._$AV=[],this._$AN=void 0,this._$AD=V,this._$AM=C}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(V){let{el:{content:C},parts:H}=this._$AD,e=(V?.creationScope??e1).importNode(C,!0);L1.currentNode=e;let r=L1.nextNode(),M=0,A=0,n=H[0];for(;n!==void 0;){if(M===n.index){let d;n.type===2?d=new P1(r,r.nextSibling,this,V):n.type===1?d=new n.ctor(r,n.name,n.strings,this,V):n.type===6&&(d=new g2(r,this,V)),this._$AV.push(d),n=H[++A]}M!==n?.index&&(r=L1.nextNode(),M++)}return L1.currentNode=e1,e}p(V){let C=0;for(let H of this._$AV)H!==void 0&&(H.strings!==void 0?(H._$AI(V,H,C),C+=H.strings.length-2):H._$AI(V[C])),C++}},P1=class L{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(V,C,H,e){this.type=2,this._$AH=o,this._$AN=void 0,this._$AA=V,this._$AB=C,this._$AM=H,this.options=e,this._$Cv=e?.isConnected??!0}get parentNode(){let V=this._$AA.parentNode,C=this._$AM;return C!==void 0&&V?.nodeType===11&&(V=C.parentNode),V}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(V,C=this){V=l1(this,V,C),T1(V)?V===o||V==null||V===""?(this._$AH!==o&&this._$AR(),this._$AH=o):V!==this._$AH&&V!==r1&&this._(V):V._$litType$!==void 0?this.$(V):V.nodeType!==void 0?this.T(V):x3(V)?this.k(V):this._(V)}O(V){return this._$AA.parentNode.insertBefore(V,this._$AB)}T(V){this._$AH!==V&&(this._$AR(),this._$AH=this.O(V))}_(V){this._$AH!==o&&T1(this._$AH)?this._$AA.nextSibling.data=V:this.T(e1.createTextNode(V)),this._$AH=V}$(V){let{values:C,_$litType$:H}=V,e=typeof H=="number"?this._$AC(V):(H.el===void 0&&(H.el=B1.createElement(S5(H.h,H.h[0]),this.options)),H);if(this._$AH?._$AD===e)this._$AH.p(C);else{let r=new u2(e,this),M=r.u(this.options);r.p(C),this.T(M),this._$AH=r}}_$AC(V){let C=c5.get(V.strings);return C===void 0&&c5.set(V.strings,C=new B1(V)),C}k(V){b2(this._$AH)||(this._$AH=[],this._$AR());let C=this._$AH,H,e=0;for(let r of V)e===C.length?C.push(H=new L(this.O(k1()),this.O(k1()),this,this.options)):H=C[e],H._$AI(r),e++;e<C.length&&(this._$AR(H&&H._$AB.nextSibling,e),C.length=e)}_$AR(V=this._$AA.nextSibling,C){for(this._$AP?.(!1,!0,C);V!==this._$AB;){let H=p5(V).nextSibling;p5(V).remove(),V=H}}setConnected(V){this._$AM===void 0&&(this._$Cv=V,this._$AP?.(V))}},s1=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(V,C,H,e,r){this.type=1,this._$AH=o,this._$AN=void 0,this.element=V,this.name=C,this._$AM=e,this.options=r,H.length>2||H[0]!==""||H[1]!==""?(this._$AH=Array(H.length-1).fill(new String),this.strings=H):this._$AH=o}_$AI(V,C=this,H,e){let r=this.strings,M=!1;if(r===void 0)V=l1(this,V,C,0),M=!T1(V)||V!==this._$AH&&V!==r1,M&&(this._$AH=V);else{let A=V,n,d;for(V=r[0],n=0;n<r.length-1;n++)d=l1(this,A[H+n],C,n),d===r1&&(d=this._$AH[n]),M||=!T1(d)||d!==this._$AH[n],d===o?V=o:V!==o&&(V+=(d??"")+r[n+1]),this._$AH[n]=d}M&&!e&&this.j(V)}j(V){V===o?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,V??"")}},Z2=class extends s1{constructor(){super(...arguments),this.type=3}j(V){this.element[this.name]=V===o?void 0:V}},h2=class extends s1{constructor(){super(...arguments),this.type=4}j(V){this.element.toggleAttribute(this.name,!!V&&V!==o)}},S2=class extends s1{constructor(V,C,H,e,r){super(V,C,H,e,r),this.type=5}_$AI(V,C=this){if((V=l1(this,V,C,0)??o)===r1)return;let H=this._$AH,e=V===o&&H!==o||V.capture!==H.capture||V.once!==H.once||V.passive!==H.passive,r=V!==o&&(H===o||e);e&&this.element.removeEventListener(this.name,this,H),r&&this.element.addEventListener(this.name,this,V),this._$AH=V}handleEvent(V){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,V):this._$AH.handleEvent(V)}},g2=class{constructor(V,C,H){this.element=V,this.type=6,this._$AN=void 0,this._$AM=C,this.options=H}get _$AU(){return this._$AM._$AU}_$AI(V){l1(this,V)}};var u3=f2.litHtmlPolyfillSupport;u3?.(B1,P1),(f2.litHtmlVersions??=[]).push("3.3.3");var g5=(L,V,C)=>{let H=C?.renderBefore??V,e=H._$litPart$;if(e===void 0){let r=C?.renderBefore??null;H._$litPart$=e=new P1(V.insertBefore(k1(),r),r,void 0,C??{})}return e._$AI(L),e};var y2=globalThis,c=class extends G{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){let V=super.createRenderRoot();return this.renderOptions.renderBefore??=V.firstChild,V}update(V){let C=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(V),this._$Do=g5(C,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return r1}};c._$litElement$=!0,c.finalized=!0,y2.litElementHydrateSupport?.({LitElement:c});var Z3=y2.litElementPolyfillSupport;Z3?.({LitElement:c});(y2.litElementVersions??=[]).push("4.2.2");var Z=L=>(V,C)=>{C!==void 0?C.addInitializer(()=>{customElements.define(L,V)}):customElements.define(L,V)};var h3={attribute:!0,type:String,converter:_1,reflect:!1,hasChanged:G1},S3=(L=h3,V,C)=>{let{kind:H,metadata:e}=C,r=globalThis.litPropertyMetadata.get(e);if(r===void 0&&globalThis.litPropertyMetadata.set(e,r=new Map),H==="setter"&&((L=Object.create(L)).wrapped=!0),r.set(C.name,L),H==="accessor"){let{name:M}=C;return{set(A){let n=V.get.call(this);V.set.call(this,A),this.requestUpdate(M,n,L,!0,A)},init(A){return A!==void 0&&this.C(M,void 0,L,A),A}}}if(H==="setter"){let{name:M}=C;return function(A){let n=this[M];V.call(this,A),this.requestUpdate(M,n,L,!0,A)}}throw Error("Unsupported decorator location: "+H)};function v(L){return(V,C)=>typeof C=="object"?S3(L,V,C):((H,e,r)=>{let M=e.hasOwnProperty(r);return e.constructor.createProperty(r,H),M?Object.getOwnPropertyDescriptor(e,r):void 0})(L,V,C)}function a(L){return v({...L,state:!0,attribute:!1})}var t1=(L,V,C)=>(C.configurable=!0,C.enumerable=!0,Reflect.decorate&&typeof V!="object"&&Object.defineProperty(L,V,C),C);function B(L,V){return(C,H,e)=>{let r=M=>M.renderRoot?.querySelector(L)??null;if(V){let{get:M,set:A}=typeof H=="object"?C:e??(()=>{let n=Symbol();return{get(){return this[n]},set(d){this[n]=d}}})();return t1(C,H,{get(){let n=M.call(this);return n===void 0&&(n=r(this),(n!==null||this.hasUpdated)&&A.call(this,n)),n}})}return t1(C,H,{get(){return r(this)}})}}var f="scheduler_plus";function _2(L){return L.callWS({type:`${f}/list_modes`})}function w2(L,V){return L.callWS({type:`${f}/save_mode`,name:V.name,weekdays:V.weekdays,run_schedules:V.run_schedules,skip_schedules:V.skip_schedules,override_overlapping:!!V.override_overlapping,...V.id?{mode_id:V.id,rev:V.rev}:{}})}function f5(L,V){return L.callWS({type:`${f}/delete_mode`,mode_id:V})}function $1(L,V,C,H){return L.callWS({type:`${f}/set_mode_date`,mode_id:V,date:C,active:H})}function N(L){if(L instanceof Error)return L.message;if(typeof L=="string")return L;if(L&&typeof L=="object"){let V=L;if(typeof V.message=="string")return V.message;if(typeof V.error=="string")return V.error;try{return JSON.stringify(L)}catch{}}return String(L)}function M1(L){return{name:L.name,device_type:L.device_type,entities:L.entities,enabled:L.enabled,rules:L.rules,active_date_mode:L.active_date_mode,active_date_ranges:L.active_date_ranges,override_until:L.override_until,entity_offsets:L.entity_offsets??{}}}async function m1(L){return(await L.callWS({type:`${f}/list_schedules`})).schedules}async function K1(L,V){return(await L.callWS({type:`${f}/create_schedule`,...V})).schedule}async function Q(L,V,C){return(await L.callWS({type:`${f}/update_schedule`,schedule_id:V,...C})).schedule}async function b5(L,V){await L.callWS({type:`${f}/delete_schedule`,schedule_id:V})}async function j1(L){return L.callWS({type:`${f}/get_preferences`})}async function O5(L,V){return L.callWS({type:`${f}/set_preferences`,...V})}async function y5(L,V){return L.callWS({type:`${f}/get_day_schedule`,date:V})}function q1(L,V){return L.callWS({type:`${f}/set_occurrence_edit`,...V})}function _5(L,V){return L.callWS({type:`${f}/clear_occurrence_edit`,...V})}async function Y1(L,V,C){return(await L.callWS({type:`${f}/get_day_schedule`,date:V,...C?{device_type:C}:{}})).events}async function X1(L,V,C){return(await L.callWS({type:`${f}/get_week_schedule`,start_date:V,...C?{device_type:C}:{}})).days}async function J1(L){return(await L.callWS({type:`${f}/list_templates`})).templates}async function w5(L,V){return(await L.callWS({type:`${f}/create_template`,...V})).template}async function C2(L,V){await L.callWS({type:`${f}/delete_template`,template_id:V})}async function H2(L,V,C){return(await L.callWS({type:`${f}/check_schedule_conflicts`,...V?{schedule_id:V}:{},...C})).conflicts}async function k5(L,V,C,H){return L.callWS({type:`${f}/generate_report`,entities:V,start_date:C,end_date:H})}function T5(L,V,C){return`/api/scheduler_plus/report/pdf?${new URLSearchParams({entities:L.join(","),start:V,end:C}).toString()}`}var B5=["light_switch","climate"],v1={light:"Light",climate:"Climate",switch:"Switch",light_switch:"Lights & Switches"},V2={light:["light"],climate:["climate"],switch:["switch"],light_switch:["light","switch"]},x1=["light","climate","switch"],L2=["heat","cool","heat_cool","auto","dry","fan_only"],c1={heat:"Heat",cool:"Cool",heat_cool:"Heat/Cool",auto:"Auto",dry:"Dry",fan_only:"Fan only"};var i1={fixed:"Fixed time",sunrise:"Sunrise",sunset:"Sunset",yidcal:"YidCal"},P5=["candle_lighting","motzei_shabbos"],e2={candle_lighting:"\u05D4\u05D3\u05DC\u05E7\u05D5\u05EA \u05D4\u05E0\u05D9\u05E8\u05D5\u05EA",motzei_shabbos:'\u05DE\u05D5\u05E6\u05E9"\u05E7'},y=["mon","tue","wed","thu","fri","sat","sun"],K={mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"},r2=["always","include","exclude"],$5={always:"Always",include:"Only on these dates",exclude:"Except these dates"},R5=["shabbos","yom_tov","erev_shabbos","erev_yom_tov","rosh_chodesh","chanukah","chol_hamoed","purim","fast_day"],R1={shabbos:"Shabbos",yom_tov:"Yom Tov",erev_shabbos:"Erev Shabbos",erev_yom_tov:"Erev Yom Tov",rosh_chodesh:"Rosh Chodesh",chanukah:"Chanukah",chol_hamoed:"Chol Hamoed",purim:"Purim",fast_day:"Fast day"},T2=[{key:"tishrei",label:"Tishrei"},{key:"cheshvan",label:"Cheshvan"},{key:"kislev",label:"Kislev"},{key:"teves",label:"Teves"},{key:"shevat",label:"Shevat"},{key:"adar_1",label:"Adar I"},{key:"adar",label:"Adar (Adar II in a leap year)"},{key:"nisan",label:"Nisan"},{key:"iyar",label:"Iyar"},{key:"sivan",label:"Sivan"},{key:"tammuz",label:"Tammuz"},{key:"av",label:"Av"},{key:"elul",label:"Elul"}];function k2(L){let V=L.lastIndexOf("-"),C=L.slice(0,V),H=T2.find(e=>e.key===C)?.label.replace(/ \(.*\)$/,"")??C;return`${L.slice(V+1)} ${H}`}function D1([L,V]){return L===V?k2(L):`${k2(L)} \u2013 ${k2(V)}`}function D5(L){return`Only if outside is ${L.operator} ${L.threshold}\xB0${L.watch?" (watching)":""}`}function P(L,V){if(L==="light"){let C=[];return typeof V.brightness=="number"&&C.push(`Brightness ${Math.round(V.brightness/255*100)}%`),typeof V.transition=="number"&&V.transition>0&&C.push(`fade ${V.transition}s`),C.length>0?C.join(" \xB7 "):void 0}if(L==="climate"){let C=[];if(typeof V.hvac_mode=="string"){let H=c1;C.push(H[V.hvac_mode]??V.hvac_mode)}return typeof V.target_temperature=="number"&&C.push(`${V.target_temperature}\xB0`),C.length>0?C.join(" \xB7 "):void 0}}var B2=["sun","mon","tue","wed","thu","fri","sat"],u1={sun:"Sun",mon:"Mon",tue:"Tue",wed:"Wed",thu:"Thu",fri:"Fri",sat:"Sat"};function Z1(L,V){let C=new Date(`${L}T12:00:00Z`);return C.setUTCDate(C.getUTCDate()+V),C.toISOString().slice(0,10)}function t2(L){let V=new Date(`${L}T12:00:00Z`).getUTCDay();return y[(V+6)%7]}function F1(L,V){return V?Object.prototype.hasOwnProperty.call(L.dates,V)?!!L.dates[V]:L.weekdays.includes(t2(V)):!1}function M2(L,V){return!!(V&&Object.prototype.hasOwnProperty.call(L.dates,V))}function H1(L,V,C=`${V}s`){return`${L} ${L===1?V:C}`}function g3(L){let V=/^(\d{1,2}):(\d{2})$/.exec(L.trim());if(!V)return L;let C=Number(V[1]),H=V[2];if(Number.isNaN(C)||C<0||C>23)return L;let e=C>=12?"PM":"AM";return`${C%12||12}:${H} ${e}`}function i2(L){return L?new Date(`${L}T12:00:00Z`).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"}):""}function f3(L){return L?new Date(`${L}T12:00:00Z`).toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric"}):""}function P2(L){if(!L.length)return"Manual only";let V=new Set(L);if(V.size===7)return"Every day";if(V.size===5&&["mon","tue","wed","thu","fri"].every(r=>V.has(r)))return"Mon\u2013Fri";if(V.size===2&&V.has("sat")&&V.has("sun"))return"Sat & Sun";let e=B2.filter(r=>V.has(r));return e.length===1?`Every ${u1[e[0]]}`:`Every ${e.map(r=>u1[r]).join(", ")}`}function E5(L){let V=new Set(L);return y.filter(C=>V.has(C))}function F5(L,V,C){if(!L.weekdays.length||!V||!C||L.weekdays.includes(t2(V)))return null;let H=V>=C?V:C;for(let e=1;e<=7;e++){let r=Z1(H,e),M=t2(r);if(L.weekdays.includes(M))return{date:r,weekday:M,shortLabel:`${u1[M]}, ${f3(r)}`,isActive:F1(L,r),isOverridden:M2(L,r)}}return null}function N5(L,V){if(!L)return[];let C=[];for(let H=0;H<7;H++){let e=Z1(L,H),r=t2(e),M=Number(e.slice(8,10));C.push({date:e,weekday:r,shortWeekday:u1[r],dayNumber:M,isToday:H===0,hasActiveMode:V.some(A=>F1(A,e)),hasOverride:V.some(A=>M2(A,e))})}return C}function E1(L,V){return L.run_schedules.includes(V)?"run":L.skip_schedules.includes(V)?"skip":"none"}function $2(L){let V=L.device_type==="climate"?"Climate":"Lights & switches",C=H1(L.entities.length,"device"),H=H1(L.rules.length,"rule"),e=L.rules.find(x=>x.enabled&&x.on_enabled),r=L.rules.find(x=>x.enabled&&x.off_enabled),M=L.device_type==="light_switch"?"light":L.device_type,A=e?P(M,e.action)??"Turn on":"",n=r?r.off_action?P(M,r.off_action)??"Setback":"Off":"",d=A?n?`${A} \u2192 ${n}`:A:n||"",p="";e?.on_time?.provider==="fixed"&&typeof e.on_time.params.time=="string"?p=g3(e.on_time.params.time):e?.on_time?.provider==="sunrise"?p="Sunrise":e?.on_time?.provider==="sunset"?p="Sunset":e?.on_time?.provider==="yidcal"&&(p="Zmanim");let s=[V,C];return d&&s.push(d),p&&s.push(p),{typeLabel:V,deviceCount:C,ruleCount:H,actionSummary:d,timing:p,compactLine:s.join(" \xB7 ")}}function I5(L,V,C){let H=C.trim().toLocaleLowerCase(),e=A=>{if(!H)return!0;let n=$2(A);return[A.name,n.typeLabel,n.actionSummary,...A.entities].some(d=>d.toLocaleLowerCase().includes(H))},r=[],M=[];for(let A of L)E1(V,A.id)!=="none"?r.push(A):M.push(A);return r.sort((A,n)=>{let d=E1(V,A.id)==="run"?0:1,p=E1(V,n.id)==="run"?0:1;return d-p}),{assigned:r.filter(e),unassigned:M.filter(e),totalUnassigned:M.length}}var b3=/([\u0590-\u05FF\u0600-\u06FF]+(?:\s+[\u0590-\u05FF\u0600-\u06FF]+)*)/g;function W5(L){if(!L)return[];let V=[],C=0;for(let H of L.matchAll(b3)){let e=H.index??0;e>C&&V.push({text:L.slice(C,e),rtl:!1}),V.push({text:H[0],rtl:!0}),C=e+H[0].length}return C<L.length&&V.push({text:L.slice(C),rtl:!1}),V}function z5(L){return K[L]}function U5(L){if(!L.length)return"";let V=L.map(H=>`\u201C${H}\u201D`).join(", "),C=L.length===1?"it is":"they are";return`Paused ${V} because ${C} no longer assigned to any mode. Re-enable in Schedules if needed.`}var Q5=["No school","Short day","Bris","Chasunah","Rabbi here","Rabbi away","Friday night Tish"],O3=3e4,R2={now:0,"24h":1,week:7};function j(L,V=18){return t`<svg
+var d3=Object.defineProperty;var p3=Object.getOwnPropertyDescriptor;var i=(L,V,C,H)=>{for(var e=H>1?void 0:H?p3(V,C):V,r=L.length-1,M;r>=0;r--)(M=L[r])&&(e=(H?M(V,C,e):M(e))||e);return H&&e&&d3(V,C,e),e};var q2="M10.63,14.1C12.23,10.58 16.38,9.03 19.9,10.63C23.42,12.23 24.97,16.38 23.37,19.9C22.24,22.4 19.75,24 17,24C14.3,24 11.83,22.44 10.67,20H1V18C1.06,16.86 1.84,15.93 3.34,15.18C4.84,14.43 6.72,14.04 9,14C9.57,14 10.11,14.05 10.63,14.1V14.1M9,4C10.12,4.03 11.06,4.42 11.81,5.17C12.56,5.92 12.93,6.86 12.93,8C12.93,9.14 12.56,10.08 11.81,10.83C11.06,11.58 10.12,11.95 9,11.95C7.88,11.95 6.94,11.58 6.19,10.83C5.44,10.08 5.07,9.14 5.07,8C5.07,6.86 5.44,5.92 6.19,5.17C6.94,4.42 7.88,4.03 9,4M17,22A5,5 0 0,0 22,17A5,5 0 0,0 17,12A5,5 0 0,0 12,17A5,5 0 0,0 17,22M16,14H17.5V16.82L19.94,18.23L19.19,19.53L16,17.69V14Z";var Y2="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z";var X2="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z";var J2="M15,13H16.5V15.82L18.94,17.23L18.19,18.53L15,16.69V13M19,8H5V19H9.67C9.24,18.09 9,17.07 9,16A7,7 0 0,1 16,9C17.07,9 18.09,9.24 19,9.67V8M5,21C3.89,21 3,20.1 3,19V5C3,3.89 3.89,3 5,3H6V1H8V3H16V1H18V3H19A2,2 0 0,1 21,5V11.1C22.24,12.36 23,14.09 23,16A7,7 0 0,1 16,23C14.09,23 12.36,22.24 11.1,21H5M16,11.15A4.85,4.85 0 0,0 11.15,16C11.15,18.68 13.32,20.85 16,20.85A4.85,4.85 0 0,0 20.85,16C20.85,13.32 18.68,11.15 16,11.15Z";var C5="M19 19V8H5V19H19M16 1H18V3H19C20.11 3 21 3.9 21 5V19C21 20.11 20.11 21 19 21H5C3.89 21 3 20.1 3 19V5C3 3.89 3.89 3 5 3H6V1H8V3H16V1M11 9.5H13V12.5H16V14.5H13V17.5H11V14.5H8V12.5H11V9.5Z";var O1="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z";var v2="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z";var H5="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z";var V5="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z";var Y="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z";var L5="M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19M8,9H16V19H8V9M15.5,4L14.5,3H9.5L8.5,4H5V6H19V4H15.5Z";var e5="M9,3H11V5H9V3M13,3H15V5H13V3M9,7H11V9H9V7M13,7H15V9H13V7M9,11H11V13H9V11M13,11H15V13H13V11M9,15H11V17H9V15M13,15H15V17H13V15M9,19H11V21H9V19M13,19H15V21H13V19Z";var r5="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z";var t5="M13,16V8H15V16H13M9,16V8H11V16H9M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4Z";var p1="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z";var M5="M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M10,16.5L16,12L10,7.5V16.5Z";var i5="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z";var a5="M13,3A9,9 0 0,0 4,12H1L4.89,15.89L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3Z";var o5="M3 21H11V13H3M5 15H9V19H5M3 11H11V3H3M5 5H9V9H5M13 3V11H21V3M19 9H15V5H19M18 16H21V18H18V21H16V18H13V16H16V13H18Z";var U1=globalThis,G1=U1.ShadowRoot&&(U1.ShadyCSS===void 0||U1.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,x2=Symbol(),A5=new WeakMap,y1=class{constructor(V,C,H){if(this._$cssResult$=!0,H!==x2)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=V,this.t=C}get styleSheet(){let V=this.o,C=this.t;if(G1&&V===void 0){let H=C!==void 0&&C.length===1;H&&(V=A5.get(C)),V===void 0&&((this.o=V=new CSSStyleSheet).replaceSync(this.cssText),H&&A5.set(C,V))}return V}toString(){return this.cssText}},n5=L=>new y1(typeof L=="string"?L:L+"",void 0,x2),u=(L,...V)=>{let C=L.length===1?L[0]:V.reduce((H,e,r)=>H+(M=>{if(M._$cssResult$===!0)return M.cssText;if(typeof M=="number")return M;throw Error("Value passed to 'css' function must be a 'css' function result: "+M+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(e)+L[r+1],L[0]);return new y1(C,L,x2)},d5=(L,V)=>{if(G1)L.adoptedStyleSheets=V.map(C=>C instanceof CSSStyleSheet?C:C.styleSheet);else for(let C of V){let H=document.createElement("style"),e=U1.litNonce;e!==void 0&&H.setAttribute("nonce",e),H.textContent=C.cssText,L.appendChild(H)}},c2=G1?L=>L:L=>L instanceof CSSStyleSheet?(V=>{let C="";for(let H of V.cssRules)C+=H.cssText;return n5(C)})(L):L;var{is:l3,defineProperty:s3,getOwnPropertyDescriptor:m3,getOwnPropertyNames:v3,getOwnPropertySymbols:x3,getPrototypeOf:c3}=Object,Q1=globalThis,p5=Q1.trustedTypes,u3=p5?p5.emptyScript:"",Z3=Q1.reactiveElementPolyfillSupport,_1=(L,V)=>L,w1={toAttribute(L,V){switch(V){case Boolean:L=L?u3:null;break;case Object:case Array:L=L==null?L:JSON.stringify(L)}return L},fromAttribute(L,V){let C=L;switch(V){case Boolean:C=L!==null;break;case Number:C=L===null?null:Number(L);break;case Object:case Array:try{C=JSON.parse(L)}catch{C=null}}return C}},K1=(L,V)=>!l3(L,V),l5={attribute:!0,type:String,converter:w1,reflect:!1,useDefault:!1,hasChanged:K1};Symbol.metadata??=Symbol("metadata"),Q1.litPropertyMetadata??=new WeakMap;var G=class extends HTMLElement{static addInitializer(V){this._$Ei(),(this.l??=[]).push(V)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(V,C=l5){if(C.state&&(C.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(V)&&((C=Object.create(C)).wrapped=!0),this.elementProperties.set(V,C),!C.noAccessor){let H=Symbol(),e=this.getPropertyDescriptor(V,H,C);e!==void 0&&s3(this.prototype,V,e)}}static getPropertyDescriptor(V,C,H){let{get:e,set:r}=m3(this.prototype,V)??{get(){return this[C]},set(M){this[C]=M}};return{get:e,set(M){let o=e?.call(this);r?.call(this,M),this.requestUpdate(V,o,H)},configurable:!0,enumerable:!0}}static getPropertyOptions(V){return this.elementProperties.get(V)??l5}static _$Ei(){if(this.hasOwnProperty(_1("elementProperties")))return;let V=c3(this);V.finalize(),V.l!==void 0&&(this.l=[...V.l]),this.elementProperties=new Map(V.elementProperties)}static finalize(){if(this.hasOwnProperty(_1("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(_1("properties"))){let C=this.properties,H=[...v3(C),...x3(C)];for(let e of H)this.createProperty(e,C[e])}let V=this[Symbol.metadata];if(V!==null){let C=litPropertyMetadata.get(V);if(C!==void 0)for(let[H,e]of C)this.elementProperties.set(H,e)}this._$Eh=new Map;for(let[C,H]of this.elementProperties){let e=this._$Eu(C,H);e!==void 0&&this._$Eh.set(e,C)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(V){let C=[];if(Array.isArray(V)){let H=new Set(V.flat(1/0).reverse());for(let e of H)C.unshift(c2(e))}else V!==void 0&&C.push(c2(V));return C}static _$Eu(V,C){let H=C.attribute;return H===!1?void 0:typeof H=="string"?H:typeof V=="string"?V.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(V=>this.enableUpdating=V),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(V=>V(this))}addController(V){(this._$EO??=new Set).add(V),this.renderRoot!==void 0&&this.isConnected&&V.hostConnected?.()}removeController(V){this._$EO?.delete(V)}_$E_(){let V=new Map,C=this.constructor.elementProperties;for(let H of C.keys())this.hasOwnProperty(H)&&(V.set(H,this[H]),delete this[H]);V.size>0&&(this._$Ep=V)}createRenderRoot(){let V=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return d5(V,this.constructor.elementStyles),V}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(V=>V.hostConnected?.())}enableUpdating(V){}disconnectedCallback(){this._$EO?.forEach(V=>V.hostDisconnected?.())}attributeChangedCallback(V,C,H){this._$AK(V,H)}_$ET(V,C){let H=this.constructor.elementProperties.get(V),e=this.constructor._$Eu(V,H);if(e!==void 0&&H.reflect===!0){let r=(H.converter?.toAttribute!==void 0?H.converter:w1).toAttribute(C,H.type);this._$Em=V,r==null?this.removeAttribute(e):this.setAttribute(e,r),this._$Em=null}}_$AK(V,C){let H=this.constructor,e=H._$Eh.get(V);if(e!==void 0&&this._$Em!==e){let r=H.getPropertyOptions(e),M=typeof r.converter=="function"?{fromAttribute:r.converter}:r.converter?.fromAttribute!==void 0?r.converter:w1;this._$Em=e;let o=M.fromAttribute(C,r.type);this[e]=o??this._$Ej?.get(e)??o,this._$Em=null}}requestUpdate(V,C,H,e=!1,r){if(V!==void 0){let M=this.constructor;if(e===!1&&(r=this[V]),H??=M.getPropertyOptions(V),!((H.hasChanged??K1)(r,C)||H.useDefault&&H.reflect&&r===this._$Ej?.get(V)&&!this.hasAttribute(M._$Eu(V,H))))return;this.C(V,C,H)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(V,C,{useDefault:H,reflect:e,wrapped:r},M){H&&!(this._$Ej??=new Map).has(V)&&(this._$Ej.set(V,M??C??this[V]),r!==!0||M!==void 0)||(this._$AL.has(V)||(this.hasUpdated||H||(C=void 0),this._$AL.set(V,C)),e===!0&&this._$Em!==V&&(this._$Eq??=new Set).add(V))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(C){Promise.reject(C)}let V=this.scheduleUpdate();return V!=null&&await V,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(let[e,r]of this._$Ep)this[e]=r;this._$Ep=void 0}let H=this.constructor.elementProperties;if(H.size>0)for(let[e,r]of H){let{wrapped:M}=r,o=this[e];M!==!0||this._$AL.has(e)||o===void 0||this.C(e,void 0,r,o)}}let V=!1,C=this._$AL;try{V=this.shouldUpdate(C),V?(this.willUpdate(C),this._$EO?.forEach(H=>H.hostUpdate?.()),this.update(C)):this._$EM()}catch(H){throw V=!1,this._$EM(),H}V&&this._$AE(C)}willUpdate(V){}_$AE(V){this._$EO?.forEach(C=>C.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(V)),this.updated(V)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(V){return!0}update(V){this._$Eq&&=this._$Eq.forEach(C=>this._$ET(C,this[C])),this._$EM()}updated(V){}firstUpdated(V){}};G.elementStyles=[],G.shadowRootOptions={mode:"open"},G[_1("elementProperties")]=new Map,G[_1("finalized")]=new Map,Z3?.({ReactiveElement:G}),(Q1.reactiveElementVersions??=[]).push("2.1.2");var b2=globalThis,s5=L=>L,j1=b2.trustedTypes,m5=j1?j1.createPolicy("lit-html",{createHTML:L=>L}):void 0,h5="$lit$",X=`lit$${Math.random().toFixed(9).slice(2)}$`,S5="?"+X,h3=`<${S5}>`,r1=document,T1=()=>r1.createComment(""),B1=L=>L===null||typeof L!="object"&&typeof L!="function",O2=Array.isArray,S3=L=>O2(L)||typeof L?.[Symbol.iterator]=="function",u2=`[ 	
+\f\r]`,k1=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,v5=/-->/g,x5=/>/g,L1=RegExp(`>|${u2}(?:([^\\s"'>=/]+)(${u2}*=${u2}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`,"g"),c5=/'/g,u5=/"/g,g5=/^(?:script|style|textarea|title)$/i,y2=L=>(V,...C)=>({_$litType$:L,strings:V,values:C}),t=y2(1),J=y2(2),u0=y2(3),t1=Symbol.for("lit-noChange"),A=Symbol.for("lit-nothing"),Z5=new WeakMap,e1=r1.createTreeWalker(r1,129);function f5(L,V){if(!O2(L)||!L.hasOwnProperty("raw"))throw Error("invalid template strings array");return m5!==void 0?m5.createHTML(V):V}var g3=(L,V)=>{let C=L.length-1,H=[],e,r=V===2?"<svg>":V===3?"<math>":"",M=k1;for(let o=0;o<C;o++){let n=L[o],p,d,s=-1,x=0;for(;x<n.length&&(M.lastIndex=x,d=M.exec(n),d!==null);)x=M.lastIndex,M===k1?d[1]==="!--"?M=v5:d[1]!==void 0?M=x5:d[2]!==void 0?(g5.test(d[2])&&(e=RegExp("</"+d[2],"g")),M=L1):d[3]!==void 0&&(M=L1):M===L1?d[0]===">"?(M=e??k1,s=-1):d[1]===void 0?s=-2:(s=M.lastIndex-d[2].length,p=d[1],M=d[3]===void 0?L1:d[3]==='"'?u5:c5):M===u5||M===c5?M=L1:M===v5||M===x5?M=k1:(M=L1,e=void 0);let f=M===L1&&L[o+1].startsWith("/>")?" ":"";r+=M===k1?n+h3:s>=0?(H.push(p),n.slice(0,s)+h5+n.slice(s)+X+f):n+X+(s===-2?o:f)}return[f5(L,r+(L[C]||"<?>")+(V===2?"</svg>":V===3?"</math>":"")),H]},$1=class L{constructor({strings:V,_$litType$:C},H){let e;this.parts=[];let r=0,M=0,o=V.length-1,n=this.parts,[p,d]=g3(V,C);if(this.el=L.createElement(p,H),e1.currentNode=this.el.content,C===2||C===3){let s=this.el.content.firstChild;s.replaceWith(...s.childNodes)}for(;(e=e1.nextNode())!==null&&n.length<o;){if(e.nodeType===1){if(e.hasAttributes())for(let s of e.getAttributeNames())if(s.endsWith(h5)){let x=d[M++],f=e.getAttribute(s).split(X),S=/([.?@])?(.*)/.exec(x);n.push({type:1,index:r,name:S[2],strings:f,ctor:S[1]==="."?h2:S[1]==="?"?S2:S[1]==="@"?g2:s1}),e.removeAttribute(s)}else s.startsWith(X)&&(n.push({type:6,index:r}),e.removeAttribute(s));if(g5.test(e.tagName)){let s=e.textContent.split(X),x=s.length-1;if(x>0){e.textContent=j1?j1.emptyScript:"";for(let f=0;f<x;f++)e.append(s[f],T1()),e1.nextNode(),n.push({type:2,index:++r});e.append(s[x],T1())}}}else if(e.nodeType===8)if(e.data===S5)n.push({type:2,index:r});else{let s=-1;for(;(s=e.data.indexOf(X,s+1))!==-1;)n.push({type:7,index:r}),s+=X.length-1}r++}}static createElement(V,C){let H=r1.createElement("template");return H.innerHTML=V,H}};function l1(L,V,C=L,H){if(V===t1)return V;let e=H!==void 0?C._$Co?.[H]:C._$Cl,r=B1(V)?void 0:V._$litDirective$;return e?.constructor!==r&&(e?._$AO?.(!1),r===void 0?e=void 0:(e=new r(L),e._$AT(L,C,H)),H!==void 0?(C._$Co??=[])[H]=e:C._$Cl=e),e!==void 0&&(V=l1(L,e._$AS(L,V.values),e,H)),V}var Z2=class{constructor(V,C){this._$AV=[],this._$AN=void 0,this._$AD=V,this._$AM=C}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(V){let{el:{content:C},parts:H}=this._$AD,e=(V?.creationScope??r1).importNode(C,!0);e1.currentNode=e;let r=e1.nextNode(),M=0,o=0,n=H[0];for(;n!==void 0;){if(M===n.index){let p;n.type===2?p=new P1(r,r.nextSibling,this,V):n.type===1?p=new n.ctor(r,n.name,n.strings,this,V):n.type===6&&(p=new f2(r,this,V)),this._$AV.push(p),n=H[++o]}M!==n?.index&&(r=e1.nextNode(),M++)}return e1.currentNode=r1,e}p(V){let C=0;for(let H of this._$AV)H!==void 0&&(H.strings!==void 0?(H._$AI(V,H,C),C+=H.strings.length-2):H._$AI(V[C])),C++}},P1=class L{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(V,C,H,e){this.type=2,this._$AH=A,this._$AN=void 0,this._$AA=V,this._$AB=C,this._$AM=H,this.options=e,this._$Cv=e?.isConnected??!0}get parentNode(){let V=this._$AA.parentNode,C=this._$AM;return C!==void 0&&V?.nodeType===11&&(V=C.parentNode),V}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(V,C=this){V=l1(this,V,C),B1(V)?V===A||V==null||V===""?(this._$AH!==A&&this._$AR(),this._$AH=A):V!==this._$AH&&V!==t1&&this._(V):V._$litType$!==void 0?this.$(V):V.nodeType!==void 0?this.T(V):S3(V)?this.k(V):this._(V)}O(V){return this._$AA.parentNode.insertBefore(V,this._$AB)}T(V){this._$AH!==V&&(this._$AR(),this._$AH=this.O(V))}_(V){this._$AH!==A&&B1(this._$AH)?this._$AA.nextSibling.data=V:this.T(r1.createTextNode(V)),this._$AH=V}$(V){let{values:C,_$litType$:H}=V,e=typeof H=="number"?this._$AC(V):(H.el===void 0&&(H.el=$1.createElement(f5(H.h,H.h[0]),this.options)),H);if(this._$AH?._$AD===e)this._$AH.p(C);else{let r=new Z2(e,this),M=r.u(this.options);r.p(C),this.T(M),this._$AH=r}}_$AC(V){let C=Z5.get(V.strings);return C===void 0&&Z5.set(V.strings,C=new $1(V)),C}k(V){O2(this._$AH)||(this._$AH=[],this._$AR());let C=this._$AH,H,e=0;for(let r of V)e===C.length?C.push(H=new L(this.O(T1()),this.O(T1()),this,this.options)):H=C[e],H._$AI(r),e++;e<C.length&&(this._$AR(H&&H._$AB.nextSibling,e),C.length=e)}_$AR(V=this._$AA.nextSibling,C){for(this._$AP?.(!1,!0,C);V!==this._$AB;){let H=s5(V).nextSibling;s5(V).remove(),V=H}}setConnected(V){this._$AM===void 0&&(this._$Cv=V,this._$AP?.(V))}},s1=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(V,C,H,e,r){this.type=1,this._$AH=A,this._$AN=void 0,this.element=V,this.name=C,this._$AM=e,this.options=r,H.length>2||H[0]!==""||H[1]!==""?(this._$AH=Array(H.length-1).fill(new String),this.strings=H):this._$AH=A}_$AI(V,C=this,H,e){let r=this.strings,M=!1;if(r===void 0)V=l1(this,V,C,0),M=!B1(V)||V!==this._$AH&&V!==t1,M&&(this._$AH=V);else{let o=V,n,p;for(V=r[0],n=0;n<r.length-1;n++)p=l1(this,o[H+n],C,n),p===t1&&(p=this._$AH[n]),M||=!B1(p)||p!==this._$AH[n],p===A?V=A:V!==A&&(V+=(p??"")+r[n+1]),this._$AH[n]=p}M&&!e&&this.j(V)}j(V){V===A?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,V??"")}},h2=class extends s1{constructor(){super(...arguments),this.type=3}j(V){this.element[this.name]=V===A?void 0:V}},S2=class extends s1{constructor(){super(...arguments),this.type=4}j(V){this.element.toggleAttribute(this.name,!!V&&V!==A)}},g2=class extends s1{constructor(V,C,H,e,r){super(V,C,H,e,r),this.type=5}_$AI(V,C=this){if((V=l1(this,V,C,0)??A)===t1)return;let H=this._$AH,e=V===A&&H!==A||V.capture!==H.capture||V.once!==H.once||V.passive!==H.passive,r=V!==A&&(H===A||e);e&&this.element.removeEventListener(this.name,this,H),r&&this.element.addEventListener(this.name,this,V),this._$AH=V}handleEvent(V){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,V):this._$AH.handleEvent(V)}},f2=class{constructor(V,C,H){this.element=V,this.type=6,this._$AN=void 0,this._$AM=C,this.options=H}get _$AU(){return this._$AM._$AU}_$AI(V){l1(this,V)}};var f3=b2.litHtmlPolyfillSupport;f3?.($1,P1),(b2.litHtmlVersions??=[]).push("3.3.3");var b5=(L,V,C)=>{let H=C?.renderBefore??V,e=H._$litPart$;if(e===void 0){let r=C?.renderBefore??null;H._$litPart$=e=new P1(V.insertBefore(T1(),r),r,void 0,C??{})}return e._$AI(L),e};var _2=globalThis,c=class extends G{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){let V=super.createRenderRoot();return this.renderOptions.renderBefore??=V.firstChild,V}update(V){let C=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(V),this._$Do=b5(C,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return t1}};c._$litElement$=!0,c.finalized=!0,_2.litElementHydrateSupport?.({LitElement:c});var b3=_2.litElementPolyfillSupport;b3?.({LitElement:c});(_2.litElementVersions??=[]).push("4.2.2");var Z=L=>(V,C)=>{C!==void 0?C.addInitializer(()=>{customElements.define(L,V)}):customElements.define(L,V)};var O3={attribute:!0,type:String,converter:w1,reflect:!1,hasChanged:K1},y3=(L=O3,V,C)=>{let{kind:H,metadata:e}=C,r=globalThis.litPropertyMetadata.get(e);if(r===void 0&&globalThis.litPropertyMetadata.set(e,r=new Map),H==="setter"&&((L=Object.create(L)).wrapped=!0),r.set(C.name,L),H==="accessor"){let{name:M}=C;return{set(o){let n=V.get.call(this);V.set.call(this,o),this.requestUpdate(M,n,L,!0,o)},init(o){return o!==void 0&&this.C(M,void 0,L,o),o}}}if(H==="setter"){let{name:M}=C;return function(o){let n=this[M];V.call(this,o),this.requestUpdate(M,n,L,!0,o)}}throw Error("Unsupported decorator location: "+H)};function v(L){return(V,C)=>typeof C=="object"?y3(L,V,C):((H,e,r)=>{let M=e.hasOwnProperty(r);return e.constructor.createProperty(r,H),M?Object.getOwnPropertyDescriptor(e,r):void 0})(L,V,C)}function a(L){return v({...L,state:!0,attribute:!1})}var M1=(L,V,C)=>(C.configurable=!0,C.enumerable=!0,Reflect.decorate&&typeof V!="object"&&Object.defineProperty(L,V,C),C);function $(L,V){return(C,H,e)=>{let r=M=>M.renderRoot?.querySelector(L)??null;if(V){let{get:M,set:o}=typeof H=="object"?C:e??(()=>{let n=Symbol();return{get(){return this[n]},set(p){this[n]=p}}})();return M1(C,H,{get(){let n=M.call(this);return n===void 0&&(n=r(this),(n!==null||this.hasUpdated)&&o.call(this,n)),n}})}return M1(C,H,{get(){return r(this)}})}}var O="scheduler_plus";function w2(L){return L.callWS({type:`${O}/list_modes`})}function k2(L,V){return L.callWS({type:`${O}/save_mode`,name:V.name,weekdays:V.weekdays,run_schedules:V.run_schedules,skip_schedules:V.skip_schedules,override_overlapping:!!V.override_overlapping,...V.id?{mode_id:V.id,rev:V.rev}:{}})}function O5(L,V){return L.callWS({type:`${O}/delete_mode`,mode_id:V})}function R1(L,V,C,H){return L.callWS({type:`${O}/set_mode_date`,mode_id:V,date:C,active:H})}function N(L){if(L instanceof Error)return L.message;if(typeof L=="string")return L;if(L&&typeof L=="object"){let V=L;if(typeof V.message=="string")return V.message;if(typeof V.error=="string")return V.error;try{return JSON.stringify(L)}catch{}}return String(L)}function i1(L){return{name:L.name,device_type:L.device_type,entities:L.entities,enabled:L.enabled,rules:L.rules,active_date_mode:L.active_date_mode,active_date_ranges:L.active_date_ranges,override_until:L.override_until,entity_offsets:L.entity_offsets??{}}}async function m1(L){return(await L.callWS({type:`${O}/list_schedules`})).schedules}async function q1(L,V){return(await L.callWS({type:`${O}/create_schedule`,...V})).schedule}async function Q(L,V,C){return(await L.callWS({type:`${O}/update_schedule`,schedule_id:V,...C})).schedule}async function y5(L,V){await L.callWS({type:`${O}/delete_schedule`,schedule_id:V})}async function Y1(L){return L.callWS({type:`${O}/get_preferences`})}async function _5(L,V){return L.callWS({type:`${O}/set_preferences`,...V})}async function w5(L,V){return L.callWS({type:`${O}/get_day_schedule`,date:V})}function X1(L,V){return L.callWS({type:`${O}/set_occurrence_edit`,...V})}function k5(L,V){return L.callWS({type:`${O}/clear_occurrence_edit`,...V})}async function J1(L,V,C){return(await L.callWS({type:`${O}/get_day_schedule`,date:V,...C?{device_type:C}:{}})).events}async function C2(L,V,C){return(await L.callWS({type:`${O}/get_week_schedule`,start_date:V,...C?{device_type:C}:{}})).days}async function H2(L){return(await L.callWS({type:`${O}/list_templates`})).templates}async function T5(L,V){return(await L.callWS({type:`${O}/create_template`,...V})).template}async function V2(L,V){await L.callWS({type:`${O}/delete_template`,template_id:V})}async function L2(L,V,C){return(await L.callWS({type:`${O}/check_schedule_conflicts`,...V?{schedule_id:V}:{},...C})).conflicts}async function B5(L,V,C,H){return L.callWS({type:`${O}/generate_report`,entities:V,start_date:C,end_date:H})}function $5(L,V,C){return`/api/scheduler_plus/report/pdf?${new URLSearchParams({entities:L.join(","),start:V,end:C}).toString()}`}var P5=["light_switch","climate"],v1={light:"Light",climate:"Climate",switch:"Switch",light_switch:"Lights & Switches"},e2={light:["light"],climate:["climate"],switch:["switch"],light_switch:["light","switch"]},x1=["light","climate","switch"],r2=["heat","cool","heat_cool","auto","dry","fan_only"],c1={heat:"Heat",cool:"Cool",heat_cool:"Heat/Cool",auto:"Auto",dry:"Dry",fan_only:"Fan only"};var a1={fixed:"Fixed time",sunrise:"Sunrise",sunset:"Sunset",yidcal:"YidCal"},R5=["candle_lighting","motzei_shabbos"],t2={candle_lighting:"\u05D4\u05D3\u05DC\u05E7\u05D5\u05EA \u05D4\u05E0\u05D9\u05E8\u05D5\u05EA",motzei_shabbos:'\u05DE\u05D5\u05E6\u05E9"\u05E7'},w=["mon","tue","wed","thu","fri","sat","sun"],K={mon:"Monday",tue:"Tuesday",wed:"Wednesday",thu:"Thursday",fri:"Friday",sat:"Saturday",sun:"Sunday"},M2=["always","include","exclude"],D5={always:"Always",include:"Only on these dates",exclude:"Except these dates"},E5=["shabbos","yom_tov","erev_shabbos","erev_yom_tov","rosh_chodesh","chanukah","chol_hamoed","purim","fast_day"],D1={shabbos:"Shabbos",yom_tov:"Yom Tov",erev_shabbos:"Erev Shabbos",erev_yom_tov:"Erev Yom Tov",rosh_chodesh:"Rosh Chodesh",chanukah:"Chanukah",chol_hamoed:"Chol Hamoed",purim:"Purim",fast_day:"Fast day"},B2=[{key:"tishrei",label:"Tishrei"},{key:"cheshvan",label:"Cheshvan"},{key:"kislev",label:"Kislev"},{key:"teves",label:"Teves"},{key:"shevat",label:"Shevat"},{key:"adar_1",label:"Adar I"},{key:"adar",label:"Adar (Adar II in a leap year)"},{key:"nisan",label:"Nisan"},{key:"iyar",label:"Iyar"},{key:"sivan",label:"Sivan"},{key:"tammuz",label:"Tammuz"},{key:"av",label:"Av"},{key:"elul",label:"Elul"}];function T2(L){let V=L.lastIndexOf("-"),C=L.slice(0,V),H=B2.find(e=>e.key===C)?.label.replace(/ \(.*\)$/,"")??C;return`${L.slice(V+1)} ${H}`}function E1([L,V]){return L===V?T2(L):`${T2(L)} \u2013 ${T2(V)}`}function F5(L){return`Only if outside is ${L.operator} ${L.threshold}\xB0${L.watch?" (watching)":""}`}function P(L,V){if(L==="light"){let C=[];return typeof V.brightness=="number"&&C.push(`Brightness ${Math.round(V.brightness/255*100)}%`),typeof V.transition=="number"&&V.transition>0&&C.push(`fade ${V.transition}s`),C.length>0?C.join(" \xB7 "):void 0}if(L==="climate"){let C=[];if(typeof V.hvac_mode=="string"){let H=c1;C.push(H[V.hvac_mode]??V.hvac_mode)}return typeof V.target_temperature=="number"&&C.push(`${V.target_temperature}\xB0`),C.length>0?C.join(" \xB7 "):void 0}}var $2=["sun","mon","tue","wed","thu","fri","sat"],u1={sun:"Sun",mon:"Mon",tue:"Tue",wed:"Wed",thu:"Thu",fri:"Fri",sat:"Sat"};function Z1(L,V){let C=new Date(`${L}T12:00:00Z`);return C.setUTCDate(C.getUTCDate()+V),C.toISOString().slice(0,10)}function i2(L){let V=new Date(`${L}T12:00:00Z`).getUTCDay();return w[(V+6)%7]}function N1(L,V){return V?Object.prototype.hasOwnProperty.call(L.dates,V)?!!L.dates[V]:L.weekdays.includes(i2(V)):!1}function a2(L,V){return!!(V&&Object.prototype.hasOwnProperty.call(L.dates,V))}function C1(L,V,C=`${V}s`){return`${L} ${L===1?V:C}`}function _3(L){let V=/^(\d{1,2}):(\d{2})$/.exec(L.trim());if(!V)return L;let C=Number(V[1]),H=V[2];if(Number.isNaN(C)||C<0||C>23)return L;let e=C>=12?"PM":"AM";return`${C%12||12}:${H} ${e}`}function o2(L){return L?new Date(`${L}T12:00:00Z`).toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"}):""}function w3(L){return L?new Date(`${L}T12:00:00Z`).toLocaleDateString("en-US",{timeZone:"UTC",month:"short",day:"numeric"}):""}function P2(L){if(!L.length)return"Manual only";let V=new Set(L);if(V.size===7)return"Every day";if(V.size===5&&["mon","tue","wed","thu","fri"].every(r=>V.has(r)))return"Mon\u2013Fri";if(V.size===2&&V.has("sat")&&V.has("sun"))return"Sat & Sun";let e=$2.filter(r=>V.has(r));return e.length===1?`Every ${u1[e[0]]}`:`Every ${e.map(r=>u1[r]).join(", ")}`}function N5(L){let V=new Set(L);return w.filter(C=>V.has(C))}function I5(L,V,C){if(!L.weekdays.length||!V||!C||L.weekdays.includes(i2(V)))return null;let H=V>=C?V:C;for(let e=1;e<=7;e++){let r=Z1(H,e),M=i2(r);if(L.weekdays.includes(M))return{date:r,weekday:M,shortLabel:`${u1[M]}, ${w3(r)}`,isActive:N1(L,r),isOverridden:a2(L,r)}}return null}function W5(L,V){if(!L)return[];let C=[];for(let H=0;H<7;H++){let e=Z1(L,H),r=i2(e),M=Number(e.slice(8,10));C.push({date:e,weekday:r,shortWeekday:u1[r],dayNumber:M,isToday:H===0,hasActiveMode:V.some(o=>N1(o,e)),hasOverride:V.some(o=>a2(o,e))})}return C}function F1(L,V){return L.run_schedules.includes(V)?"run":L.skip_schedules.includes(V)?"skip":"none"}function R2(L){let V=L.device_type==="climate"?"Climate":"Lights & switches",C=C1(L.entities.length,"device"),H=C1(L.rules.length,"rule"),e=L.rules.find(x=>x.enabled&&x.on_enabled),r=L.rules.find(x=>x.enabled&&x.off_enabled),M=L.device_type==="light_switch"?"light":L.device_type,o=e?P(M,e.action)??"Turn on":"",n=r?r.off_action?P(M,r.off_action)??"Setback":"Off":"",p=o?n?`${o} \u2192 ${n}`:o:n||"",d="";e?.on_time?.provider==="fixed"&&typeof e.on_time.params.time=="string"?d=_3(e.on_time.params.time):e?.on_time?.provider==="sunrise"?d="Sunrise":e?.on_time?.provider==="sunset"?d="Sunset":e?.on_time?.provider==="yidcal"&&(d="Zmanim");let s=[V,C];return p&&s.push(p),d&&s.push(d),{typeLabel:V,deviceCount:C,ruleCount:H,actionSummary:p,timing:d,compactLine:s.join(" \xB7 ")}}function z5(L,V,C){let H=C.trim().toLocaleLowerCase(),e=o=>{if(!H)return!0;let n=R2(o);return[o.name,n.typeLabel,n.actionSummary,...o.entities].some(p=>p.toLocaleLowerCase().includes(H))},r=[],M=[];for(let o of L)F1(V,o.id)!=="none"?r.push(o):M.push(o);return r.sort((o,n)=>{let p=F1(V,o.id)==="run"?0:1,d=F1(V,n.id)==="run"?0:1;return p-d}),{assigned:r.filter(e),unassigned:M.filter(e),totalUnassigned:M.length}}var k3=/([\u0590-\u05FF\u0600-\u06FF]+(?:\s+[\u0590-\u05FF\u0600-\u06FF]+)*)/g;function U5(L){if(!L)return[];let V=[],C=0;for(let H of L.matchAll(k3)){let e=H.index??0;e>C&&V.push({text:L.slice(C,e),rtl:!1}),V.push({text:H[0],rtl:!0}),C=e+H[0].length}return C<L.length&&V.push({text:L.slice(C),rtl:!1}),V}function G5(L){return K[L]}function Q5(L){if(!L.length)return"";let V=L.map(H=>`\u201C${H}\u201D`).join(", "),C=L.length===1?"it is":"they are";return`Paused ${V} because ${C} no longer assigned to any mode. Re-enable in Schedules if needed.`}var j5=["No school","Short day","Bris","Chasunah","Rabbi here","Rabbi away","Friday night Tish"],T3=3e4,D2={now:0,"24h":1,week:7};function j(L,V=18){return t`<svg
     class="icon"
     viewBox="0 0 24 24"
     width=${V}
     height=${V}
     aria-hidden="true"
   >
-    ${C1`<path fill="currentColor" d=${L}></path>`}
-  </svg>`}function a1(L){let V=W5(L);return V.length?t`<span class="bidi-text" dir="ltr"
+    ${J`<path fill="currentColor" d=${L}></path>`}
+  </svg>`}function o1(L){let V=U5(L);return V.length?t`<span class="bidi-text" dir="ltr"
     >${V.map(C=>C.rtl?t`<bdi dir="rtl">${C.text}</bdi>`:C.text)}</span
-  >`:o}function G5(L){if(!L)return!1;let V=L.toLowerCase();return!["off","unavailable","unknown","idle","standby"].includes(V)}var S=class extends c{constructor(){super(...arguments);this.embedded=!1;this._config={};this._modes=[];this._schedules=[];this._events=[];this._date="";this._today="";this._timezone="UTC";this._view="24h";this._error="";this._notice="";this._busy=!1;this._loaded=!1;this._editing=null;this._scheduleSearch="";this._showOtherSchedules=!1;this._confirmDelete=!1;this._devicesOpen=!0;this._loading=!1;this._epoch=0;this._tick=()=>{document.hidden||this._load()}}setConfig(C){this._config=C,this._view=C.default_view??"24h"}static getConfigElement(){return document.createElement("scheduler-plus-dashboard-editor")}static getStubConfig(){return{title:"Operations dashboard",default_view:"24h",show_devices:!0}}getCardSize(){return 8}connectedCallback(){super.connectedCallback(),this._timer=setInterval(this._tick,O3),document.addEventListener("visibilitychange",this._tick),this.hass&&this._load()}disconnectedCallback(){super.disconnectedCallback(),clearInterval(this._timer),document.removeEventListener("visibilitychange",this._tick),this._epoch++}updated(C){C.has("hass")&&!this._loaded&&!this._loading&&this._load()}async _fetchEvents(C){let H=this.hass;if(this._view==="week"){let[M,A,n]=await Promise.all([Y1(H,Z1(C,-1)),X1(H,C),Y1(H,Z1(C,R2.week))]);return[...M,...A.flatMap(d=>d.events),...n]}let e=[-1,...Array.from({length:R2[this._view]+1},(M,A)=>A)];return(await Promise.all(e.map(M=>Y1(H,Z1(C,M))))).flat()}async _load(){if(!this.hass)return;let C=++this._epoch;this._loading=!0;try{let[H,e]=await Promise.all([_2(this.hass),m1(this.hass)]),r=await this._fetchEvents(H.today);if(C!==this._epoch)return;this._apply(H),this._schedules=e,this._events=r,this._loaded=!0,this._error=""}catch(H){C===this._epoch&&(this._error=N(H))}finally{C===this._epoch&&(this._loading=!1)}}_apply(C){this._modes=C.modes,(!this._date||this._date===this._today)&&(this._date=C.today),this._today=C.today,this._timezone=C.timezone}async _write(C,H=!0){if(!this._busy){this._busy=!0;try{let e=await C();H&&(this._editing=null,this._confirmDelete=!1),this._error="",this._notice=U5(e.paused_schedules??[]),this._apply(e),await this._load()}catch(e){this._error=N(e)}finally{this._busy=!1}}}async _setView(C){this._view!==C&&(this._view=C,await this._load())}_newMode(C=""){this._edit({id:"",rev:0,name:C,weekdays:[],dates:{},run_schedules:[],skip_schedules:[],override_overlapping:!1})}_edit(C){let H=structuredClone(C),e=H.run_schedules.length>0||H.skip_schedules.length>0;this._editing=H,this._scheduleSearch="",this._showOtherSchedules=!e,this._confirmDelete=!1,this.updateComplete.then(()=>{this.scrollIntoView({behavior:"smooth",block:"start"})})}_closeEditor(){this._editing=null,this._confirmDelete=!1,this._scheduleSearch=""}_toggleWeekday(C){if(!this._editing)return;let e=this._editing.weekdays.includes(C)?this._editing.weekdays.filter(r=>r!==C):[...this._editing.weekdays,C];this._editing={...this._editing,weekdays:E5(e)}}_setScheduleRole(C,H){if(!this._editing)return;let e=this._editing;this._editing={...e,run_schedules:[...e.run_schedules.filter(r=>r!==C),...H==="run"?[C]:[]],skip_schedules:[...e.skip_schedules.filter(r=>r!==C),...H==="skip"?[C]:[]]}}_time(C){return new Date(C).toLocaleString(void 0,{timeZone:this._timezone,weekday:"short",hour:"numeric",minute:"2-digit"})}_openDatePicker(){let C=this.renderRoot.querySelector(".hidden-date-input");if(C){if(typeof C.showPicker=="function")try{C.showPicker();return}catch{}C.focus(),C.click()}}_renderScheduleEditorRow(C,H){let e=E1(H,C.id),r=$2(C);return t`<div class="sched-row ${e!=="none"?`role-${e}`:""}">
+  >`:A}function K5(L){if(!L)return!1;let V=L.toLowerCase();return!["off","unavailable","unknown","idle","standby"].includes(V)}var g=class extends c{constructor(){super(...arguments);this.embedded=!1;this._config={};this._modes=[];this._schedules=[];this._events=[];this._date="";this._today="";this._timezone="UTC";this._view="24h";this._error="";this._notice="";this._busy=!1;this._loaded=!1;this._editing=null;this._scheduleSearch="";this._showOtherSchedules=!1;this._confirmDelete=!1;this._devicesOpen=!0;this._loading=!1;this._epoch=0;this._tick=()=>{document.hidden||this._load()}}setConfig(C){this._config=C,this._view=C.default_view??"24h"}static getConfigElement(){return document.createElement("scheduler-plus-dashboard-editor")}static getStubConfig(){return{title:"Operations dashboard",default_view:"24h",show_devices:!0}}getCardSize(){return 8}connectedCallback(){super.connectedCallback(),this._timer=setInterval(this._tick,T3),document.addEventListener("visibilitychange",this._tick),this.hass&&this._load()}disconnectedCallback(){super.disconnectedCallback(),clearInterval(this._timer),document.removeEventListener("visibilitychange",this._tick),this._epoch++}updated(C){C.has("hass")&&!this._loaded&&!this._loading&&this._load()}async _fetchEvents(C){let H=this.hass;if(this._view==="week"){let[M,o,n]=await Promise.all([J1(H,Z1(C,-1)),C2(H,C),J1(H,Z1(C,D2.week))]);return[...M,...o.flatMap(p=>p.events),...n]}let e=[-1,...Array.from({length:D2[this._view]+1},(M,o)=>o)];return(await Promise.all(e.map(M=>J1(H,Z1(C,M))))).flat()}async _load(){if(!this.hass)return;let C=++this._epoch;this._loading=!0;try{let[H,e]=await Promise.all([w2(this.hass),m1(this.hass)]),r=await this._fetchEvents(H.today);if(C!==this._epoch)return;this._apply(H),this._schedules=e,this._events=r,this._loaded=!0,this._error=""}catch(H){C===this._epoch&&(this._error=N(H))}finally{C===this._epoch&&(this._loading=!1)}}_apply(C){this._modes=C.modes,(!this._date||this._date===this._today)&&(this._date=C.today),this._today=C.today,this._timezone=C.timezone}async _write(C,H=!0){if(!this._busy){this._busy=!0;try{let e=await C();H&&(this._editing=null,this._confirmDelete=!1),this._error="",this._notice=Q5(e.paused_schedules??[]),this._apply(e),await this._load()}catch(e){this._error=N(e)}finally{this._busy=!1}}}async _setView(C){this._view!==C&&(this._view=C,await this._load())}_newMode(C=""){this._edit({id:"",rev:0,name:C,weekdays:[],dates:{},run_schedules:[],skip_schedules:[],override_overlapping:!1})}_edit(C){let H=structuredClone(C),e=H.run_schedules.length>0||H.skip_schedules.length>0;this._editing=H,this._scheduleSearch="",this._showOtherSchedules=!e,this._confirmDelete=!1,this.updateComplete.then(()=>{this.scrollIntoView({behavior:"smooth",block:"start"})})}_closeEditor(){this._editing=null,this._confirmDelete=!1,this._scheduleSearch=""}_toggleWeekday(C){if(!this._editing)return;let e=this._editing.weekdays.includes(C)?this._editing.weekdays.filter(r=>r!==C):[...this._editing.weekdays,C];this._editing={...this._editing,weekdays:N5(e)}}_setScheduleRole(C,H){if(!this._editing)return;let e=this._editing;this._editing={...e,run_schedules:[...e.run_schedules.filter(r=>r!==C),...H==="run"?[C]:[]],skip_schedules:[...e.skip_schedules.filter(r=>r!==C),...H==="skip"?[C]:[]]}}_time(C){return new Date(C).toLocaleString(void 0,{timeZone:this._timezone,weekday:"short",hour:"numeric",minute:"2-digit"})}_openDatePicker(){let C=this.renderRoot.querySelector(".hidden-date-input");if(C){if(typeof C.showPicker=="function")try{C.showPicker();return}catch{}C.focus(),C.click()}}_renderScheduleEditorRow(C,H){let e=F1(H,C.id),r=R2(C);return t`<div class="sched-row ${e!=="none"?`role-${e}`:""}">
       <div class="sched-info">
         <div class="sched-title-line">
-          <span class="sched-name">${a1(C.name)}</span>
-          ${C.enabled?o:t`<span class="mini-tag paused">Paused</span>`}
+          <span class="sched-name">${o1(C.name)}</span>
+          ${C.enabled?A:t`<span class="mini-tag paused">Paused</span>`}
         </div>
         <div class="sched-meta">${r.compactLine}</div>
       </div>
@@ -48,7 +48,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           Skip
         </button>
       </div>
-    </div>`}_renderEditor(){let C=this._editing;if(!C)return o;let{assigned:H,unassigned:e,totalUnassigned:r}=I5(this._schedules,C,this._scheduleSearch),M=C.run_schedules.length,A=C.skip_schedules.length,n=M+A,d=this._scheduleSearch.trim().length>0,p=this._showOtherSchedules||d,s=!this._busy&&C.name.trim().length>0;return t`<section class="editor-shell" aria-label=${C.id?"Edit mode":"New mode"}>
+    </div>`}_renderEditor(){let C=this._editing;if(!C)return A;let{assigned:H,unassigned:e,totalUnassigned:r}=z5(this._schedules,C,this._scheduleSearch),M=C.run_schedules.length,o=C.skip_schedules.length,n=M+o,p=this._scheduleSearch.trim().length>0,d=this._showOtherSchedules||p,s=!this._busy&&C.name.trim().length>0;return t`<section class="editor-shell" aria-label=${C.id?"Edit mode":"New mode"}>
       <div class="editor-topbar">
         <button
           type="button"
@@ -56,7 +56,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           ?disabled=${this._busy}
           @click=${()=>this._closeEditor()}
         >
-          ${j(j2,18)}
+          ${j(Y2,18)}
           <span>Modes</span>
         </button>
         <h2 class="editor-title">${C.id?"Edit mode":"New mode"}</h2>
@@ -64,7 +64,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           type="button"
           class="btn-primary btn-sm"
           ?disabled=${!s}
-          @click=${()=>this._write(()=>w2(this.hass,C))}
+          @click=${()=>this._write(()=>k2(this.hass,C))}
         >
           ${this._busy?"Saving\u2026":"Save"}
         </button>
@@ -90,11 +90,11 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           <span class="field-hint">${P2(C.weekdays)}</span>
         </div>
         <div class="weekday-grid" role="group" aria-label="Repeat days">
-          ${B2.map(x=>{let _=C.weekdays.includes(x);return t`<button
+          ${$2.map(x=>{let f=C.weekdays.includes(x);return t`<button
               type="button"
-              class="day-pill ${_?"selected":""}"
-              aria-pressed=${_}
-              aria-label=${z5(x)}
+              class="day-pill ${f?"selected":""}"
+              aria-pressed=${f}
+              aria-label=${G5(x)}
               @click=${()=>this._toggleWeekday(x)}
             >
               ${u1[x]}
@@ -107,15 +107,15 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
         <div class="field-header">
           <span class="field-label">Schedules for this mode</span>
           <span class="count-pills">
-            ${M>0?t`<span class="pill-mini run">${M} run</span>`:o}
-            ${A>0?t`<span class="pill-mini skip">${A} skip</span>`:o}
-            ${n===0?t`<span class="field-hint">None selected</span>`:o}
+            ${M>0?t`<span class="pill-mini run">${M} run</span>`:A}
+            ${o>0?t`<span class="pill-mini skip">${o} skip</span>`:A}
+            ${n===0?t`<span class="field-hint">None selected</span>`:A}
           </span>
         </div>
 
         ${this._schedules.length?t`
               ${this._schedules.length>4?t`<div class="search-box">
-                    ${j(L5,18)}
+                    ${j(r5,18)}
                     <input
                       type="search"
                       class="search-input"
@@ -124,7 +124,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                       .value=${this._scheduleSearch}
                       @input=${x=>{this._scheduleSearch=x.target.value}}
                     />
-                  </div>`:o}
+                  </div>`:A}
 
               <div class="legend-row">
                 <span><strong class="legend-run">Run</strong> only when mode is on</span>
@@ -134,7 +134,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
 
               ${H.length?t`<div class="sched-list assigned-list">
                     ${H.map(x=>this._renderScheduleEditorRow(x,C))}
-                  </div>`:d?o:t`<div class="empty-inline">
+                  </div>`:p?A:t`<div class="empty-inline">
                       No schedules linked yet — tap <strong>Run</strong> or
                       <strong>Skip</strong> on any schedule below.
                     </div>`}
@@ -143,19 +143,19 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                     <button
                       type="button"
                       class="collapse-trigger"
-                      aria-expanded=${p}
+                      aria-expanded=${d}
                       @click=${()=>{this._showOtherSchedules=!this._showOtherSchedules}}
                     >
                       <span class="collapse-left">
-                        ${j(p?b1:m2,18)}
-                        <span>Other schedules (${d?e.length:r})</span>
+                        ${j(d?O1:v2,18)}
+                        <span>Other schedules (${p?e.length:r})</span>
                       </span>
-                      <span class="collapse-action">${p?"Hide":"Add"}</span>
+                      <span class="collapse-action">${d?"Hide":"Add"}</span>
                     </button>
-                    ${p?e.length?t`<div class="sched-list other-list">
+                    ${d?e.length?t`<div class="sched-list other-list">
                             ${e.map(x=>this._renderScheduleEditorRow(x,C))}
-                          </div>`:t`<div class="empty-inline">No matching schedules.</div>`:o}
-                  </div>`:o}
+                          </div>`:t`<div class="empty-inline">No matching schedules.</div>`:A}
+                  </div>`:A}
             `:t`<div class="empty-inline">
               Create a schedule in the Schedules tab first, then link it here.
             </div>`}
@@ -187,13 +187,13 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       </p>
 
       ${this._confirmDelete&&C.id?t`<div class="delete-confirm" role="alert">
-            <span>Delete <strong>${a1(C.name)}</strong>? Exclusive schedules will pause.</span>
+            <span>Delete <strong>${o1(C.name)}</strong>? Exclusive schedules will pause.</span>
             <div class="confirm-actions">
               <button
                 type="button"
                 class="btn-danger btn-sm"
                 ?disabled=${this._busy}
-                @click=${()=>this._write(()=>f5(this.hass,C.id))}
+                @click=${()=>this._write(()=>O5(this.hass,C.id))}
               >
                 Delete
               </button>
@@ -206,14 +206,14 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                 Keep
               </button>
             </div>
-          </div>`:o}
+          </div>`:A}
 
       <div class="editor-footer">
         <button
           type="button"
           class="btn-primary"
           ?disabled=${!s}
-          @click=${()=>this._write(()=>w2(this.hass,C))}
+          @click=${()=>this._write(()=>k2(this.hass,C))}
         >
           ${this._busy?"Saving\u2026":"Save mode"}
         </button>
@@ -231,27 +231,27 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
               ?disabled=${this._busy}
               @click=${()=>{this._confirmDelete=!0}}
             >
-              ${j(H5,16)}
+              ${j(L5,16)}
               <span>Delete</span>
-            </button>`:o}
+            </button>`:A}
       </div>
-    </section>`}_renderModeCard(C,H){let e=F1(C,this._date),r=M2(C,this._date),M=F5(C,this._date,this._today),A=[...C.run_schedules.map(p=>({role:"run",id:p,schedule:H.get(p)})),...C.skip_schedules.map(p=>({role:"skip",id:p,schedule:H.get(p)}))],n=A.slice(0,4),d=Math.max(0,A.length-n.length);return t`<article class="mode-card ${e?"is-on":"is-off"}">
+    </section>`}_renderModeCard(C,H){let e=N1(C,this._date),r=a2(C,this._date),M=I5(C,this._date,this._today),o=[...C.run_schedules.map(d=>({role:"run",id:d,schedule:H.get(d)})),...C.skip_schedules.map(d=>({role:"skip",id:d,schedule:H.get(d)}))],n=o.slice(0,4),p=Math.max(0,o.length-n.length);return t`<article class="mode-card ${e?"is-on":"is-off"}">
       <div class="mode-card-top">
         <div class="mode-identity">
-          <h3 class="mode-name">${a1(C.name)}</h3>
+          <h3 class="mode-name">${o1(C.name)}</h3>
           <div class="mode-subline">
             <span class="repeat-text">${P2(C.weekdays)}</span>
-            ${C.override_overlapping?t`<span class="overlap-badge">Overrides overlap</span>`:o}
+            ${C.override_overlapping?t`<span class="overlap-badge">Overrides overlap</span>`:A}
             ${r?t`<span class="override-badge">Override</span>
                   <button
                     type="button"
                     class="inline-reset-btn"
                     ?disabled=${this._busy}
-                    @click=${()=>this._write(()=>$1(this.hass,C.id,this._date,null),!1)}
+                    @click=${()=>this._write(()=>R1(this.hass,C.id,this._date,null),!1)}
                   >
-                    ${j(M5,14)}
+                    ${j(a5,14)}
                     <span>Reset</span>
-                  </button>`:o}
+                  </button>`:A}
           </div>
         </div>
 
@@ -262,7 +262,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           aria-label=${`${C.name} on ${this._date}`}
           aria-checked=${e}
           ?disabled=${this._busy}
-          @click=${()=>this._write(()=>$1(this.hass,C.id,this._date,!e),!1)}
+          @click=${()=>this._write(()=>R1(this.hass,C.id,this._date,!e),!1)}
         >
           <span class="switch-state">${e?"On":"Off"}</span>
           <span class="switch-track" aria-hidden="true">
@@ -272,13 +272,13 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       </div>
 
       <div class="mode-pills">
-        ${n.length?t`${n.map(p=>t`<span class="sched-chip ${p.role}">
-                <span class="chip-tag">${p.role==="run"?"Run":"Skip"}</span>
+        ${n.length?t`${n.map(d=>t`<span class="sched-chip ${d.role}">
+                <span class="chip-tag">${d.role==="run"?"Run":"Skip"}</span>
                 <span class="chip-name"
-                  >${a1(p.schedule?.name??p.id)}</span
+                  >${o1(d.schedule?.name??d.id)}</span
                 >
-                ${p.schedule&&!p.schedule.enabled?t`<span class="chip-paused">(paused)</span>`:o}
-              </span>`)}${d>0?t`<span class="sched-chip more">+${d} more</span>`:o}`:t`<span class="empty-chips">No schedules linked yet</span>`}
+                ${d.schedule&&!d.schedule.enabled?t`<span class="chip-paused">(paused)</span>`:A}
+              </span>`)}${p>0?t`<span class="sched-chip more">+${p} more</span>`:A}`:t`<span class="empty-chips">No schedules linked yet</span>`}
       </div>
 
       ${M?t`<div class="next-occ-bar ${M.isActive?"occ-on":"occ-off"}">
@@ -293,7 +293,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                   class="quick-occ-btn skip-btn"
                   aria-label=${`Skip ${C.name} on ${M.shortLabel}`}
                   ?disabled=${this._busy}
-                  @click=${()=>this._write(()=>$1(this.hass,C.id,M.date,!1),!1)}
+                  @click=${()=>this._write(()=>R1(this.hass,C.id,M.date,!1),!1)}
                 >
                   Skip
                 </button>`:t`<button
@@ -301,11 +301,11 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                   class="quick-occ-btn restore-btn"
                   aria-label=${`Restore ${C.name} on ${M.shortLabel}`}
                   ?disabled=${this._busy}
-                  @click=${()=>this._write(()=>$1(this.hass,C.id,M.date,null),!1)}
+                  @click=${()=>this._write(()=>R1(this.hass,C.id,M.date,null),!1)}
                 >
                   Restore
                 </button>`}
-          </div>`:o}
+          </div>`:A}
 
       <div class="mode-card-footer">
         <button
@@ -318,14 +318,14 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           <span>Edit</span>
         </button>
       </div>
-    </article>`}_renderDashboard(){let C=Date.now(),H=C+Math.max(R2[this._view],1)*864e5,e=this._modes.filter(l=>!this._config.modes||this._config.modes.includes(l.id)),r=this._config.mode_presets??Q5,M=new Map(this._schedules.map(l=>[l.id,l])),A=this._events.filter(l=>l.on_at&&l.off_at&&Date.parse(l.on_at)<=C&&Date.parse(l.off_at)>C),n=this._events.flatMap(l=>[...l.on_at?[{at:l.on_at,event:l,label:P(l.device_type,l.action)??"On"}]:[],...l.off_at?[{at:l.off_at,event:l,label:l.off_action?P(l.device_type,l.off_action)??"Setback":"Off"}]:[]]).filter(l=>Date.parse(l.at)>C&&Date.parse(l.at)<=H).sort((l,w)=>Date.parse(l.at)-Date.parse(w.at)),d=[...new Set(this._schedules.flatMap(l=>l.entities))],p=d.filter(l=>G5(this.hass?.states[l]?.state)).length,s=e.filter(l=>F1(l,this._date)).length,x=N5(this._today,e),_=this._date===this._today,d1=_?`Today \xB7 ${i2(this._date)}`:i2(this._date);return t`
-      ${this.embedded?o:t`<header class="standalone-header">
+    </article>`}_renderDashboard(){let C=Date.now(),H=C+Math.max(D2[this._view],1)*864e5,e=this._modes.filter(l=>!this._config.modes||this._config.modes.includes(l.id)),r=this._config.mode_presets??j5,M=new Map(this._schedules.map(l=>[l.id,l])),o=this._events.filter(l=>l.on_at&&l.off_at&&Date.parse(l.on_at)<=C&&Date.parse(l.off_at)>C),n=this._events.flatMap(l=>[...l.on_at?[{at:l.on_at,event:l,label:P(l.device_type,l.action)??"On"}]:[],...l.off_at?[{at:l.off_at,event:l,label:l.off_action?P(l.device_type,l.off_action)??"Setback":"Off"}]:[]]).filter(l=>Date.parse(l.at)>C&&Date.parse(l.at)<=H).sort((l,k)=>Date.parse(l.at)-Date.parse(k.at)),p=[...new Set(this._schedules.flatMap(l=>l.entities))],d=p.filter(l=>K5(this.hass?.states[l]?.state)).length,s=e.filter(l=>N1(l,this._date)).length,x=W5(this._today,e),f=this._date===this._today,S=f?`Today \xB7 ${o2(this._date)}`:o2(this._date);return t`
+      ${this.embedded?A:t`<header class="standalone-header">
             <div class="eyebrow">SCHEDULER+</div>
             <h1>${this._config.title??"Modes & Outlook"}</h1>
             <p class="header-sub">
-              ${H1(s,"mode")} on ${_?"today":i2(this._date)} ·
-              ${H1(A.length,"active window")} ·
-              ${H1(d.length,"device")}
+              ${C1(s,"mode")} on ${f?"today":o2(this._date)} ·
+              ${C1(o.length,"active window")} ·
+              ${C1(p.length,"device")}
             </p>
           </header>`}
 
@@ -334,7 +334,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           <div class="section-title-wrap">
             <h2>${this.embedded?"Day modes":"Modes"}</h2>
             <span class="status-meta">
-              ${s} of ${e.length} on · ${H1(d.length,"device")}
+              ${s} of ${e.length} on · ${C1(p.length,"device")}
             </span>
           </div>
           <button
@@ -343,32 +343,32 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             ?disabled=${this._busy}
             @click=${()=>this._newMode()}
           >
-            ${j(t5,16)}
+            ${j(i5,16)}
             <span>New mode</span>
           </button>
         </div>
 
         <div class="date-strip" role="tablist" aria-label="Next 7 days">
-          ${x.map(l=>{let w=l.date===this._date;return t`<button
+          ${x.map(l=>{let k=l.date===this._date;return t`<button
               type="button"
               role="tab"
-              aria-selected=${w}
-              class="strip-day ${w?"selected":""} ${l.isToday?"is-today":""}"
+              aria-selected=${k}
+              class="strip-day ${k?"selected":""} ${l.isToday?"is-today":""}"
               @click=${()=>{this._date=l.date}}
             >
               <span class="strip-wd">${l.shortWeekday}</span>
               <span class="strip-num">${l.dayNumber}</span>
               <span class="strip-dots" aria-hidden="true">
-                ${l.hasActiveMode?t`<span class="sdot active"></span>`:o}
-                ${l.hasOverride?t`<span class="sdot override"></span>`:o}
+                ${l.hasActiveMode?t`<span class="sdot active"></span>`:A}
+                ${l.hasOverride?t`<span class="sdot override"></span>`:A}
               </span>
             </button>`})}
         </div>
 
         <div class="date-bar">
-          <span class="selected-date-label">${d1}</span>
+          <span class="selected-date-label">${S}</span>
           <div class="date-bar-actions">
-            ${_?o:t`<button
+            ${f?A:t`<button
                   type="button"
                   class="btn-subtle btn-xs"
                   @click=${()=>{this._date=this._today}}
@@ -376,14 +376,14 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                   Today
                 </button>`}
             <label class="date-picker-pill" @click=${()=>this._openDatePicker()}>
-              ${j(q2,15)}
+              ${j(X2,15)}
               <span>Pick date</span>
               <input
                 type="date"
                 class="hidden-date-input"
                 aria-label="Choose date"
                 .value=${this._date}
-                @change=${l=>{let w=l.target.value;w&&(this._date=w)}}
+                @change=${l=>{let k=l.target.value;k&&(this._date=k)}}
               />
             </label>
           </div>
@@ -417,22 +417,22 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             <span class="status-meta">${this._timezone} · live</span>
           </div>
           <div class="seg-control outlook-seg" role="group" aria-label="Outlook range">
-            ${[["now","Now"],["24h","24h"],["week","7 days"]].map(([l,w])=>t`<button
+            ${[["now","Now"],["24h","24h"],["week","7 days"]].map(([l,k])=>t`<button
                 type="button"
                 class="seg-btn ${this._view===l?"active-run":""}"
                 aria-pressed=${this._view===l}
                 @click=${()=>void this._setView(l)}
               >
-                ${w}
+                ${k}
               </button>`)}
           </div>
         </div>
 
-        ${this._view==="now"?A.length?t`<div class="event-list">
-                ${A.map(l=>t`<div class="event-row">
+        ${this._view==="now"?o.length?t`<div class="event-list">
+                ${o.map(l=>t`<div class="event-row">
                     <span class="live-dot"></span>
                     <div class="event-main">
-                      <div class="event-title">${a1(l.schedule_name)}</div>
+                      <div class="event-title">${o1(l.schedule_name)}</div>
                       <div class="event-sub">
                         ${l.rule_name} · until ${this._time(l.off_at)}
                       </div>
@@ -442,16 +442,16 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                     >
                   </div>`)}
               </div>`:t`<div class="empty-inline">No scheduled windows active right now.</div>`:n.length?t`<div class="event-list">
-                ${n.map((l,w)=>{let I1=new Date(l.at).toLocaleDateString(void 0,{timeZone:this._timezone,weekday:"long",month:"short",day:"numeric"}),f1=n[w-1],s2=!f1||new Date(f1.at).toLocaleDateString(void 0,{timeZone:this._timezone})!==new Date(l.at).toLocaleDateString(void 0,{timeZone:this._timezone});return t`${s2?t`<div class="day-heading">${I1}</div>`:o}
+                ${n.map((l,k)=>{let z1=new Date(l.at).toLocaleDateString(void 0,{timeZone:this._timezone,weekday:"long",month:"short",day:"numeric"}),b1=n[k-1],m2=!b1||new Date(b1.at).toLocaleDateString(void 0,{timeZone:this._timezone})!==new Date(l.at).toLocaleDateString(void 0,{timeZone:this._timezone});return t`${m2?t`<div class="day-heading">${z1}</div>`:A}
                     <div class="event-row">
                       <time class="event-time">${this._time(l.at)}</time>
                       <div class="event-main">
                         <div class="event-title">
-                          ${a1(l.event.schedule_name)}
+                          ${o1(l.event.schedule_name)}
                         </div>
                         <div class="event-sub">
                           ${l.event.rule_name} ·
-                          ${H1(l.event.entities.length,"device")}
+                          ${C1(l.event.entities.length,"device")}
                         </div>
                       </div>
                       <span class="action-badge ${l.label==="Off"?"is-off":""}"
@@ -461,7 +461,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
               </div>`:t`<div class="empty-inline">No actions scheduled in this period.</div>`}
       </section>
 
-      ${this._config.show_devices!==!1&&d.length>0?t`<section class="section devices-section">
+      ${this._config.show_devices!==!1&&p.length>0?t`<section class="section devices-section">
             <button
               type="button"
               class="devices-toggle"
@@ -469,30 +469,30 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
               @click=${()=>{this._devicesOpen=!this._devicesOpen}}
             >
               <span class="devices-toggle-left">
-                ${j(this._devicesOpen?b1:m2,18)}
+                ${j(this._devicesOpen?O1:v2,18)}
                 <h2>Live devices</h2>
               </span>
               <span class="devices-summary-pill">
-                ${p>0?`${p} active \xB7 ${d.length} total`:`${d.length} off`}
+                ${d>0?`${d} active \xB7 ${p.length} total`:`${p.length} off`}
               </span>
             </button>
             ${this._devicesOpen?t`<div class="devices-grid">
-                  ${d.map(l=>{let w=this.hass?.states[l],I1=w?.state??"unavailable",f1=G5(I1),s2=typeof w?.attributes.friendly_name=="string"?w.attributes.friendly_name:l;return t`<div class="device-pill ${f1?"is-active":""}">
-                      <span class="device-name">${a1(s2)}</span>
+                  ${p.map(l=>{let k=this.hass?.states[l],z1=k?.state??"unavailable",b1=K5(z1),m2=typeof k?.attributes.friendly_name=="string"?k.attributes.friendly_name:l;return t`<div class="device-pill ${b1?"is-active":""}">
+                      <span class="device-name">${o1(m2)}</span>
                       <span class="device-state">
-                        <span class="state-dot ${f1?"on":""}"></span>
-                        ${I1}
+                        <span class="state-dot ${b1?"on":""}"></span>
+                        ${z1}
                       </span>
                     </div>`})}
-                </div>`:o}
-          </section>`:o}
+                </div>`:A}
+          </section>`:A}
     `}render(){let C=t`
       ${this._error?t`<div role="alert" class="banner error">
             <span>${this._error}</span>
             <button type="button" class="btn-subtle btn-xs" @click=${()=>void this._load()}>
               Retry
             </button>
-          </div>`:o}
+          </div>`:A}
       ${this._notice?t`<div role="status" class="banner notice">
             <span>${this._notice}</span>
             <button
@@ -502,9 +502,9 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             >
               Dismiss
             </button>
-          </div>`:o}
+          </div>`:A}
       ${this._loaded?this._editing?this._renderEditor():this._renderDashboard():t`<div class="loading-pad">Loading modes…</div>`}
-    `;return this.embedded?C:t`<ha-card>${C}</ha-card>`}};S.styles=u`
+    `;return this.embedded?C:t`<ha-card>${C}</ha-card>`}};g.styles=u`
     :host {
       display: block;
       color: var(--primary-text-color, #1c1c1e);
@@ -1687,7 +1687,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
         grid-template-columns: 1fr;
       }
     }
-  `,i([v({attribute:!1})],S.prototype,"hass",2),i([v({type:Boolean,reflect:!0})],S.prototype,"embedded",2),i([a()],S.prototype,"_config",2),i([a()],S.prototype,"_modes",2),i([a()],S.prototype,"_schedules",2),i([a()],S.prototype,"_events",2),i([a()],S.prototype,"_date",2),i([a()],S.prototype,"_today",2),i([a()],S.prototype,"_timezone",2),i([a()],S.prototype,"_view",2),i([a()],S.prototype,"_error",2),i([a()],S.prototype,"_notice",2),i([a()],S.prototype,"_busy",2),i([a()],S.prototype,"_loaded",2),i([a()],S.prototype,"_editing",2),i([a()],S.prototype,"_scheduleSearch",2),i([a()],S.prototype,"_showOtherSchedules",2),i([a()],S.prototype,"_confirmDelete",2),i([a()],S.prototype,"_devicesOpen",2),S=i([Z("scheduler-plus-dashboard-card")],S);window.customCards=window.customCards??[];window.customCards.push({type:"scheduler-plus-dashboard-card",name:"Scheduler+ Operations",description:"Day modes, live device states, and the next 24 hours or week."});var q=class extends c{constructor(){super(...arguments);this._config={};this._modes=[];this._error=""}setConfig(C){this._config=C}updated(C){C.has("hass")&&this.hass&&!this._modes.length&&_2(this.hass).then(H=>{this._modes=H.modes}).catch(H=>{this._error=N(H)})}_change(C){this._config={...this._config,...C},this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:this._config},bubbles:!0,composed:!0}))}_changePresets(C){let H=C.split(",").map(e=>e.trim()).filter(Boolean);this._change({mode_presets:H.length?H:void 0})}render(){return t`<label
+  `,i([v({attribute:!1})],g.prototype,"hass",2),i([v({type:Boolean,reflect:!0})],g.prototype,"embedded",2),i([a()],g.prototype,"_config",2),i([a()],g.prototype,"_modes",2),i([a()],g.prototype,"_schedules",2),i([a()],g.prototype,"_events",2),i([a()],g.prototype,"_date",2),i([a()],g.prototype,"_today",2),i([a()],g.prototype,"_timezone",2),i([a()],g.prototype,"_view",2),i([a()],g.prototype,"_error",2),i([a()],g.prototype,"_notice",2),i([a()],g.prototype,"_busy",2),i([a()],g.prototype,"_loaded",2),i([a()],g.prototype,"_editing",2),i([a()],g.prototype,"_scheduleSearch",2),i([a()],g.prototype,"_showOtherSchedules",2),i([a()],g.prototype,"_confirmDelete",2),i([a()],g.prototype,"_devicesOpen",2),g=i([Z("scheduler-plus-dashboard-card")],g);window.customCards=window.customCards??[];window.customCards.push({type:"scheduler-plus-dashboard-card",name:"Scheduler+ Operations",description:"Day modes, live device states, and the next 24 hours or week."});var q=class extends c{constructor(){super(...arguments);this._config={};this._modes=[];this._error=""}setConfig(C){this._config=C}updated(C){C.has("hass")&&this.hass&&!this._modes.length&&w2(this.hass).then(H=>{this._modes=H.modes}).catch(H=>{this._error=N(H)})}_change(C){this._config={...this._config,...C},this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:this._config},bubbles:!0,composed:!0}))}_changePresets(C){let H=C.split(",").map(e=>e.trim()).filter(Boolean);this._change({mode_presets:H.length?H:void 0})}render(){return t`<label
         >Dashboard title<input
           .value=${this._config.title??""}
           @input=${C=>this._change({title:C.target.value})}
@@ -1716,12 +1716,12 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       </p>
       <label
         ><input
-          .value=${(this._config.mode_presets??Q5).join(", ")}
+          .value=${(this._config.mode_presets??j5).join(", ")}
           @change=${C=>this._changePresets(C.target.value)}
       /></label>
       <h3>Visible mode controls</h3>
       <p>All modes are shown by default. These choices only change the display.</p>
-      ${this._error?t`<p role="alert">${this._error}</p>`:o}
+      ${this._error?t`<p role="alert">${this._error}</p>`:A}
       ${this._modes.map(C=>t`<label
           ><input
             type="checkbox"
@@ -1753,18 +1753,18 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       font-size: 13px;
       color: var(--secondary-text-color);
     }
-  `,i([v({attribute:!1})],q.prototype,"hass",2),i([a()],q.prototype,"_config",2),i([a()],q.prototype,"_modes",2),i([a()],q.prototype,"_error",2),q=i([Z("scheduler-plus-dashboard-editor")],q);var I=class extends c{constructor(){super(...arguments);this._open=!1;this._templates=[];this._loading=!1;this._closeDialog=()=>{this._open=!1};this._useTemplate=C=>{this._open=!1,this.dispatchEvent(new CustomEvent("scheduler-plus-use-template",{detail:{template:C}}))};this._deleteTemplateRow=async C=>{if(window.confirm(`Delete template "${C.name}"?`))try{await C2(this.hass,C.id),await this._load()}catch(H){window.alert(H instanceof Error?H.message:String(H))}}}showDialog(){this._error=void 0,this._open=!0,this._load()}async _load(){this._loading=!0,this._error=void 0;try{let C=await J1(this.hass);this._templates=C.filter(H=>H.scope==="schedule")}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._loading=!1}}render(){return this._open?t`
+  `,i([v({attribute:!1})],q.prototype,"hass",2),i([a()],q.prototype,"_config",2),i([a()],q.prototype,"_modes",2),i([a()],q.prototype,"_error",2),q=i([Z("scheduler-plus-dashboard-editor")],q);var I=class extends c{constructor(){super(...arguments);this._open=!1;this._templates=[];this._loading=!1;this._closeDialog=()=>{this._open=!1};this._useTemplate=C=>{this._open=!1,this.dispatchEvent(new CustomEvent("scheduler-plus-use-template",{detail:{template:C}}))};this._deleteTemplateRow=async C=>{if(window.confirm(`Delete template "${C.name}"?`))try{await V2(this.hass,C.id),await this._load()}catch(H){window.alert(H instanceof Error?H.message:String(H))}}}showDialog(){this._error=void 0,this._open=!0,this._load()}async _load(){this._loading=!0,this._error=void 0;try{let C=await H2(this.hass);this._templates=C.filter(H=>H.scope==="schedule")}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._loading=!1}}render(){return this._open?t`
       <ha-dialog open @closed=${this._closeDialog}>
         <div class="form">
           <div class="dialog-title">From template</div>
-          ${this._error?t`<div class="error">${this._error}</div>`:o}
+          ${this._error?t`<div class="error">${this._error}</div>`:A}
           ${this._renderContent()}
           <div class="dialog-actions">
             <button type="button" class="btn" @click=${this._closeDialog}>Close</button>
           </div>
         </div>
       </ha-dialog>
-    `:o}_renderContent(){return this._loading?t`<div class="placeholder">Loading templates…</div>`:this._templates.length===0?t`
+    `:A}_renderContent(){return this._loading?t`<div class="placeholder">Loading templates…</div>`:this._templates.length===0?t`
         <div class="placeholder">
           No schedule templates saved yet. Save one from an existing
           schedule's editor ("Save as template").
@@ -1786,7 +1786,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                   Use
                 </button>
                 <ha-icon-button
-                  .path=${X}
+                  .path=${Y}
                   label="Delete template"
                   @click=${()=>this._deleteTemplateRow(C)}
                 ></ha-icon-button>
@@ -1868,7 +1868,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
     .btn:hover {
       background: var(--secondary-background-color, rgba(0, 0, 0, 0.06));
     }
-  `,i([v({attribute:!1})],I.prototype,"hass",2),i([a()],I.prototype,"_open",2),i([a()],I.prototype,"_templates",2),i([a()],I.prototype,"_loading",2),i([a()],I.prototype,"_error",2),I=i([Z("scheduler-plus-apply-template-dialog")],I);var R=class extends c{constructor(){super(...arguments);this.value=[];this.domains=[];this._search="";this._pending=new Set;this._addSelected=()=>{this._pending.size!==0&&(this._fireChange([...this.value,...this._pending]),this._pending=new Set,this._search="")}}_entityName(C){let H=this.hass.states[C]?.attributes.friendly_name;return typeof H=="string"?H:C}get _candidates(){let C=this._search.trim().toLowerCase();return Object.keys(this.hass.states).filter(H=>this.domains.some(e=>H.startsWith(`${e}.`))).filter(H=>!this.value.includes(H)).filter(H=>!this.includeEntities||this.includeEntities.includes(H)).filter(H=>!C||H.toLowerCase().includes(C)||this._entityName(H).toLowerCase().includes(C)).sort((H,e)=>this._entityName(H).localeCompare(this._entityName(e)))}_fireChange(C){this.value=C,this.dispatchEvent(new CustomEvent("value-changed",{detail:{value:C}}))}_removeEntity(C){this._fireChange(this.value.filter(H=>H!==C))}_toggleCandidate(C){let H=new Set(this._pending);H.has(C)?H.delete(C):H.add(C),this._pending=H}render(){let C=this._pending.size>0?`Add ${this._pending.size} device${this._pending.size===1?"":"s"}`:"Add selected";return t`
+  `,i([v({attribute:!1})],I.prototype,"hass",2),i([a()],I.prototype,"_open",2),i([a()],I.prototype,"_templates",2),i([a()],I.prototype,"_loading",2),i([a()],I.prototype,"_error",2),I=i([Z("scheduler-plus-apply-template-dialog")],I);var D=class extends c{constructor(){super(...arguments);this.value=[];this.domains=[];this._search="";this._pending=new Set;this._addSelected=()=>{this._pending.size!==0&&(this._fireChange([...this.value,...this._pending]),this._pending=new Set,this._search="")}}_entityName(C){let H=this.hass.states[C]?.attributes.friendly_name;return typeof H=="string"?H:C}get _candidates(){let C=this._search.trim().toLowerCase();return Object.keys(this.hass.states).filter(H=>this.domains.some(e=>H.startsWith(`${e}.`))).filter(H=>!this.value.includes(H)).filter(H=>!this.includeEntities||this.includeEntities.includes(H)).filter(H=>!C||H.toLowerCase().includes(C)||this._entityName(H).toLowerCase().includes(C)).sort((H,e)=>this._entityName(H).localeCompare(this._entityName(e)))}_fireChange(C){this.value=C,this.dispatchEvent(new CustomEvent("value-changed",{detail:{value:C}}))}_removeEntity(C){this._fireChange(this.value.filter(H=>H!==C))}_toggleCandidate(C){let H=new Set(this._pending);H.has(C)?H.delete(C):H.add(C),this._pending=H}render(){let C=this._pending.size>0?`Add ${this._pending.size} device${this._pending.size===1?"":"s"}`:"Add selected";return t`
       ${this.value.length>0?t`
             <ul class="selected">
               ${this.value.map(H=>t`
@@ -1885,7 +1885,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                   </li>
                 `)}
             </ul>
-          `:o}
+          `:A}
 
       <input
         type="text"
@@ -1914,7 +1914,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       >
         ${C}
       </button>
-    `}};R.styles=u`
+    `}};D.styles=u`
     :host {
       display: flex;
       flex-direction: column;
@@ -2035,7 +2035,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       background: var(--card-background-color);
       color: var(--primary-text-color);
     }
-  `,i([v({attribute:!1})],R.prototype,"hass",2),i([v({attribute:!1})],R.prototype,"value",2),i([v({attribute:!1})],R.prototype,"domains",2),i([v({attribute:!1})],R.prototype,"includeEntities",2),i([a()],R.prototype,"_search",2),i([a()],R.prototype,"_pending",2),R=i([Z("scheduler-plus-entity-multi-picker")],R);var o1=class extends c{constructor(){super(...arguments);this._handleTitleChange=C=>{let H=C.target.value;this._fireConfigChanged({...this._config,title:H||void 0})}}setConfig(C){this._config=C}_fireConfigChanged(C){this._config=C,this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:C}}))}render(){return this._config?t`
+  `,i([v({attribute:!1})],D.prototype,"hass",2),i([v({attribute:!1})],D.prototype,"value",2),i([v({attribute:!1})],D.prototype,"domains",2),i([v({attribute:!1})],D.prototype,"includeEntities",2),i([a()],D.prototype,"_search",2),i([a()],D.prototype,"_pending",2),D=i([Z("scheduler-plus-entity-multi-picker")],D);var A1=class extends c{constructor(){super(...arguments);this._handleTitleChange=C=>{let H=C.target.value;this._fireConfigChanged({...this._config,title:H||void 0})}}setConfig(C){this._config=C}_fireConfigChanged(C){this._config=C,this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:C}}))}render(){return this._config?t`
       <div class="editor">
         <label class="field-label" for="card-title">Title</label>
         <input
@@ -2060,7 +2060,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           @value-changed=${C=>{this._fireConfigChanged({...this._config,entities:C.detail.value})}}
         ></scheduler-plus-entity-multi-picker>
       </div>
-    `:t``}};o1.styles=u`
+    `:t``}};A1.styles=u`
     .editor {
       display: flex;
       flex-direction: column;
@@ -2083,50 +2083,134 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       border-radius: 4px;
       padding: 8px;
     }
-  `,i([v({attribute:!1})],o1.prototype,"hass",2),i([a()],o1.prototype,"_config",2),o1=i([Z("scheduler-plus-card-editor")],o1);var E2={en:"English",yi:"\u05D0\u05D9\u05D3\u05D9\u05E9",both:"English + \u05D0\u05D9\u05D3\u05D9\u05E9"},y3=["\u05D6\u05D5\u05E0\u05D8\u05D0\u05D2","\u05DE\u05D0\u05E0\u05D8\u05D0\u05D2","\u05D3\u05D9\u05E0\u05E1\u05D8\u05D0\u05D2","\u05DE\u05D9\u05D8\u05D5\u05D5\u05D0\u05DA","\u05D3\u05D0\u05E0\u05E2\u05E8\u05E9\u05D8\u05D0\u05D2","\u05E4\u05E8\u05D9\u05D9\u05D8\u05D0\u05D2","\u05E9\u05D1\u05EA \u05E7\u05D5\u05D3\u05E9"],Y={title:"\u05E4\u05DC\u05D0\u05DF \u05E4\u05D0\u05E8 \u05D3\u05D9 \u05D5\u05D5\u05D0\u05DA",dayTitle:"\u05E4\u05DC\u05D0\u05DF \u05E4\u05D0\u05E8 \u05D3\u05E2\u05DD \u05D8\u05D0\u05D2",parsha:"\u05E4\u05E8\u05E9\u05EA",on:"\u05D0\u05DF",off:"\u05D0\u05D5\u05D9\u05E1",nothing:"\u05D2\u05D0\u05E8\u05E0\u05D9\u05E9\u05D8 \u05D1\u05D0\u05E9\u05D8\u05D9\u05DE\u05D8",skipped:"\u05D0\u05D9\u05D1\u05E2\u05E8\u05D2\u05E2\u05D4\u05D9\u05E4\u05BC\u05D8",nextDay:"\u05D5\u05D5\u05D9\u05D9\u05D8\u05E2\u05E8 \u05D8\u05D0\u05D2"},D={title:"Weekly schedule",dayTitle:"Daily schedule",parsha:"Parshas",on:"On",off:"Off",nothing:"Nothing scheduled",skipped:"Skipped",nextDay:"next day"};function W(L){return L.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}function _3(L){let V=String(L.getMonth()+1).padStart(2,"0"),C=String(L.getDate()).padStart(2,"0");return`${L.getFullYear()}-${V}-${C}`}function a2(L){return new Date(L).toLocaleTimeString(void 0,{hour:"numeric",minute:"2-digit"})}function D2(L){return`<bdi dir="ltr">${W(L)}</bdi>`}function E(L,V,C){return L==="en"?W(V):L==="yi"?`<span dir="rtl">${W(C)}</span>`:`${W(V)} <span class="yi" dir="rtl">${W(C)}</span>`}function w3(L,V,C){let H=e=>_3(new Date(e))>V?` <small>(${E(C,D.nextDay,Y.nextDay)})</small>`:"";return L.on_at&&L.off_at?`${D2(`${a2(L.on_at)} \u2013 ${a2(L.off_at)}`)}${H(L.off_at)}`:L.on_at?`${E(C,D.on,Y.on)} ${D2(a2(L.on_at))}`:L.off_at?`${E(C,D.off,Y.off)} ${D2(a2(L.off_at))}${H(L.off_at)}`:`<s>${E(C,D.skipped,Y.skipped)}</s>`}function K5(L){return L.on_at??L.off_at??L.planned_on_at??L.planned_off_at??""}function k3(L,V,C){let H=new Date(`${L.date}T00:00:00`),e=H.toLocaleDateString(void 0,{weekday:"long",month:"short",day:"numeric"}),r=y3[H.getDay()]??"",M=L.calendar,A=M?E(V,M.hebrew_date.en,M.hebrew_date.he):"",n=[...(M?.holidays??[]).map(s=>E(V,s.en,s.he)),...M?.parsha?[E(V,`${D.parsha} ${M.parsha.en}`,`${Y.parsha} ${M.parsha.he}`)]:[]],d=[...L.events].sort((s,x)=>K5(s).localeCompare(K5(x))),p=d.length?d.map(s=>`
-        <tr>
-          <td class="time">${w3(s,L.date,V)}</td>
-          <td dir="auto"><strong>${W(s.schedule_name)}</strong> \xB7 ${W(s.rule_name)}</td>
-          <td dir="auto" class="devices">${s.entities.map(x=>W(C(x))).join(", ")}</td>
-        </tr>`).join(""):`<tr><td colspan="3" class="empty">${E(V,D.nothing,Y.nothing)}</td></tr>`;return`
-    <section class="day">
-      <h2>
-        <span>${E(V,e,r)}</span>
-        <span class="hebrew-date">${A}</span>
-      </h2>
-      ${n.length?`<div class="notes">${n.join(" \xB7 ")}</div>`:""}
-      <table>${p}</table>
-    </section>`}function j5(L,V,C){let H=L.length===1,e=L[0],r=e?new Date(`${e.date}T00:00:00`).toLocaleDateString(void 0,{month:"long",day:"numeric",year:"numeric"}):"",M=L.find(d=>d.calendar?.parsha)?.calendar?.parsha,A=E(V,H?D.dayTitle:D.title,H?Y.dayTitle:Y.title),n=[W(r),...M&&!H?[E(V,`${D.parsha} ${M.en}`,`${Y.parsha} ${M.he}`)]:[]].join(" \xB7 ");return`<!DOCTYPE html>
+  `,i([v({attribute:!1})],A1.prototype,"hass",2),i([a()],A1.prototype,"_config",2),A1=i([Z("scheduler-plus-card-editor")],A1);var F2={en:"English",yi:"\u05D0\u05D9\u05D3\u05D9\u05E9",both:"English + \u05D0\u05D9\u05D3\u05D9\u05E9"},X5=["\u05D6\u05D5\u05E0\u05D8\u05D0\u05D2","\u05DE\u05D0\u05E0\u05D8\u05D0\u05D2","\u05D3\u05D9\u05E0\u05E1\u05D8\u05D0\u05D2","\u05DE\u05D9\u05D8\u05D5\u05D5\u05D0\u05DA","\u05D3\u05D0\u05E0\u05E2\u05E8\u05E9\u05D8\u05D0\u05D2","\u05E4\u05E8\u05D9\u05D9\u05D8\u05D0\u05D2","\u05E9\u05D1\u05EA \u05E7\u05D5\u05D3\u05E9"],N2={title:"\u05E4\u05DC\u05D0\u05DF \u05E4\u05D0\u05E8 \u05D3\u05D9 \u05D5\u05D5\u05D0\u05DA",dayTitle:"\u05E4\u05DC\u05D0\u05DF \u05E4\u05D0\u05E8 \u05D3\u05E2\u05DD \u05D8\u05D0\u05D2",parsha:"\u05E4\u05E8\u05E9\u05EA",on:"\u05D0\u05DF",off:"\u05D0\u05D5\u05D9\u05E1",schedule:"\u05E4\u05DC\u05D0\u05DF",devices:"\u05DE\u05DB\u05E9\u05D9\u05E8\u05D9\u05DD",nothing:"\u05D2\u05D0\u05E8\u05E0\u05D9\u05E9\u05D8 \u05D1\u05D0\u05E9\u05D8\u05D9\u05DE\u05D8",skipped:"\u05D0\u05D9\u05D1\u05E2\u05E8\u05D2\u05E2\u05D4\u05D9\u05E4\u05D8",changed:"\u05D2\u05E2\u05D8\u05D5\u05D9\u05E9\u05D8",nextDay:"\u05D5\u05D5\u05D9\u05D9\u05D8\u05E2\u05E8 \u05D8\u05D0\u05D2",printed:"\u05D2\u05E2\u05D3\u05E8\u05D5\u05E7\u05D8"},h1={title:"Weekly schedule",dayTitle:"Daily schedule",parsha:"Parshas",on:"On",off:"Off",schedule:"Schedule",devices:"Devices",nothing:"Nothing scheduled",skipped:"Skipped",changed:"Changed",nextDay:"next day",printed:"Printed"};function E(L){return L.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}function B3(L){let V=String(L.getMonth()+1).padStart(2,"0"),C=String(L.getDate()).padStart(2,"0");return`${L.getFullYear()}-${V}-${C}`}function I1(L){return new Date(`${L}T00:00:00`)}function E2(L){return new Date(L).toLocaleTimeString(void 0,{hour:"numeric",minute:"2-digit"})}function W(L){return`<bdi dir="ltr">${E(L)}</bdi>`}function V1(L,V,C){return L==="en"?E(V):L==="yi"?`<span dir="rtl">${E(C)}</span>`:`${E(V)} <span class="yi" dir="rtl">${E(C)}</span>`}function H1(L,V){return V1(L,h1[V],N2[V])}function q5(L,V,C,H){let e=r=>B3(new Date(r))>H?`<sup class="plus" title="${E(h1.nextDay)}">${W("+1")}</sup>`:"";if(L){let r=V&&V!==L?`<div class="was"><s>${W(E2(V))}</s></div>`:"";return`<span class="t">${W(E2(L))}</span>${e(L)}${r}`}return V&&C!==!1?`<s class="cancelled">${W(E2(V))}</s>`:'<span class="dash">\u2014</span>'}function $3(L){return!L.on_at&&!L.off_at?"skipped":L.on_at&&L.planned_on_at&&L.on_at!==L.planned_on_at||L.off_at&&L.planned_off_at&&L.off_at!==L.planned_off_at||L.edits&&Object.keys(L.edits).length?"changed":null}function Y5(L){return L.on_at??L.off_at??L.planned_on_at??L.planned_off_at??""}function J5(L,V){let C=L.calendar;return[...(C?.holidays??[]).map(H=>V1(V,H.en,H.he)),...C?.parsha?[V1(V,`${h1.parsha} ${C.parsha.en}`,`${N2.parsha} ${C.parsha.he}`)]:[]]}function P3(L,V,C,H){let e=$3(L),r=e?`<span class="tag tag-${e}">${H1(C,e)}</span>`:"",M=L.entities.map(o=>`<bdi>${E(H(o))}</bdi>`).join(", ");return`
+          <tr class="${e??""}">
+            <td class="time">${q5(L.on_at,L.planned_on_at,L.on_enabled,V)}</td>
+            <td class="time">${q5(L.off_at,L.planned_off_at,L.off_enabled,V)}</td>
+            <td class="sched">
+              <div class="name"><bdi>${E(L.schedule_name)}</bdi>${r}</div>
+              <div class="rule"><bdi>${E(L.rule_name)}</bdi></div>
+            </td>
+            <td class="devices">${M}</td>
+          </tr>`}function R3(L,V,C,H){let e=I1(L.date),r=e.toLocaleDateString(void 0,{weekday:"long",month:"long",day:"numeric"}),M=X5[e.getDay()]??"",o=L.calendar,n=o?V1(V,o.hebrew_date.en,o.hebrew_date.he):"",p=J5(L,V),d=e.getDay()===6||!!o?.holidays.length,s=[...L.events].sort((f,S)=>Y5(f).localeCompare(Y5(S))),x=s.length?s.map(f=>P3(f,L.date,V,C)).join(""):`<tr><td colspan="4" class="empty">${H1(V,"nothing")}</td></tr>`;return`
+    <section class="day${d?" special":""}">
+      ${H?`<header class="day-head">
+        <div class="day-name">${V1(V,r,M)}</div>
+        <div class="hebrew-date">${n}</div>
+      </header>`:""}
+      ${H&&p.length?`<div class="badges">${p.map(f=>`<span class="badge">${f}</span>`).join("")}</div>`:""}
+      <table>
+        <colgroup><col class="c-time"><col class="c-time"><col class="c-sched"><col></colgroup>
+        <thead>
+          <tr>
+            <th>${H1(V,"on")}</th>
+            <th>${H1(V,"off")}</th>
+            <th>${H1(V,"schedule")}</th>
+            <th>${H1(V,"devices")}</th>
+          </tr>
+        </thead>
+        <tbody>${x}
+        </tbody>
+      </table>
+    </section>`}var D3=`
+  @page { size: auto; margin: 14mm 12mm 16mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: #1d2330; margin: 28px auto; max-width: 900px; padding: 0 24px;
+    font-size: 12.5px; line-height: 1.35;
+  }
+  .yi { margin-inline-start: 6px; font-weight: inherit; }
+  .masthead {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+    padding-bottom: 12px; border-bottom: 3px solid #1f4e79; margin-bottom: 18px;
+  }
+  .brand { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #1f4e79; font-weight: 700; }
+  h1 { font-size: 26px; margin: 2px 0 2px; font-weight: 700; letter-spacing: -.01em; }
+  .range { font-size: 14px; color: #4a5468; }
+  .mast-side { text-align: end; }
+  .mast-side .heb { font-size: 16px; font-weight: 600; }
+  .mast-side .sub { color: #4a5468; margin-top: 2px; }
+  .day {
+    break-inside: avoid; page-break-inside: avoid; margin-bottom: 16px;
+    border: 1px solid #d5dbe5; border-radius: 6px; overflow: hidden;
+  }
+  .day-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding: 8px 12px; background: #eef2f8; border-bottom: 1px solid #d5dbe5;
+    border-inline-start: 5px solid #1f4e79;
+  }
+  .day.special .day-head { background: #fbf5e4; border-inline-start-color: #b8892b; }
+  .day-name { font-size: 15px; font-weight: 700; }
+  .hebrew-date { font-size: 13.5px; color: #3b4558; font-weight: 600; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; padding: 7px 12px 0; }
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    background: #fdf1cf; color: #6b4e0e; border: 1px solid #ecd28a;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  .badges + table { margin-top: 4px; }
+  col.c-time { width: 84px; }
+  col.c-sched { width: 38%; }
+  th {
+    text-align: start; font-size: 10px; text-transform: uppercase; letter-spacing: .08em;
+    color: #6a7386; font-weight: 700; padding: 6px 12px 5px; border-bottom: 1px solid #d5dbe5;
+  }
+  td { padding: 7px 12px; vertical-align: top; border-bottom: 1px solid #edf0f5; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) td { background: #f8f9fc; }
+  td.time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.time .t { font-weight: 700; font-size: 13px; }
+  .plus { font-size: 9px; font-weight: 700; color: #1f4e79; margin-inline-start: 2px; }
+  .was { font-size: 10.5px; color: #8a93a5; }
+  .cancelled { color: #9aa2b2; }
+  .dash { color: #b3b9c6; }
+  .sched .name { font-weight: 700; }
+  .sched .rule { color: #5b6476; font-size: 11.5px; }
+  td.devices { color: #3b4558; }
+  td.empty { color: #7a8396; font-style: italic; text-align: center; padding: 14px; }
+  tr.skipped .name, tr.skipped .rule, tr.skipped td.devices { color: #9aa2b2; }
+  .tag {
+    display: inline-block; margin-inline-start: 8px; padding: 0 7px; border-radius: 3px;
+    font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; vertical-align: 1px;
+  }
+  .tag-skipped { background: #fde4e4; color: #9b1c1c; }
+  .tag-changed { background: #e3edfb; color: #1f4e79; }
+  [dir="rtl"] .tag { text-transform: none; letter-spacing: 0; }
+  footer.foot {
+    margin-top: 22px; padding-top: 8px; border-top: 1px solid #d5dbe5;
+    display: flex; justify-content: space-between; color: #7a8396; font-size: 10.5px;
+  }
+  @media print {
+    body { margin: 0; padding: 0; max-width: none; }
+  }
+`;function C3(L,V,C){let H=L.length===1,e=L[0],r=L[L.length-1],M={month:"long",day:"numeric",year:"numeric"},o="";if(e&&H)o=I1(e.date).toLocaleDateString(void 0,{weekday:"long",...M});else if(e&&r){let S=I1(e.date).toLocaleDateString(void 0,{month:"long",day:"numeric"}),l=I1(r.date).toLocaleDateString(void 0,M);o=`${S} \u2013 ${l}`}let n=W(o);if(H&&e&&V!=="en"){let S=I1(e.date),l=E(X5[S.getDay()]??"");n=V==="yi"?`<span dir="rtl">${l}</span> \xB7 ${W(S.toLocaleDateString(void 0,M))}`:`${W(o)} <span class="yi" dir="rtl">${l}</span>`}let p=(()=>{let S=e?.calendar?.hebrew_date,l=r?.calendar?.hebrew_date;return S?H||!l?V1(V,S.en,S.he):V1(V,`${S.en} \u2013 ${l.en}`,`${S.he} \u2013 ${l.he}`):""})(),d=L.find(S=>S.calendar?.parsha)?.calendar?.parsha,s=[p?`<div class="heb">${p}</div>`:"",!H&&d?`<div class="sub">${V1(V,`${h1.parsha} ${d.en}`,`${N2.parsha} ${d.he}`)}</div>`:"",H&&e?J5(e,V).map(S=>`<div class="sub">${S}</div>`).join(""):""].join(""),x=new Date().toLocaleString(void 0,{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}),f=H?h1.dayTitle:h1.title;return`<!DOCTYPE html>
 <html lang="${V==="yi"?"yi":"en"}" dir="${V==="yi"?"rtl":"ltr"}">
 <head>
 <meta charset="utf-8">
-<title>${H?D.dayTitle:D.title} \u2013 ${W(r)}</title>
-<style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; margin: 24px; color: #111; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .subtitle { color: #444; margin-bottom: 16px; }
-  .day { break-inside: avoid; border-top: 2px solid #111; padding: 6px 0 10px; }
-  .day h2 { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; margin: 0 0 4px; }
-  .hebrew-date { font-weight: normal; }
-  .notes { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  td { padding: 3px 6px 3px 0; vertical-align: top; border-bottom: 1px solid #ddd; }
-  td.time { white-space: nowrap; width: 1%; font-weight: 600; }
-  td.devices { color: #444; }
-  td.empty { color: #666; font-style: italic; }
-  .yi { margin-inline-start: 6px; }
-  @media print { body { margin: 0; } }
-</style>
+<title>${f} \u2013 ${E(o)}</title>
+<style>${D3}</style>
 </head>
 <body>
-  <h1>${A}</h1>
-  <div class="subtitle">${n}</div>
-  ${L.map(d=>k3(d,V,C)).join("")}
+  <header class="masthead">
+    <div>
+      <div class="brand">${W("Scheduler+")}</div>
+      <h1>${H1(V,H?"dayTitle":"title")}</h1>
+      <div class="range">${n}</div>
+    </div>
+    ${s?`<div class="mast-side">${s}</div>`:""}
+  </header>
+  ${L.map(S=>R3(S,V,C,!H)).join("")}
+  <footer class="foot">
+    <span>${W("Scheduler+")}</span>
+    <span>${H1(V,"printed")} ${W(x)}</span>
+  </footer>
 </body>
-</html>`}function N1(L){let V=L.getFullYear(),C=String(L.getMonth()+1).padStart(2,"0"),H=String(L.getDate()).padStart(2,"0");return`${V}-${C}-${H}`}function o2(){return N1(new Date)}function F2(L){let V=new Date(L);return`${String(V.getHours()).padStart(2,"0")}:${String(V.getMinutes()).padStart(2,"0")}`}function T3(L){return`${N1(L)}T${String(L.getHours()).padStart(2,"0")}:${String(L.getMinutes()).padStart(2,"0")}`}function A2(L){return`${L.schedule_id}|${L.rule_id}|${L.date??""}|${L.offset_minutes??0}`}var Y5="scheduler-plus-print-language";function B3(){try{let L=window.localStorage.getItem(Y5);return L==="yi"||L==="both"?L:"en"}catch{return"en"}}function P3(L){try{window.localStorage.setItem(Y5,L)}catch{}}function $(L){return new Date(L).toLocaleTimeString(void 0,{hour:"numeric",minute:"2-digit"})}function n2(L,V){let C=new Date(L),H=N1(C);return H>V?100:H<V?0:(C.getHours()*60+C.getMinutes())/(24*60)*100}function X5(L,V){let C=`${L.schedule_name} \xB7 ${L.rule_name}`;if(L.on_at!==null&&L.off_at!==null){let H=n2(L.on_at,V),e=n2(L.off_at,V);return{leftPct:H,widthPct:Math.max(e-H,1),title:`${C} (${$(L.on_at)} \u2192 ${$(L.off_at)})`}}return L.on_at!==null?{leftPct:n2(L.on_at,V),widthPct:1,title:`${C} (on at ${$(L.on_at)})`}:L.off_at===null?null:{leftPct:n2(L.off_at,V),widthPct:1,title:`${C} (off at ${$(L.off_at)})`}}function $3(L){return L.events.map(V=>X5(V,L.date)).filter(V=>V!==null)}function R3(L,V,C,H){return L<H&&C<V}function D3(L,V){let{on_at:C,off_at:H,schedule_id:e}=L;return C===null||H===null?!1:V.some(r=>r.schedule_id===e||r.on_at===null||r.off_at===null?!1:R3(C,H,r.on_at,r.off_at))}function E3(L,V){let C=new Map;for(let H of L){let e=C.get(H.schedule_id);e?e.push(H):C.set(H.schedule_id,[H])}return[...C.values()].map(H=>{let[{schedule_id:e,schedule_name:r}]=H,M=H.flatMap(A=>{let n=X5(A,V);return n?[{...n,conflict:D3(A,L)}]:[]});return{scheduleId:e,scheduleName:r,segments:M}}).sort((H,e)=>H.scheduleName.localeCompare(e.scheduleName))}function F3(L,V=4){let C=L.join(", ");return L.length<=V?{visible:C,full:C,overflow:0}:{visible:L.slice(0,V).join(", "),full:C,overflow:L.length-V}}var J5=["devices","climate"],C3={devices:"Lights & Switches",climate:"Climate"};function q5(L){return L==="climate"?"climate":"devices"}var N3=["all",...J5],I3={all:"All",...C3},g=class extends c{constructor(){super(...arguments);this._open=!1;this._viewMode="day";this._date=o2();this._reportFilter="all";this._events=[];this._weekDays=[];this._editOn="";this._editOff="";this._printLanguage="en";this._loading=!1;this._closeDialog=()=>{this._open=!1};this._handleViewModeChange=C=>{this._viewMode=C,this._load()};this._handleDateChange=C=>{this._date=C.target.value,this._load()};this._handleReportFilterChange=C=>{this._reportFilter=C.target.value,this._load()};this._handlePrintLanguageChange=C=>{this._printLanguage=C.target.value,P3(this._printLanguage)};this._print=()=>{let C=this._viewMode==="day"?[{date:this._date,events:this._events,calendar:this._calendar}]:this._weekDays,H=window.open("","_blank");if(!H){this._error="Allow pop-ups for Home Assistant to print.";return}H.document.open(),H.document.write(j5(C,this._printLanguage,e=>this._entityName(e))),H.document.close(),H.focus(),H.setTimeout(()=>H.print(),250)}}showDialog(){this._printLanguage=B3(),this._editingKey=void 0,this._editError=void 0,this._viewMode="day",this._date=o2(),this._reportFilter="all",this._open=!0,this._load()}_entityName(C){let H=this.hass.states[C]?.attributes.friendly_name;return typeof H=="string"?H:C}_matchesFilters(C){if(this._reportFilter!=="all"&&q5(C.device_type)!==this._reportFilter)return!1;let H=this.entityFilter;return!(H&&H.length>0&&!C.entities.some(e=>H.includes(e)))}async _load(){this._loading=!0,this._error=void 0;try{if(this._viewMode==="day"){let C=await y5(this.hass,this._date);this._calendar=C.calendar,this._events=C.events.filter(H=>this._matchesFilters(H))}else{let C=await X1(this.hass,this._date);this._weekDays=C.map(H=>({...H,events:H.events.filter(e=>this._matchesFilters(e))}))}}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._loading=!1}}_canEdit(C){if(!C.date)return!1;let H=new Date;return H.setDate(H.getDate()-1),C.date>=N1(H)}async _runEdit(C,H){let e=A2(C);this._busyKey=e,this._editError=void 0;try{await H(),this._editingKey=void 0,await this._load()}catch(r){this._editError={key:e,message:N(r)}}finally{this._busyKey=void 0}}_occurrenceKey(C){return{schedule_id:C.schedule_id,rule_id:C.rule_id,date:C.date}}_skipDay(C){this._runEdit(C,()=>q1(this.hass,{...this._occurrenceKey(C),side:"all",action:"skip"}))}_delayDay(C){let H=C.edits?.all?.action==="delay"?C.edits.all.minutes??0:0;this._runEdit(C,()=>q1(this.hass,{...this._occurrenceKey(C),side:"all",action:"delay",minutes:H+30}))}_restoreDay(C){this._runEdit(C,()=>_5(this.hass,this._occurrenceKey(C)))}_openChangeTime(C){let H=A2(C);if(this._editingKey===H){this._editingKey=void 0;return}let e=C.on_at??C.planned_on_at,r=C.off_at??C.planned_off_at;this._editOn=e?F2(e):"",this._editOff=r?F2(r):"",this._editingKey=H,this._editError=void 0}_saveChangeTime(C){let H=C.offset_minutes??0,e=(p,s)=>{if(!p||!s)return null;let x=new Date(`${N1(new Date(p))}T${s}`);return F2(p)===s?null:x},r=C.on_at??C.planned_on_at,M=C.off_at??C.planned_off_at,A=e(r,this._editOn),n=e(M,this._editOff),d=(p,s)=>q1(this.hass,{...this._occurrenceKey(C),side:p,action:"move",at:T3(new Date(s.getTime()-H*6e4))});this._runEdit(C,async()=>{let p=A!==null&&M!==null&&M!==void 0&&A>=new Date(M);p&&n&&await d("off",n),A&&await d("on",A),!p&&n&&await d("off",n)})}_renderCalendarLine(C){if(!C)return o;let H=[...C.holidays.map(e=>e.en),...C.parsha?[`Parshas ${C.parsha.en}`]:[]];return t`
+</html>`}function W1(L){let V=L.getFullYear(),C=String(L.getMonth()+1).padStart(2,"0"),H=String(L.getDate()).padStart(2,"0");return`${V}-${C}-${H}`}function A2(){return W1(new Date)}function I2(L){let V=new Date(L);return`${String(V.getHours()).padStart(2,"0")}:${String(V.getMinutes()).padStart(2,"0")}`}function E3(L){return`${W1(L)}T${String(L.getHours()).padStart(2,"0")}:${String(L.getMinutes()).padStart(2,"0")}`}function n2(L){return`${L.schedule_id}|${L.rule_id}|${L.date??""}|${L.offset_minutes??0}`}var V3="scheduler-plus-print-language";function F3(){try{let L=window.localStorage.getItem(V3);return L==="yi"||L==="both"?L:"en"}catch{return"en"}}function N3(L){try{window.localStorage.setItem(V3,L)}catch{}}function R(L){return new Date(L).toLocaleTimeString(void 0,{hour:"numeric",minute:"2-digit"})}function d2(L,V){let C=new Date(L),H=W1(C);return H>V?100:H<V?0:(C.getHours()*60+C.getMinutes())/(24*60)*100}function L3(L,V){let C=`${L.schedule_name} \xB7 ${L.rule_name}`;if(L.on_at!==null&&L.off_at!==null){let H=d2(L.on_at,V),e=d2(L.off_at,V);return{leftPct:H,widthPct:Math.max(e-H,1),title:`${C} (${R(L.on_at)} \u2192 ${R(L.off_at)})`}}return L.on_at!==null?{leftPct:d2(L.on_at,V),widthPct:1,title:`${C} (on at ${R(L.on_at)})`}:L.off_at===null?null:{leftPct:d2(L.off_at,V),widthPct:1,title:`${C} (off at ${R(L.off_at)})`}}function I3(L){return L.events.map(V=>L3(V,L.date)).filter(V=>V!==null)}function W3(L,V,C,H){return L<H&&C<V}function z3(L,V){let{on_at:C,off_at:H,schedule_id:e}=L;return C===null||H===null?!1:V.some(r=>r.schedule_id===e||r.on_at===null||r.off_at===null?!1:W3(C,H,r.on_at,r.off_at))}function U3(L,V){let C=new Map;for(let H of L){let e=C.get(H.schedule_id);e?e.push(H):C.set(H.schedule_id,[H])}return[...C.values()].map(H=>{let[{schedule_id:e,schedule_name:r}]=H,M=H.flatMap(o=>{let n=L3(o,V);return n?[{...n,conflict:z3(o,L)}]:[]});return{scheduleId:e,scheduleName:r,segments:M}}).sort((H,e)=>H.scheduleName.localeCompare(e.scheduleName))}function G3(L,V=4){let C=L.join(", ");return L.length<=V?{visible:C,full:C,overflow:0}:{visible:L.slice(0,V).join(", "),full:C,overflow:L.length-V}}var e3=["devices","climate"],r3={devices:"Lights & Switches",climate:"Climate"};function H3(L){return L==="climate"?"climate":"devices"}var Q3=["all",...e3],K3={all:"All",...r3},b=class extends c{constructor(){super(...arguments);this._open=!1;this._viewMode="day";this._date=A2();this._reportFilter="all";this._events=[];this._weekDays=[];this._editOn="";this._editOff="";this._printLanguage="en";this._loading=!1;this._closeDialog=()=>{this._open=!1};this._handleViewModeChange=C=>{this._viewMode=C,this._load()};this._handleDateChange=C=>{this._date=C.target.value,this._load()};this._handleReportFilterChange=C=>{this._reportFilter=C.target.value,this._load()};this._handlePrintLanguageChange=C=>{this._printLanguage=C.target.value,N3(this._printLanguage)};this._print=()=>{let C=this._viewMode==="day"?[{date:this._date,events:this._events,calendar:this._calendar}]:this._weekDays,H=window.open("","_blank");if(!H){this._error="Allow pop-ups for Home Assistant to print.";return}H.document.open(),H.document.write(C3(C,this._printLanguage,e=>this._entityName(e))),H.document.close(),H.focus(),H.setTimeout(()=>H.print(),250)}}showDialog(){this._printLanguage=F3(),this._editingKey=void 0,this._editError=void 0,this._viewMode="day",this._date=A2(),this._reportFilter="all",this._open=!0,this._load()}_entityName(C){let H=this.hass.states[C]?.attributes.friendly_name;return typeof H=="string"?H:C}_matchesFilters(C){if(this._reportFilter!=="all"&&H3(C.device_type)!==this._reportFilter)return!1;let H=this.entityFilter;return!(H&&H.length>0&&!C.entities.some(e=>H.includes(e)))}async _load(){this._loading=!0,this._error=void 0;try{if(this._viewMode==="day"){let C=await w5(this.hass,this._date);this._calendar=C.calendar,this._events=C.events.filter(H=>this._matchesFilters(H))}else{let C=await C2(this.hass,this._date);this._weekDays=C.map(H=>({...H,events:H.events.filter(e=>this._matchesFilters(e))}))}}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._loading=!1}}_canEdit(C){if(!C.date)return!1;let H=new Date;return H.setDate(H.getDate()-1),C.date>=W1(H)}async _runEdit(C,H){let e=n2(C);this._busyKey=e,this._editError=void 0;try{await H(),this._editingKey=void 0,await this._load()}catch(r){this._editError={key:e,message:N(r)}}finally{this._busyKey=void 0}}_occurrenceKey(C){return{schedule_id:C.schedule_id,rule_id:C.rule_id,date:C.date}}_skipDay(C){this._runEdit(C,()=>X1(this.hass,{...this._occurrenceKey(C),side:"all",action:"skip"}))}_delayDay(C){let H=C.edits?.all?.action==="delay"?C.edits.all.minutes??0:0;this._runEdit(C,()=>X1(this.hass,{...this._occurrenceKey(C),side:"all",action:"delay",minutes:H+30}))}_restoreDay(C){this._runEdit(C,()=>k5(this.hass,this._occurrenceKey(C)))}_openChangeTime(C){let H=n2(C);if(this._editingKey===H){this._editingKey=void 0;return}let e=C.on_at??C.planned_on_at,r=C.off_at??C.planned_off_at;this._editOn=e?I2(e):"",this._editOff=r?I2(r):"",this._editingKey=H,this._editError=void 0}_saveChangeTime(C){let H=C.offset_minutes??0,e=(d,s)=>{if(!d||!s)return null;let x=new Date(`${W1(new Date(d))}T${s}`);return I2(d)===s?null:x},r=C.on_at??C.planned_on_at,M=C.off_at??C.planned_off_at,o=e(r,this._editOn),n=e(M,this._editOff),p=(d,s)=>X1(this.hass,{...this._occurrenceKey(C),side:d,action:"move",at:E3(new Date(s.getTime()-H*6e4))});this._runEdit(C,async()=>{let d=o!==null&&M!==null&&M!==void 0&&o>=new Date(M);d&&n&&await p("off",n),o&&await p("on",o),!d&&n&&await p("off",n)})}_renderCalendarLine(C){if(!C)return A;let H=[...C.holidays.map(e=>e.en),...C.parsha?[`Parshas ${C.parsha.en}`]:[]];return t`
       <div class="calendar-line">
         <span>${C.hebrew_date.en}</span>
-        ${H.length?t`<span class="calendar-notes">${H.join(" \xB7 ")}</span>`:o}
+        ${H.length?t`<span class="calendar-notes">${H.join(" \xB7 ")}</span>`:A}
       </div>
     `}render(){return this._open?t`
       <ha-dialog open @closed=${this._closeDialog}>
@@ -2171,12 +2255,12 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                 .value=${this._reportFilter}
                 @change=${this._handleReportFilterChange}
               >
-                ${N3.map(C=>t`<option value=${C}>${I3[C]}</option>`)}
+                ${Q3.map(C=>t`<option value=${C}>${K3[C]}</option>`)}
               </select>
             </div>
           </div>
 
-          ${this._viewMode==="day"?this._renderCalendarLine(this._calendar):o}
+          ${this._viewMode==="day"?this._renderCalendarLine(this._calendar):A}
 
           <div class="content">
             ${this._viewMode==="day"?this._renderContent():this._renderWeekContent()}
@@ -2189,8 +2273,8 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
               .value=${this._printLanguage}
               @change=${this._handlePrintLanguageChange}
             >
-              ${Object.keys(E2).map(C=>t`<option value=${C} ?selected=${C===this._printLanguage}>
-                  ${E2[C]}
+              ${Object.keys(F2).map(C=>t`<option value=${C} ?selected=${C===this._printLanguage}>
+                  ${F2[C]}
                 </option>`)}
             </select>
             <button type="button" class="btn" ?disabled=${this._loading} @click=${this._print}>
@@ -2201,17 +2285,17 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           </div>
         </div>
       </ha-dialog>
-    `:o}_renderContent(){if(this._loading)return t`<div class="placeholder">Loading…</div>`;if(this._error)return t`<div class="placeholder error">${this._error}</div>`;if(this._events.length===0)return t`<div class="placeholder">No activity scheduled for this day.</div>`;let C=J5.map(H=>({group:H,events:this._events.filter(e=>q5(e.device_type)===H).sort((e,r)=>(e.on_at??e.off_at??e.planned_on_at??"").localeCompare(r.on_at??r.off_at??r.planned_on_at??""))})).filter(H=>H.events.length>0);return t`
+    `:A}_renderContent(){if(this._loading)return t`<div class="placeholder">Loading…</div>`;if(this._error)return t`<div class="placeholder error">${this._error}</div>`;if(this._events.length===0)return t`<div class="placeholder">No activity scheduled for this day.</div>`;let C=e3.map(H=>({group:H,events:this._events.filter(e=>H3(e.device_type)===H).sort((e,r)=>(e.on_at??e.off_at??e.planned_on_at??"").localeCompare(r.on_at??r.off_at??r.planned_on_at??""))})).filter(H=>H.events.length>0);return t`
       ${this._renderDayTimeline()}
       ${C.map(H=>t`
           <div class="group">
-            <h3 class="group-title">${C3[H.group]}</h3>
+            <h3 class="group-title">${r3[H.group]}</h3>
             <ul class="events">
               ${H.events.map(e=>this._renderEvent(e))}
             </ul>
           </div>
         `)}
-    `}_renderDayTimeline(){let C=E3(this._events,this._date),H=this._date===o2(),e=new Date,r=H?(e.getHours()*60+e.getMinutes())/(24*60)*100:null;return t`
+    `}_renderDayTimeline(){let C=U3(this._events,this._date),H=this._date===A2(),e=new Date,r=H?(e.getHours()*60+e.getMinutes())/(24*60)*100:null;return t`
       <div class="swimlanes">
         ${C.map(M=>t`
             <div class="swimlane">
@@ -2220,82 +2304,82 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                 <span class="day-timeline-tick" style="left: 25%"></span>
                 <span class="day-timeline-tick" style="left: 50%"></span>
                 <span class="day-timeline-tick" style="left: 75%"></span>
-                ${M.segments.map(A=>t`
+                ${M.segments.map(o=>t`
                     <span
-                      class="day-timeline-segment ${A.conflict?"conflict":""}"
-                      style="left: ${A.leftPct}%; width: ${A.widthPct}%"
-                      title="${A.conflict?"\u26A0 Overlaps another schedule - ":""}${A.title}"
+                      class="day-timeline-segment ${o.conflict?"conflict":""}"
+                      style="left: ${o.leftPct}%; width: ${o.widthPct}%"
+                      title="${o.conflict?"\u26A0 Overlaps another schedule - ":""}${o.title}"
                     ></span>
                   `)}
-                ${r!==null?t`<span class="day-timeline-now" style="left: ${r}%" title="Now"></span>`:o}
+                ${r!==null?t`<span class="day-timeline-now" style="left: ${r}%" title="Now"></span>`:A}
               </div>
             </div>
           `)}
       </div>
     `}_renderWeekContent(){return this._loading?t`<div class="placeholder">Loading…</div>`:this._error?t`<div class="placeholder error">${this._error}</div>`:this._weekDays.every(C=>C.events.length===0)?t`<div class="placeholder">No activity scheduled this week.</div>`:t`
       <div class="week-list">${this._weekDays.map(C=>this._renderWeekDay(C))}</div>
-    `}_renderWeekDay(C){let H=new Date(`${C.date}T00:00:00`).toLocaleDateString(void 0,{weekday:"long",month:"short",day:"numeric"}),e=C.date===o2(),r=[...C.events].sort((d,p)=>(d.on_at??d.off_at??d.planned_on_at??"").localeCompare(p.on_at??p.off_at??p.planned_on_at??"")),M=$3(C),A=new Date,n=e?(A.getHours()*60+A.getMinutes())/(24*60)*100:null;return t`
+    `}_renderWeekDay(C){let H=new Date(`${C.date}T00:00:00`).toLocaleDateString(void 0,{weekday:"long",month:"short",day:"numeric"}),e=C.date===A2(),r=[...C.events].sort((p,d)=>(p.on_at??p.off_at??p.planned_on_at??"").localeCompare(d.on_at??d.off_at??d.planned_on_at??"")),M=I3(C),o=new Date,n=e?(o.getHours()*60+o.getMinutes())/(24*60)*100:null;return t`
       <div class="week-day">
         <div class="week-day-header">
           <span class=${e?"today":""}>${H}</span>
-          ${e?t`<span class="today-badge">Today</span>`:o}
+          ${e?t`<span class="today-badge">Today</span>`:A}
         </div>
         ${this._renderCalendarLine(C.calendar)}
         <div class="day-timeline" title="12 AM to 12 AM">
           <span class="day-timeline-tick" style="left: 25%"></span>
           <span class="day-timeline-tick" style="left: 50%"></span>
           <span class="day-timeline-tick" style="left: 75%"></span>
-          ${M.map(d=>t`
+          ${M.map(p=>t`
               <span
                 class="day-timeline-segment"
-                style="left: ${d.leftPct}%; width: ${d.widthPct}%"
-                title=${d.title}
+                style="left: ${p.leftPct}%; width: ${p.widthPct}%"
+                title=${p.title}
               ></span>
             `)}
-          ${n!==null?t`<span class="day-timeline-now" style="left: ${n}%" title="Now"></span>`:o}
+          ${n!==null?t`<span class="day-timeline-now" style="left: ${n}%" title="Now"></span>`:A}
         </div>
-        ${r.length===0?t`<div class="placeholder small">Nothing scheduled</div>`:t`<ul class="events">${r.map(d=>this._renderEvent(d))}</ul>`}
+        ${r.length===0?t`<div class="placeholder small">Nothing scheduled</div>`:t`<ul class="events">${r.map(p=>this._renderEvent(p))}</ul>`}
       </div>
-    `}_renderEvent(C){let H=C.on_at!==null&&C.off_at!==null&&C.off_at.slice(0,10)!==C.on_at.slice(0,10),e=P(C.device_type,C.action),r=F3(C.entities.map(x=>this._entityName(x))),M=C.edits??{},A=M.all?.action==="skip",n=Object.keys(M).length>0,d=A2(C),p=this._busyKey===d,s=C.planned_on_at&&C.planned_off_at?`${$(C.planned_on_at)} \u2192 ${$(C.planned_off_at)}`:C.planned_on_at?`on at ${$(C.planned_on_at)}`:C.planned_off_at?`off at ${$(C.planned_off_at)}`:"";return t`
-      <li class="event ${A?"skipped":""}">
+    `}_renderEvent(C){let H=C.on_at!==null&&C.off_at!==null&&C.off_at.slice(0,10)!==C.on_at.slice(0,10),e=P(C.device_type,C.action),r=G3(C.entities.map(x=>this._entityName(x))),M=C.edits??{},o=M.all?.action==="skip",n=Object.keys(M).length>0,p=n2(C),d=this._busyKey===p,s=C.planned_on_at&&C.planned_off_at?`${R(C.planned_on_at)} \u2192 ${R(C.planned_off_at)}`:C.planned_on_at?`on at ${R(C.planned_on_at)}`:C.planned_off_at?`off at ${R(C.planned_off_at)}`:"";return t`
+      <li class="event ${o?"skipped":""}">
         <div class="event-top">
           <span class="event-time">
-            ${A||C.on_at===null&&C.off_at===null?t`Skipped this day`:C.on_at!==null&&C.off_at!==null?t`${$(C.on_at)} → ${$(C.off_at)}`:C.on_at!==null?t`On at ${$(C.on_at)}${C.off_enabled?t` <span class="hint">· off skipped</span>`:o}`:t`Off at ${$(C.off_at)}${C.on_enabled?t` <span class="hint">· on skipped</span>`:o}`}
+            ${o||C.on_at===null&&C.off_at===null?t`Skipped this day`:C.on_at!==null&&C.off_at!==null?t`${R(C.on_at)} → ${R(C.off_at)}`:C.on_at!==null?t`On at ${R(C.on_at)}${C.off_enabled?t` <span class="hint">· off skipped</span>`:A}`:t`Off at ${R(C.off_at)}${C.on_enabled?t` <span class="hint">· on skipped</span>`:A}`}
           </span>
-          ${H?t`<span class="hint">next day</span>`:o}
-          ${C.offset_minutes?t`<span class="hint">${C.offset_minutes>0?"+":""}${C.offset_minutes} min stagger</span>`:o}
+          ${H?t`<span class="hint">next day</span>`:A}
+          ${C.offset_minutes?t`<span class="hint">${C.offset_minutes>0?"+":""}${C.offset_minutes} min stagger</span>`:A}
         </div>
-        ${n&&s?t`<span class="edit-note">Changed for this day only · usually ${s}</span>`:o}
+        ${n&&s?t`<span class="edit-note">Changed for this day only · usually ${s}</span>`:A}
         <span class="event-name">${C.schedule_name} · ${C.rule_name}</span>
-        ${e?t`<span class="event-action">${e}</span>`:o}
-        ${C.outdoor_condition?t`<span class="event-action">${D5(C.outdoor_condition)}</span>`:o}
+        ${e?t`<span class="event-action">${e}</span>`:A}
+        ${C.outdoor_condition?t`<span class="event-action">${F5(C.outdoor_condition)}</span>`:A}
         <span class="event-entities" title=${r.full}>
-          ${r.visible}${r.overflow>0?t` <span class="event-entities-more">+${r.overflow} more</span>`:o}
+          ${r.visible}${r.overflow>0?t` <span class="event-entities-more">+${r.overflow} more</span>`:A}
         </span>
-        ${this._canEdit(C)?this._renderEventActions(C,n,A,p):o}
-        ${this._editError?.key===d?t`<span class="edit-error">${this._editError.message}</span>`:o}
+        ${this._canEdit(C)?this._renderEventActions(C,n,o,d):A}
+        ${this._editError?.key===p?t`<span class="edit-error">${this._editError.message}</span>`:A}
       </li>
-    `}_renderEventActions(C,H,e,r){let M=this._editingKey===A2(C),A=!C.time_plan;return t`
+    `}_renderEventActions(C,H,e,r){let M=this._editingKey===n2(C),o=!C.time_plan;return t`
       <div class="event-actions">
-        ${e?o:t`
+        ${e?A:t`
               <button type="button" class="chip-btn" ?disabled=${r} @click=${()=>this._skipDay(C)}>
                 Skip this day
               </button>
               <button type="button" class="chip-btn" ?disabled=${r} @click=${()=>this._delayDay(C)}>
                 Delay 30 min
               </button>
-              ${A?t`<button
+              ${o?t`<button
                     type="button"
                     class="chip-btn ${M?"active":""}"
                     ?disabled=${r}
                     @click=${()=>this._openChangeTime(C)}
                   >
                     Change time
-                  </button>`:o}
+                  </button>`:A}
             `}
         ${H?t`<button type="button" class="chip-btn" ?disabled=${r} @click=${()=>this._restoreDay(C)}>
               Restore
-            </button>`:o}
+            </button>`:A}
       </div>
       ${M?t`
             <div class="change-time">
@@ -2307,7 +2391,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                       .value=${this._editOn}
                       @input=${n=>{this._editOn=n.target.value}}
                     />
-                  </label>`:o}
+                  </label>`:A}
               ${C.off_enabled!==!1?t`<label>
                     Off
                     <input
@@ -2316,14 +2400,14 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                       .value=${this._editOff}
                       @input=${n=>{this._editOff=n.target.value}}
                     />
-                  </label>`:o}
+                  </label>`:A}
               <button type="button" class="btn" ?disabled=${r} @click=${()=>this._saveChangeTime(C)}>
                 Save for this day
               </button>
               <span class="hint">Only this day changes; the rule stays as it is.</span>
             </div>
-          `:o}
-    `}};g.styles=u`
+          `:A}
+    `}};b.styles=u`
     .form {
       display: flex;
       flex-direction: column;
@@ -2632,7 +2716,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
     .btn:hover {
       background: var(--secondary-background-color, rgba(0, 0, 0, 0.06));
     }
-  `,i([v({attribute:!1})],g.prototype,"hass",2),i([v({attribute:!1})],g.prototype,"entityFilter",2),i([a()],g.prototype,"_open",2),i([a()],g.prototype,"_viewMode",2),i([a()],g.prototype,"_date",2),i([a()],g.prototype,"_reportFilter",2),i([a()],g.prototype,"_events",2),i([a()],g.prototype,"_weekDays",2),i([a()],g.prototype,"_calendar",2),i([a()],g.prototype,"_editingKey",2),i([a()],g.prototype,"_editOn",2),i([a()],g.prototype,"_editOff",2),i([a()],g.prototype,"_busyKey",2),i([a()],g.prototype,"_editError",2),i([a()],g.prototype,"_printLanguage",2),i([a()],g.prototype,"_loading",2),i([a()],g.prototype,"_error",2),g=i([Z("scheduler-plus-day-view")],g);var F=class extends c{constructor(){super(...arguments);this._open=!1;this._until="";this._saving=!1;this._closeDialog=()=>{this._open=!1};this._save=async()=>{if(this._schedule){if(!this._until){this._error="Pick a date to pause through.";return}this._saving=!0,this._error=void 0;try{await Q(this.hass,this._schedule.id,{...M1(this._schedule),override_until:this._until}),this._open=!1,this.dispatchEvent(new CustomEvent("schedule-plus-saved"))}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._saving=!1}}}}showDialog(C){this._schedule=C,this._until=C.override_until??"",this._error=void 0,this._open=!0}render(){return!this._open||!this._schedule?o:t`
+  `,i([v({attribute:!1})],b.prototype,"hass",2),i([v({attribute:!1})],b.prototype,"entityFilter",2),i([a()],b.prototype,"_open",2),i([a()],b.prototype,"_viewMode",2),i([a()],b.prototype,"_date",2),i([a()],b.prototype,"_reportFilter",2),i([a()],b.prototype,"_events",2),i([a()],b.prototype,"_weekDays",2),i([a()],b.prototype,"_calendar",2),i([a()],b.prototype,"_editingKey",2),i([a()],b.prototype,"_editOn",2),i([a()],b.prototype,"_editOff",2),i([a()],b.prototype,"_busyKey",2),i([a()],b.prototype,"_editError",2),i([a()],b.prototype,"_printLanguage",2),i([a()],b.prototype,"_loading",2),i([a()],b.prototype,"_error",2),b=i([Z("scheduler-plus-day-view")],b);var F=class extends c{constructor(){super(...arguments);this._open=!1;this._until="";this._saving=!1;this._closeDialog=()=>{this._open=!1};this._save=async()=>{if(this._schedule){if(!this._until){this._error="Pick a date to pause through.";return}this._saving=!0,this._error=void 0;try{await Q(this.hass,this._schedule.id,{...i1(this._schedule),override_until:this._until}),this._open=!1,this.dispatchEvent(new CustomEvent("schedule-plus-saved"))}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._saving=!1}}}}showDialog(C){this._schedule=C,this._until=C.override_until??"",this._error=void 0,this._open=!0}render(){return!this._open||!this._schedule?A:t`
       <ha-dialog open @closed=${this._closeDialog}>
         <div class="form">
           <div class="dialog-title">Pause "${this._schedule.name}"</div>
@@ -2641,7 +2725,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             resumes automatically the next day - nothing to remember to turn
             back on.
           </span>
-          ${this._error?t`<div class="error">${this._error}</div>`:o}
+          ${this._error?t`<div class="error">${this._error}</div>`:A}
 
           <label class="field-label" for="override-until">Paused through</label>
           <input
@@ -2730,7 +2814,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
     .btn-primary:hover {
       filter: brightness(0.95);
     }
-  `,i([v({attribute:!1})],F.prototype,"hass",2),i([a()],F.prototype,"_open",2),i([a()],F.prototype,"_schedule",2),i([a()],F.prototype,"_until",2),i([a()],F.prototype,"_saving",2),i([a()],F.prototype,"_error",2),F=i([Z("scheduler-plus-override-dialog")],F);var k=class extends c{constructor(){super(...arguments);this._open=!1;this._weekdayDays=[];this._weekendDays=[];this._workingHoursStart="09:00";this._workingHoursEnd="17:00";this._loading=!1;this._saving=!1;this._closeDialog=()=>{this._open=!1};this._toggleWeekdayDay=C=>{this._weekdayDays=this._weekdayDays.includes(C)?this._weekdayDays.filter(H=>H!==C):[...this._weekdayDays,C],this._weekendDays=this._weekendDays.filter(H=>H!==C)};this._toggleWeekendDay=C=>{this._weekendDays=this._weekendDays.includes(C)?this._weekendDays.filter(H=>H!==C):[...this._weekendDays,C],this._weekdayDays=this._weekdayDays.filter(H=>H!==C)};this._save=async()=>{if(this._weekdayDays.length===0){this._error="At least one weekday day is required.";return}if(this._weekendDays.length===0){this._error="At least one weekend day is required.";return}this._saving=!0,this._error=void 0;try{let C={weekday_days:this._weekdayDays,weekend_days:this._weekendDays,working_hours_start:this._workingHoursStart,working_hours_end:this._workingHoursEnd};await O5(this.hass,C),this._open=!1}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._saving=!1}}}showDialog(){this._open=!0,this._load()}async _load(){this._loading=!0,this._error=void 0;try{let C=await j1(this.hass);this._weekdayDays=[...C.weekday_days],this._weekendDays=[...C.weekend_days],this._workingHoursStart=C.working_hours_start.slice(0,5),this._workingHoursEnd=C.working_hours_end.slice(0,5)}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._loading=!1}}render(){return this._open?t`
+  `,i([v({attribute:!1})],F.prototype,"hass",2),i([a()],F.prototype,"_open",2),i([a()],F.prototype,"_schedule",2),i([a()],F.prototype,"_until",2),i([a()],F.prototype,"_saving",2),i([a()],F.prototype,"_error",2),F=i([Z("scheduler-plus-override-dialog")],F);var T=class extends c{constructor(){super(...arguments);this._open=!1;this._weekdayDays=[];this._weekendDays=[];this._workingHoursStart="09:00";this._workingHoursEnd="17:00";this._loading=!1;this._saving=!1;this._closeDialog=()=>{this._open=!1};this._toggleWeekdayDay=C=>{this._weekdayDays=this._weekdayDays.includes(C)?this._weekdayDays.filter(H=>H!==C):[...this._weekdayDays,C],this._weekendDays=this._weekendDays.filter(H=>H!==C)};this._toggleWeekendDay=C=>{this._weekendDays=this._weekendDays.includes(C)?this._weekendDays.filter(H=>H!==C):[...this._weekendDays,C],this._weekdayDays=this._weekdayDays.filter(H=>H!==C)};this._save=async()=>{if(this._weekdayDays.length===0){this._error="At least one weekday day is required.";return}if(this._weekendDays.length===0){this._error="At least one weekend day is required.";return}this._saving=!0,this._error=void 0;try{let C={weekday_days:this._weekdayDays,weekend_days:this._weekendDays,working_hours_start:this._workingHoursStart,working_hours_end:this._workingHoursEnd};await _5(this.hass,C),this._open=!1}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._saving=!1}}}showDialog(){this._open=!0,this._load()}async _load(){this._loading=!0,this._error=void 0;try{let C=await Y1(this.hass);this._weekdayDays=[...C.weekday_days],this._weekendDays=[...C.weekend_days],this._workingHoursStart=C.working_hours_start.slice(0,5),this._workingHoursEnd=C.working_hours_end.slice(0,5)}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._loading=!1}}render(){return this._open?t`
       <ha-dialog open @closed=${this._closeDialog}>
         <div class="form">
           <div class="dialog-title">My preferences</div>
@@ -2739,12 +2823,12 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             editor's quick-fill presets. Only affects your account - not
             shared with other users.
           </span>
-          ${this._error?t`<div class="error">${this._error}</div>`:o}
+          ${this._error?t`<div class="error">${this._error}</div>`:A}
 
           ${this._loading?t`<div class="placeholder">Loading…</div>`:t`
                 <label class="field-label">Weekday days</label>
                 <div class="days">
-                  ${y.map(C=>t`
+                  ${w.map(C=>t`
                       <button
                         type="button"
                         class="day-chip ${this._weekdayDays.includes(C)?"active":""}"
@@ -2757,7 +2841,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
 
                 <label class="field-label">Weekend days</label>
                 <div class="days">
-                  ${y.map(C=>t`
+                  ${w.map(C=>t`
                       <button
                         type="button"
                         class="day-chip ${this._weekendDays.includes(C)?"active":""}"
@@ -2809,7 +2893,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           </div>
         </div>
       </ha-dialog>
-    `:o}};k.styles=u`
+    `:A}};T.styles=u`
     .form {
       display: flex;
       flex-direction: column;
@@ -2908,7 +2992,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
     .btn-primary:hover {
       filter: brightness(0.95);
     }
-  `,i([v({attribute:!1})],k.prototype,"hass",2),i([a()],k.prototype,"_open",2),i([a()],k.prototype,"_weekdayDays",2),i([a()],k.prototype,"_weekendDays",2),i([a()],k.prototype,"_workingHoursStart",2),i([a()],k.prototype,"_workingHoursEnd",2),i([a()],k.prototype,"_loading",2),i([a()],k.prototype,"_saving",2),i([a()],k.prototype,"_error",2),k=i([Z("scheduler-plus-preferences")],k);function H3(L){return new Date(L).toLocaleTimeString(void 0,{hour:"numeric",minute:"2-digit"})}function W3(L){return new Date(`${L}T00:00:00`).toLocaleDateString(void 0,{month:"short",day:"numeric"})}function d2(L){return`Overlaps "${L.conflicting_schedule_name}" -> "${L.conflicting_rule_name}" on ${W3(L.date)}, ${H3(L.conflicting_on_at)} - ${H3(L.conflicting_off_at)}`}async function p2(L,V){let H=(await m1(L)).find(M=>M.id===V.conflicting_schedule_id);if(!H)throw new Error(`"${V.conflicting_schedule_name}" no longer exists.`);let e=!1,r=H.rules.map(M=>M.id!==V.conflicting_rule_id?M:(e=!0,M.date_mode==="include"?{...M,dates:M.dates.filter(A=>A!==V.date)}:{...M,date_mode:"exclude",dates:M.dates.includes(V.date)?M.dates:[...M.dates,V.date]}));if(!e)throw new Error(`"${V.conflicting_rule_name}" no longer exists.`);await Q(L,H.id,{...M1(H),rules:r})}function V3(){let L=new Date;return`${L.getFullYear()}-${String(L.getMonth()+1).padStart(2,"0")}-${String(L.getDate()).padStart(2,"0")}`}var O=class extends c{constructor(){super(...arguments);this._open=!1;this._entities=[];this._name="";this._date=V3();this._onTime="18:00";this._offTime="22:00";this._saving=!1;this._checkingConflicts=!1;this._conflicts=[];this._closeDialog=()=>{this._open=!1};this._save=async()=>{if(this._entities.length===0){this._error="At least one entity is required.";return}let C=this._buildInput();this._checkingConflicts=!0,this._error=void 0;try{let H=await H2(this.hass,null,C);H.length===0?(this._conflicts=[],await this._persist(C)):this._conflicts=H}catch(H){this._error=H instanceof Error?H.message:String(H)}finally{this._checkingConflicts=!1}};this._createAnyway=()=>{this._persist(this._buildInput())};this._excludeConflict=async C=>{try{await p2(this.hass,C),this._conflicts=this._conflicts.filter(H=>!(H.conflicting_rule_id===C.conflicting_rule_id&&H.date===C.date)),this._conflicts.length===0&&await this._persist(this._buildInput())}catch(H){window.alert(H instanceof Error?H.message:String(H))}}}showDialog(){this._entities=[],this._date=V3(),this._name="",this._onTime="18:00",this._offTime="22:00",this._conflicts=[],this._error=void 0,this._open=!0}_buildInput(){let C={name:"Quick event",enabled:!0,days:[...y],date_mode:"include",dates:[this._date],date_ranges:[],day_conditions:[],on_time:{provider:"fixed",params:{time:this._onTime}},off_time:{provider:"fixed",params:{time:this._offTime}},on_enabled:!0,off_enabled:!0,allow_override:!0,override_grace_minutes:15,action:{},off_action:null};return{name:this._name.trim()||`Event \u2013 ${this._date}`,device_type:"light_switch",entities:this._entities,enabled:!0,rules:[C]}}async _persist(C){this._saving=!0,this._error=void 0;try{await K1(this.hass,C),this._open=!1,this.dispatchEvent(new CustomEvent("schedule-plus-saved"))}catch(H){this._error=H instanceof Error?H.message:String(H)}finally{this._saving=!1}}render(){return this._open?t`
+  `,i([v({attribute:!1})],T.prototype,"hass",2),i([a()],T.prototype,"_open",2),i([a()],T.prototype,"_weekdayDays",2),i([a()],T.prototype,"_weekendDays",2),i([a()],T.prototype,"_workingHoursStart",2),i([a()],T.prototype,"_workingHoursEnd",2),i([a()],T.prototype,"_loading",2),i([a()],T.prototype,"_saving",2),i([a()],T.prototype,"_error",2),T=i([Z("scheduler-plus-preferences")],T);function t3(L){return new Date(L).toLocaleTimeString(void 0,{hour:"numeric",minute:"2-digit"})}function j3(L){return new Date(`${L}T00:00:00`).toLocaleDateString(void 0,{month:"short",day:"numeric"})}function p2(L){return`Overlaps "${L.conflicting_schedule_name}" -> "${L.conflicting_rule_name}" on ${j3(L.date)}, ${t3(L.conflicting_on_at)} - ${t3(L.conflicting_off_at)}`}async function l2(L,V){let H=(await m1(L)).find(M=>M.id===V.conflicting_schedule_id);if(!H)throw new Error(`"${V.conflicting_schedule_name}" no longer exists.`);let e=!1,r=H.rules.map(M=>M.id!==V.conflicting_rule_id?M:(e=!0,M.date_mode==="include"?{...M,dates:M.dates.filter(o=>o!==V.date)}:{...M,date_mode:"exclude",dates:M.dates.includes(V.date)?M.dates:[...M.dates,V.date]}));if(!e)throw new Error(`"${V.conflicting_rule_name}" no longer exists.`);await Q(L,H.id,{...i1(H),rules:r})}function M3(){let L=new Date;return`${L.getFullYear()}-${String(L.getMonth()+1).padStart(2,"0")}-${String(L.getDate()).padStart(2,"0")}`}var _=class extends c{constructor(){super(...arguments);this._open=!1;this._entities=[];this._name="";this._date=M3();this._onTime="18:00";this._offTime="22:00";this._saving=!1;this._checkingConflicts=!1;this._conflicts=[];this._closeDialog=()=>{this._open=!1};this._save=async()=>{if(this._entities.length===0){this._error="At least one entity is required.";return}let C=this._buildInput();this._checkingConflicts=!0,this._error=void 0;try{let H=await L2(this.hass,null,C);H.length===0?(this._conflicts=[],await this._persist(C)):this._conflicts=H}catch(H){this._error=H instanceof Error?H.message:String(H)}finally{this._checkingConflicts=!1}};this._createAnyway=()=>{this._persist(this._buildInput())};this._excludeConflict=async C=>{try{await l2(this.hass,C),this._conflicts=this._conflicts.filter(H=>!(H.conflicting_rule_id===C.conflicting_rule_id&&H.date===C.date)),this._conflicts.length===0&&await this._persist(this._buildInput())}catch(H){window.alert(H instanceof Error?H.message:String(H))}}}showDialog(){this._entities=[],this._date=M3(),this._name="",this._onTime="18:00",this._offTime="22:00",this._conflicts=[],this._error=void 0,this._open=!0}_buildInput(){let C={name:"Quick event",enabled:!0,days:[...w],date_mode:"include",dates:[this._date],date_ranges:[],day_conditions:[],on_time:{provider:"fixed",params:{time:this._onTime}},off_time:{provider:"fixed",params:{time:this._offTime}},on_enabled:!0,off_enabled:!0,allow_override:!0,override_grace_minutes:15,action:{},off_action:null};return{name:this._name.trim()||`Event \u2013 ${this._date}`,device_type:"light_switch",entities:this._entities,enabled:!0,rules:[C]}}async _persist(C){this._saving=!0,this._error=void 0;try{await q1(this.hass,C),this._open=!1,this.dispatchEvent(new CustomEvent("schedule-plus-saved"))}catch(H){this._error=H instanceof Error?H.message:String(H)}finally{this._saving=!1}}render(){return this._open?t`
       <ha-dialog open @closed=${this._closeDialog}>
         <div class="form">
           <div class="dialog-title">Quick event</div>
@@ -2916,7 +3000,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             A one-off on/off for a single date - lights and switches only.
             For climate or a recurring schedule, use Add schedule instead.
           </span>
-          ${this._error?t`<div class="error">${this._error}</div>`:o}
+          ${this._error?t`<div class="error">${this._error}</div>`:A}
 
           <label class="field-label" for="event-name">Name</label>
           <input
@@ -2932,7 +3016,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           <scheduler-plus-entity-multi-picker
             .hass=${this.hass}
             .value=${this._entities}
-            .domains=${V2.light_switch}
+            .domains=${e2.light_switch}
             .includeEntities=${this.entityFilter}
             @value-changed=${C=>{this._entities=C.detail.value}}
           ></scheduler-plus-entity-multi-picker>
@@ -2969,7 +3053,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             </div>
           </div>
 
-          ${this._conflicts.length>0?this._renderConflictPanel():o}
+          ${this._conflicts.length>0?this._renderConflictPanel():A}
 
           <div class="dialog-actions">
             <button
@@ -2991,7 +3075,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           </div>
         </div>
       </ha-dialog>
-    `:o}_renderConflictPanel(){return t`
+    `:A}_renderConflictPanel(){return t`
       <div class="conflict-panel">
         <span class="conflict-title">
           This overlaps ${this._conflicts.length===1?"another schedule":"other schedules"}
@@ -3000,7 +3084,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           ${this._conflicts.map(C=>t`
               <li class="conflict-row">
                 <div class="conflict-info">
-                  <span>${d2(C)}</span>
+                  <span>${p2(C)}</span>
                   <span class="hint">${C.entity_ids.join(", ")}</span>
                 </div>
                 ${C.fixable?t`
@@ -3017,7 +3101,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
         </ul>
         <button type="button" class="btn" @click=${this._createAnyway}>Create anyway</button>
       </div>
-    `}};O.styles=u`
+    `}};_.styles=u`
     .form {
       display: flex;
       flex-direction: column;
@@ -3128,7 +3212,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
     .btn-primary:hover {
       filter: brightness(0.95);
     }
-  `,i([v({attribute:!1})],O.prototype,"hass",2),i([v({attribute:!1})],O.prototype,"entityFilter",2),i([a()],O.prototype,"_open",2),i([a()],O.prototype,"_entities",2),i([a()],O.prototype,"_name",2),i([a()],O.prototype,"_date",2),i([a()],O.prototype,"_onTime",2),i([a()],O.prototype,"_offTime",2),i([a()],O.prototype,"_saving",2),i([a()],O.prototype,"_checkingConflicts",2),i([a()],O.prototype,"_conflicts",2),i([a()],O.prototype,"_error",2),O=i([Z("scheduler-plus-quick-event-dialog")],O);function N2(L,V,C){let H=new Date(L).getTime(),e=new Date(V).getTime(),r=new Date(C).getTime();if(!(r>e))return 0;let M=(H-e)/(r-e)*100;return Math.min(100,Math.max(0,M))}function L3(L,V,C){let H=new Date(V).getTime(),e=new Date(C).getTime(),r=Math.min(100,Math.max(0,L));return new Date(H+(e-H)*r/100).toISOString()}function e3(L,V,C){let H=[];for(let e=0;e<L.length;e+=1){let r=L[e];if(!r||r.state!=="on")continue;let M=L[e+1],A=N2(r.at,V,C),n=M?N2(M.at,V,C):100;H.push({leftPct:A,widthPct:Math.max(n-A,.4),title:M?`On: ${h1(r.at)} \u2192 ${h1(M.at)}`:`On since ${h1(r.at)} (ongoing)`})}return H}function I2(L,V){return L.map(C=>({at:C.at,value:C.attributes[V]})).filter(C=>typeof C.value=="number")}function r3(L,V){let C=V.flatMap(A=>I2(L,A).map(n=>n.value));if(C.length===0)return null;let H=Math.min(...C),e=Math.max(...C),M=(e-H||Math.abs(e)||1)*.08;return{min:H-M,max:e+M}}function l2(L,V){let C=V.max-V.min||1;return 100-(L-V.min)/C*100}function W2(L,V,C,H,e){let r=I2(L,V);return r.length===0?null:{path:r.map((A,n)=>{let d=N2(A.at,H,e),p=l2(A.value,C);return`${n===0?"M":"L"}${d.toFixed(2)},${p.toFixed(2)}`}).join(" ")}}function z2(L,V,C){let H=I2(L,V);if(H.length===0)return null;let e=new Date(C).getTime(),r=H[0];for(let M of H){if(new Date(M.at).getTime()>e)break;r=M}return r.value}function h1(L){return new Date(L).toLocaleString(void 0,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}function A1(L){return`${Math.round(L*10)/10}\xB0`}var z3=["current_temperature","temperature"],U3=1e4;function U2(L){let V=L.getFullYear(),C=String(L.getMonth()+1).padStart(2,"0"),H=String(L.getDate()).padStart(2,"0");return`${V}-${C}-${H}`}function G3(){return U2(new Date)}function Q3(){let L=new Date;return L.setDate(L.getDate()-6),U2(L)}function t3(L){let V=L.replace(/_/g," ");return V.charAt(0).toUpperCase()+V.slice(1)}function K3(L,V){if(L==="climate"){let C=[],H=V.attributes.temperature,e=V.attributes.current_temperature,r=V.attributes.hvac_action;return typeof H=="number"&&C.push(`Target ${A1(H)}`),typeof e=="number"&&C.push(`Room ${A1(e)}`),typeof r=="string"&&r&&C.push(t3(r)),C.join(" \xB7 ")}if(L==="light"){let C=V.attributes.brightness;return typeof C=="number"?`Brightness ${Math.round(C/255*100)}%`:""}return""}function j3(L){return L.source==="rule"?`Scheduler+: ${L.rule_name} (${L.schedule_name})`:"Other"}var q3={climate:L=>`${L.state}|${L.attributes.temperature}|${L.attributes.hvac_action}`};function Y3(L,V){let C=q3[V];if(!C)return L;let H=[],e;for(let r of L){let M=C(r);(H.length===0||M!==e)&&(H.push(r),e=M)}return H}function X3(L){let V=new Map;for(let C of L){let H=new Date(C.at),e=U2(H),r=V.get(e)??[];r.push(C),V.set(e,r)}return[...V.entries()].map(([C,H])=>({key:C,label:new Intl.DateTimeFormat(void 0,{weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(new Date(`${C}T12:00:00`)),points:H}))}var T=class extends c{constructor(){super(...arguments);this._entities=[];this._startDate=Q3();this._endDate=G3();this._loading=!1;this._handleEntitiesChanged=C=>{this._entities=C.detail.value};this._handleStartDateChange=C=>{this._startDate=C.target.value};this._handleEndDateChange=C=>{this._endDate=C.target.value};this._generate=async()=>{if(!this._canGenerate){this._error=this._entities.length===0?"Pick at least one entity.":"Start date must not be after end date.";return}this._loading=!0,this._error=void 0;try{this._report=await k5(this.hass,this._entities,this._startDate,this._endDate)}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._loading=!1}};this._downloadPdf=async()=>{if(!this._canGenerate)return;let C={},H=this.hass.auth?.data?.access_token;H&&(C.Authorization=`Bearer ${H}`);let e=await fetch(T5(this._entities,this._startDate,this._endDate),{headers:C});if(!e.ok)throw new Error(`PDF download failed (${e.status} ${e.statusText})`);let r=await e.blob(),M=URL.createObjectURL(r),A=document.createElement("a");A.href=M,A.download="scheduler-plus-report.pdf";try{A.click()}finally{let n=window;n.externalApp||n.externalAppV2?window.setTimeout(()=>URL.revokeObjectURL(M),U3):URL.revokeObjectURL(M)}};this._handleChartMouseMove=(C,H)=>{let e=H.currentTarget.getBoundingClientRect();if(e.width===0)return;let r=Math.min(100,Math.max(0,(H.clientX-e.left)/e.width*100)),M=L3(r,this._startDate,this._endDate);this._hover={entityId:C.entity_id,xPct:r,time:M,actual:z2(C.points,"current_temperature",M),target:z2(C.points,"temperature",M)}};this._handleChartMouseLeave=()=>{this._hover=void 0}}static getStubConfig(){return{type:"custom:scheduler-plus-report-card"}}static getConfigElement(){return document.createElement("scheduler-plus-report-card-editor")}setConfig(C){this._config=C,this._entities=C.entities??[]}getCardSize(){return 6}get _canGenerate(){return this._entities.length>0&&!!this._startDate&&!!this._endDate&&this._startDate<=this._endDate}render(){return t`
+  `,i([v({attribute:!1})],_.prototype,"hass",2),i([v({attribute:!1})],_.prototype,"entityFilter",2),i([a()],_.prototype,"_open",2),i([a()],_.prototype,"_entities",2),i([a()],_.prototype,"_name",2),i([a()],_.prototype,"_date",2),i([a()],_.prototype,"_onTime",2),i([a()],_.prototype,"_offTime",2),i([a()],_.prototype,"_saving",2),i([a()],_.prototype,"_checkingConflicts",2),i([a()],_.prototype,"_conflicts",2),i([a()],_.prototype,"_error",2),_=i([Z("scheduler-plus-quick-event-dialog")],_);function W2(L,V,C){let H=new Date(L).getTime(),e=new Date(V).getTime(),r=new Date(C).getTime();if(!(r>e))return 0;let M=(H-e)/(r-e)*100;return Math.min(100,Math.max(0,M))}function i3(L,V,C){let H=new Date(V).getTime(),e=new Date(C).getTime(),r=Math.min(100,Math.max(0,L));return new Date(H+(e-H)*r/100).toISOString()}function a3(L,V,C){let H=[];for(let e=0;e<L.length;e+=1){let r=L[e];if(!r||r.state!=="on")continue;let M=L[e+1],o=W2(r.at,V,C),n=M?W2(M.at,V,C):100;H.push({leftPct:o,widthPct:Math.max(n-o,.4),title:M?`On: ${S1(r.at)} \u2192 ${S1(M.at)}`:`On since ${S1(r.at)} (ongoing)`})}return H}function z2(L,V){return L.map(C=>({at:C.at,value:C.attributes[V]})).filter(C=>typeof C.value=="number")}function o3(L,V){let C=V.flatMap(o=>z2(L,o).map(n=>n.value));if(C.length===0)return null;let H=Math.min(...C),e=Math.max(...C),M=(e-H||Math.abs(e)||1)*.08;return{min:H-M,max:e+M}}function s2(L,V){let C=V.max-V.min||1;return 100-(L-V.min)/C*100}function U2(L,V,C,H,e){let r=z2(L,V);return r.length===0?null:{path:r.map((o,n)=>{let p=W2(o.at,H,e),d=s2(o.value,C);return`${n===0?"M":"L"}${p.toFixed(2)},${d.toFixed(2)}`}).join(" ")}}function G2(L,V,C){let H=z2(L,V);if(H.length===0)return null;let e=new Date(C).getTime(),r=H[0];for(let M of H){if(new Date(M.at).getTime()>e)break;r=M}return r.value}function S1(L){return new Date(L).toLocaleString(void 0,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}function n1(L){return`${Math.round(L*10)/10}\xB0`}var q3=["current_temperature","temperature"],Y3=1e4;function Q2(L){let V=L.getFullYear(),C=String(L.getMonth()+1).padStart(2,"0"),H=String(L.getDate()).padStart(2,"0");return`${V}-${C}-${H}`}function X3(){return Q2(new Date)}function J3(){let L=new Date;return L.setDate(L.getDate()-6),Q2(L)}function A3(L){let V=L.replace(/_/g," ");return V.charAt(0).toUpperCase()+V.slice(1)}function C0(L,V){if(L==="climate"){let C=[],H=V.attributes.temperature,e=V.attributes.current_temperature,r=V.attributes.hvac_action;return typeof H=="number"&&C.push(`Target ${n1(H)}`),typeof e=="number"&&C.push(`Room ${n1(e)}`),typeof r=="string"&&r&&C.push(A3(r)),C.join(" \xB7 ")}if(L==="light"){let C=V.attributes.brightness;return typeof C=="number"?`Brightness ${Math.round(C/255*100)}%`:""}return""}function H0(L){return L.source==="rule"?`Scheduler+: ${L.rule_name} (${L.schedule_name})`:"Other"}var V0={climate:L=>`${L.state}|${L.attributes.temperature}|${L.attributes.hvac_action}`};function L0(L,V){let C=V0[V];if(!C)return L;let H=[],e;for(let r of L){let M=C(r);(H.length===0||M!==e)&&(H.push(r),e=M)}return H}function e0(L){let V=new Map;for(let C of L){let H=new Date(C.at),e=Q2(H),r=V.get(e)??[];r.push(C),V.set(e,r)}return[...V.entries()].map(([C,H])=>({key:C,label:new Intl.DateTimeFormat(void 0,{weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(new Date(`${C}T12:00:00`)),points:H}))}var B=class extends c{constructor(){super(...arguments);this._entities=[];this._startDate=J3();this._endDate=X3();this._loading=!1;this._handleEntitiesChanged=C=>{this._entities=C.detail.value};this._handleStartDateChange=C=>{this._startDate=C.target.value};this._handleEndDateChange=C=>{this._endDate=C.target.value};this._generate=async()=>{if(!this._canGenerate){this._error=this._entities.length===0?"Pick at least one entity.":"Start date must not be after end date.";return}this._loading=!0,this._error=void 0;try{this._report=await B5(this.hass,this._entities,this._startDate,this._endDate)}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._loading=!1}};this._downloadPdf=async()=>{if(!this._canGenerate)return;let C={},H=this.hass.auth?.data?.access_token;H&&(C.Authorization=`Bearer ${H}`);let e=await fetch($5(this._entities,this._startDate,this._endDate),{headers:C});if(!e.ok)throw new Error(`PDF download failed (${e.status} ${e.statusText})`);let r=await e.blob(),M=URL.createObjectURL(r),o=document.createElement("a");o.href=M,o.download="scheduler-plus-report.pdf";try{o.click()}finally{let n=window;n.externalApp||n.externalAppV2?window.setTimeout(()=>URL.revokeObjectURL(M),Y3):URL.revokeObjectURL(M)}};this._handleChartMouseMove=(C,H)=>{let e=H.currentTarget.getBoundingClientRect();if(e.width===0)return;let r=Math.min(100,Math.max(0,(H.clientX-e.left)/e.width*100)),M=i3(r,this._startDate,this._endDate);this._hover={entityId:C.entity_id,xPct:r,time:M,actual:G2(C.points,"current_temperature",M),target:G2(C.points,"temperature",M)}};this._handleChartMouseLeave=()=>{this._hover=void 0}}static getStubConfig(){return{type:"custom:scheduler-plus-report-card"}}static getConfigElement(){return document.createElement("scheduler-plus-report-card-editor")}setConfig(C){this._config=C,this._entities=C.entities??[]}getCardSize(){return 6}get _canGenerate(){return this._entities.length>0&&!!this._startDate&&!!this._endDate&&this._startDate<=this._endDate}render(){return t`
       <ha-card>
         <div class="header">
           <span>${this._config?.title??"Report"}</span>
@@ -3176,7 +3260,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             <button type="button" class="btn" @click=${this._downloadPdf}>Download PDF</button>
           </div>
 
-          ${this._error?t`<div class="placeholder error">${this._error}</div>`:o}
+          ${this._error?t`<div class="placeholder error">${this._error}</div>`:A}
 
           ${this._renderResults()}
         </div>
@@ -3185,25 +3269,25 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       <div class="entities">
         ${this._report.entities.map(C=>this._renderEntity(C))}
       </div>
-    `:o}_renderEntity(C){return t`
+    `:A}_renderEntity(C){return t`
       <div class="entity-report">
         <div class="entity-title">${C.friendly_name}</div>
         ${C.no_data?t`<div class="placeholder small">
               No data found - may be outside your Home Assistant history retention.
             </div>`:t`
               ${this._renderChart(C)}
-              ${C.truncated?t`<div class="hint">Truncated - too many changes to list them all.</div>`:o}
+              ${C.truncated?t`<div class="hint">Truncated - too many changes to list them all.</div>`:A}
               <ul class="points">
-                ${X3(Y3(C.points,C.domain)).map(H=>t`
+                ${e0(L0(C.points,C.domain)).map(H=>t`
                     <li class="day-group">
                       <div class="day-header"><span>${H.label}</span><span>${H.points.length} changes</span></div>
                       <ul class="day-points">
                         ${H.points.map(e=>t`
                           <li class="point">
-                            <span class="point-time">${h1(e.at)}</span>
-                            <span class="point-state">${t3(e.state)}</span>
-                            <span class="point-details">${K3(C.domain,e)}</span>
-                            <span class="point-source ${e.source}">${j3(e)}</span>
+                            <span class="point-time">${S1(e.at)}</span>
+                            <span class="point-state">${A3(e.state)}</span>
+                            <span class="point-details">${C0(C.domain,e)}</span>
+                            <span class="point-source ${e.source}">${H0(e)}</span>
                           </li>
                         `)}
                       </ul>
@@ -3212,55 +3296,55 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
               </ul>
             `}
       </div>
-    `}_renderChart(C){return C.domain==="climate"?this._renderNumericChart(C):this._renderTimeline(C)}_renderNumericChart(C){let H=r3(C.points,[...z3]);if(!H)return o;let e=W2(C.points,"current_temperature",H,this._startDate,this._endDate),r=W2(C.points,"temperature",H,this._startDate,this._endDate),M=this._hover?.entityId===C.entity_id?this._hover:void 0,A=M?.actual!=null?l2(M.actual,H):void 0,n=M?.target!=null?l2(M.target,H):void 0;return t`
+    `}_renderChart(C){return C.domain==="climate"?this._renderNumericChart(C):this._renderTimeline(C)}_renderNumericChart(C){let H=o3(C.points,[...q3]);if(!H)return A;let e=U2(C.points,"current_temperature",H,this._startDate,this._endDate),r=U2(C.points,"temperature",H,this._startDate,this._endDate),M=this._hover?.entityId===C.entity_id?this._hover:void 0,o=M?.actual!=null?s2(M.actual,H):void 0,n=M?.target!=null?s2(M.target,H):void 0;return t`
       <div class="chart">
         <div class="chart-body">
           <div class="y-axis">
-            <span>${A1(H.max)}</span>
-            <span>${A1(H.min)}</span>
+            <span>${n1(H.max)}</span>
+            <span>${n1(H.min)}</span>
           </div>
           <div
             class="chart-plot"
-            @mousemove=${d=>this._handleChartMouseMove(C,d)}
+            @mousemove=${p=>this._handleChartMouseMove(C,p)}
             @mouseleave=${this._handleChartMouseLeave}
           >
             <svg viewBox="0 0 100 100" preserveAspectRatio="none">
               <line class="gridline" x1="0" y1="25" x2="100" y2="25"></line>
               <line class="gridline" x1="0" y1="50" x2="100" y2="50"></line>
               <line class="gridline" x1="0" y1="75" x2="100" y2="75"></line>
-              ${e?C1`<path class="series actual" d=${e.path}></path>`:o}
-              ${r?C1`<path class="series target" d=${r.path}></path>`:o}
-              ${M?C1`
+              ${e?J`<path class="series actual" d=${e.path}></path>`:A}
+              ${r?J`<path class="series target" d=${r.path}></path>`:A}
+              ${M?J`
                     <line
                       class="hover-guide"
                       x1=${M.xPct} y1="0" x2=${M.xPct} y2="100"
                     ></line>
-                    ${A!==void 0?C1`<circle class="hover-dot actual" cx=${M.xPct} cy=${A} r="2"></circle>`:o}
-                    ${n!==void 0?C1`<circle class="hover-dot target" cx=${M.xPct} cy=${n} r="2"></circle>`:o}
-                  `:o}
+                    ${o!==void 0?J`<circle class="hover-dot actual" cx=${M.xPct} cy=${o} r="2"></circle>`:A}
+                    ${n!==void 0?J`<circle class="hover-dot target" cx=${M.xPct} cy=${n} r="2"></circle>`:A}
+                  `:A}
             </svg>
             ${M?t`
                   <div
                     class="chart-tooltip"
                     style="left: ${Math.min(88,Math.max(12,M.xPct))}%"
                   >
-                    <div class="chart-tooltip-time">${h1(M.time)}</div>
+                    <div class="chart-tooltip-time">${S1(M.time)}</div>
                     ${M.actual!=null?t`<div class="chart-tooltip-row actual">
-                          Actual: ${A1(M.actual)}
-                        </div>`:o}
+                          Actual: ${n1(M.actual)}
+                        </div>`:A}
                     ${M.target!=null?t`<div class="chart-tooltip-row target">
-                          Target: ${A1(M.target)}
-                        </div>`:o}
+                          Target: ${n1(M.target)}
+                        </div>`:A}
                   </div>
-                `:o}
+                `:A}
           </div>
         </div>
         <div class="legend">
-          ${e?t`<span class="legend-item actual">Actual temperature</span>`:o}
-          ${r?t`<span class="legend-item target">Target temperature</span>`:o}
+          ${e?t`<span class="legend-item actual">Actual temperature</span>`:A}
+          ${r?t`<span class="legend-item target">Target temperature</span>`:A}
         </div>
       </div>
-    `}_renderTimeline(C){let H=e3(C.points,this._startDate,this._endDate);return t`
+    `}_renderTimeline(C){let H=a3(C.points,this._startDate,this._endDate);return t`
       <div class="timeline" title="${this._startDate} to ${this._endDate}">
         ${H.map(e=>t`
             <span
@@ -3270,7 +3354,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             ></span>
           `)}
       </div>
-    `}};T.styles=u`
+    `}};B.styles=u`
     .header {
       display: flex;
       align-items: center;
@@ -3571,7 +3655,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
     .btn-primary:hover {
       filter: brightness(0.95);
     }
-  `,i([v({attribute:!1})],T.prototype,"hass",2),i([a()],T.prototype,"_config",2),i([a()],T.prototype,"_entities",2),i([a()],T.prototype,"_startDate",2),i([a()],T.prototype,"_endDate",2),i([a()],T.prototype,"_loading",2),i([a()],T.prototype,"_error",2),i([a()],T.prototype,"_report",2),i([a()],T.prototype,"_hover",2),T=i([Z("scheduler-plus-report-card")],T);window.customCards=window.customCards??[];window.customCards.push({type:"scheduler-plus-report-card",name:"Scheduler+ Report",description:"History report for any entities and date range, with PDF export."});var n1=class extends c{constructor(){super(...arguments);this._handleTitleChange=C=>{let H=C.target.value;this._fireConfigChanged({...this._config,title:H||void 0})}}setConfig(C){this._config=C}_fireConfigChanged(C){this._config=C,this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:C}}))}render(){return this._config?t`
+  `,i([v({attribute:!1})],B.prototype,"hass",2),i([a()],B.prototype,"_config",2),i([a()],B.prototype,"_entities",2),i([a()],B.prototype,"_startDate",2),i([a()],B.prototype,"_endDate",2),i([a()],B.prototype,"_loading",2),i([a()],B.prototype,"_error",2),i([a()],B.prototype,"_report",2),i([a()],B.prototype,"_hover",2),B=i([Z("scheduler-plus-report-card")],B);window.customCards=window.customCards??[];window.customCards.push({type:"scheduler-plus-report-card",name:"Scheduler+ Report",description:"History report for any entities and date range, with PDF export."});var d1=class extends c{constructor(){super(...arguments);this._handleTitleChange=C=>{let H=C.target.value;this._fireConfigChanged({...this._config,title:H||void 0})}}setConfig(C){this._config=C}_fireConfigChanged(C){this._config=C,this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:C}}))}render(){return this._config?t`
       <div class="editor">
         <label class="field-label" for="card-title">Title</label>
         <input
@@ -3595,7 +3679,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           @value-changed=${C=>{this._fireConfigChanged({...this._config,entities:C.detail.value})}}
         ></scheduler-plus-entity-multi-picker>
       </div>
-    `:t``}};n1.styles=u`
+    `:t``}};d1.styles=u`
     .editor {
       display: flex;
       flex-direction: column;
@@ -3618,18 +3702,18 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       border-radius: 4px;
       padding: 8px;
     }
-  `,i([v({attribute:!1})],n1.prototype,"hass",2),i([a()],n1.prototype,"_config",2),n1=i([Z("scheduler-plus-report-card-editor")],n1);var z=class extends c{constructor(){super(...arguments);this._open=!1;this._templates=[];this._loading=!1;this._closeDialog=()=>{this._open=!1};this._pick=C=>{let H=C.rules[0];H&&(this._onPick?.(H),this._open=!1)};this._deleteTemplateRow=async C=>{if(window.confirm(`Delete template "${C.name}"?`))try{await C2(this.hass,C.id),await this._load()}catch(H){window.alert(H instanceof Error?H.message:String(H))}}}showDialog(C,H){this._deviceType=C,this._onPick=H,this._error=void 0,this._open=!0,this._load()}async _load(){this._loading=!0,this._error=void 0;try{let C=await J1(this.hass);this._templates=C.filter(H=>H.scope==="rule"&&H.device_type===this._deviceType)}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._loading=!1}}render(){return this._open?t`
+  `,i([v({attribute:!1})],d1.prototype,"hass",2),i([a()],d1.prototype,"_config",2),d1=i([Z("scheduler-plus-report-card-editor")],d1);var z=class extends c{constructor(){super(...arguments);this._open=!1;this._templates=[];this._loading=!1;this._closeDialog=()=>{this._open=!1};this._pick=C=>{let H=C.rules[0];H&&(this._onPick?.(H),this._open=!1)};this._deleteTemplateRow=async C=>{if(window.confirm(`Delete template "${C.name}"?`))try{await V2(this.hass,C.id),await this._load()}catch(H){window.alert(H instanceof Error?H.message:String(H))}}}showDialog(C,H){this._deviceType=C,this._onPick=H,this._error=void 0,this._open=!0,this._load()}async _load(){this._loading=!0,this._error=void 0;try{let C=await H2(this.hass);this._templates=C.filter(H=>H.scope==="rule"&&H.device_type===this._deviceType)}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._loading=!1}}render(){return this._open?t`
       <ha-dialog open @closed=${this._closeDialog}>
         <div class="form">
           <div class="dialog-title">Start from template</div>
-          ${this._error?t`<div class="error">${this._error}</div>`:o}
+          ${this._error?t`<div class="error">${this._error}</div>`:A}
           ${this._renderContent()}
           <div class="dialog-actions">
             <button type="button" class="btn" @click=${this._closeDialog}>Close</button>
           </div>
         </div>
       </ha-dialog>
-    `:o}_renderContent(){return this._loading?t`<div class="placeholder">Loading templates…</div>`:this._templates.length===0?t`
+    `:A}_renderContent(){return this._loading?t`<div class="placeholder">Loading templates…</div>`:this._templates.length===0?t`
         <div class="placeholder">
           No rule templates saved yet for this device type. Save one from a
           rule's editor with "Save as template".
@@ -3644,7 +3728,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                   Use
                 </button>
                 <ha-icon-button
-                  .path=${X}
+                  .path=${Y}
                   label="Delete template"
                   @click=${()=>this._deleteTemplateRow(C)}
                 ></ha-icon-button>
@@ -3718,7 +3802,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
     .btn:hover {
       background: var(--secondary-background-color, rgba(0, 0, 0, 0.06));
     }
-  `,i([v({attribute:!1})],z.prototype,"hass",2),i([a()],z.prototype,"_open",2),i([a()],z.prototype,"_templates",2),i([a()],z.prototype,"_loading",2),i([a()],z.prototype,"_error",2),z=i([Z("scheduler-plus-rule-template-picker")],z);var U=class extends c{constructor(){super(...arguments);this._open=!1;this._name="";this._saving=!1;this._rules=[];this._scope="schedule";this._closeDialog=()=>{this._open=!1};this._save=async()=>{let C=this._name.trim();if(!C){this._error="Name is required.";return}if(this._rules.length===0){this._error="Add at least one rule before saving as a template.";return}if(this._deviceType){this._saving=!0,this._error=void 0;try{await w5(this.hass,{name:C,device_type:this._deviceType,rules:this._rules,scope:this._scope}),this._open=!1}catch(H){this._error=H instanceof Error?H.message:String(H)}finally{this._saving=!1}}}}showDialog(C,H,e){this._deviceType=C,this._rules=H,this._scope=e,this._name="",this._error=void 0,this._open=!0}render(){return this._open?t`
+  `,i([v({attribute:!1})],z.prototype,"hass",2),i([a()],z.prototype,"_open",2),i([a()],z.prototype,"_templates",2),i([a()],z.prototype,"_loading",2),i([a()],z.prototype,"_error",2),z=i([Z("scheduler-plus-rule-template-picker")],z);var U=class extends c{constructor(){super(...arguments);this._open=!1;this._name="";this._saving=!1;this._rules=[];this._scope="schedule";this._closeDialog=()=>{this._open=!1};this._save=async()=>{let C=this._name.trim();if(!C){this._error="Name is required.";return}if(this._rules.length===0){this._error="Add at least one rule before saving as a template.";return}if(this._deviceType){this._saving=!0,this._error=void 0;try{await T5(this.hass,{name:C,device_type:this._deviceType,rules:this._rules,scope:this._scope}),this._open=!1}catch(H){this._error=H instanceof Error?H.message:String(H)}finally{this._saving=!1}}}}showDialog(C,H,e){this._deviceType=C,this._rules=H,this._scope=e,this._name="",this._error=void 0,this._open=!0}render(){return this._open?t`
       <ha-dialog open @closed=${this._closeDialog}>
         <div class="form">
           <div class="dialog-title">
@@ -3727,7 +3811,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           <span class="hint">
             ${this._scope==="rule"?'Saves this one rule as a reusable template - no specific entities - so it can be added to another schedule later via "Start from template".':`Saves this schedule's device type and rules as a reusable template - no specific entities - so another schedule can be built from the same setup later via "From template".`}
           </span>
-          ${this._error?t`<div class="error">${this._error}</div>`:o}
+          ${this._error?t`<div class="error">${this._error}</div>`:A}
 
           <label class="field-label" for="template-name">Template name</label>
           <input
@@ -3752,7 +3836,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           </div>
         </div>
       </ha-dialog>
-    `:o}};U.styles=u`
+    `:A}};U.styles=u`
     .form {
       display: flex;
       flex-direction: column;
@@ -3817,7 +3901,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
     .btn-primary:hover {
       filter: brightness(0.95);
     }
-  `,i([v({attribute:!1})],U.prototype,"hass",2),i([a()],U.prototype,"_open",2),i([a()],U.prototype,"_name",2),i([a()],U.prototype,"_saving",2),i([a()],U.prototype,"_error",2),U=i([Z("scheduler-plus-template-editor")],U);var J3={weekday_days:["mon","tue","wed","thu","fri"],weekend_days:["sat","sun"],working_hours_start:"09:00",working_hours_end:"17:00",enable_brightness:!0,enable_fade_in:!0},G2=[{key:"fixed",label:i1.fixed,makeSpec:()=>({provider:"fixed",params:{time:"06:00"}}),matches:L=>L.provider==="fixed"},{key:"sunrise",label:i1.sunrise,makeSpec:()=>({provider:"sunrise",params:{offset_minutes:0}}),matches:L=>L.provider==="sunrise"},{key:"sunset",label:i1.sunset,makeSpec:()=>({provider:"sunset",params:{offset_minutes:0}}),matches:L=>L.provider==="sunset"},...P5.map(L=>({key:`yidcal:${L}`,label:e2[L],makeSpec:()=>({provider:"yidcal",params:{zman:L,offset_minutes:0}}),matches:V=>V.provider==="yidcal"&&V.params.zman===L}))];function S1(L){let V=new Date(`${L}T00:00:00`);return Number.isNaN(V.getTime())?L:V.toLocaleDateString(void 0,{month:"short",day:"numeric",year:"numeric"})}var m=class extends c{constructor(){super(...arguments);this._open=!1;this._preferences=J3;this._deviceType="light";this._name="";this._enabled=!0;this._days=[];this._dateMode="always";this._dates=[];this._newDate="";this._dateRanges=[];this._newRangeStart="";this._newRangeEnd="";this._dayConditions=[];this._hebrewRanges=[];this._newHebrewStart={month:"kislev",day:25};this._newHebrewEnd=null;this._onTime={provider:"fixed",params:{time:"06:00"}};this._offTime={provider:"fixed",params:{time:"21:00"}};this._onEnabled=!0;this._offEnabled=!0;this._timePlanEnabled=!1;this._timePlanPeriods=[];this._manualAutoOffMinutes=null;this._setBrightness=!1;this._brightnessPct=100;this._useTransition=!1;this._transitionSeconds=0;this._hvacMode="heat";this._useTargetTemperature=!1;this._targetTemperature=70;this._useSetback=!1;this._setbackHvacMode="heat";this._setbackTemperature=78;this._allowOverride=!0;this._useOutdoor=!1;this._outdoorOperator="below";this._outdoorThreshold=45;this._outdoorHysteresis=2;this._outdoorWatch=!0;this._outdoorEntity="";this._overrideGraceMinutes=15;this._additionalActions=[];this._applyRuleTemplate=C=>{this._hydrateFromRule(C)};this._openTemplatePicker=()=>{this._templatePicker?.showDialog(this._deviceType,this._applyRuleTemplate)};this._closeDialog=()=>{this._open=!1};this._toggleDay=C=>{this._days=this._days.includes(C)?this._days.filter(H=>H!==C):[...this._days,C]};this._applyDayPreset=C=>{this._days=[...C]};this._applyAfterHoursPreset=()=>{this._days=[...y],this._onTime={provider:"fixed",params:{time:this._preferences.working_hours_end.slice(0,5)}},this._offTime={provider:"fixed",params:{time:this._preferences.working_hours_start.slice(0,5)}}};this._handleDateModeChange=C=>{let H=C.target.value;this._dateMode=H,H==="include"?this._days=[...y]:H==="always"&&(this._dates=[],this._dateRanges=[],this._dayConditions=[],this._hebrewRanges=[])};this._addHebrewRange=()=>{let C=`${this._newHebrewStart.month}-${this._newHebrewStart.day}`,H=this._newHebrewEnd??this._newHebrewStart,e=`${H.month}-${H.day}`;this._hebrewRanges.some(([r,M])=>r===C&&M===e)||(this._hebrewRanges=[...this._hebrewRanges,[C,e]]),this._newHebrewEnd=null};this._removeHebrewRange=C=>{this._hebrewRanges=this._hebrewRanges.filter((H,e)=>e!==C)};this._addDate=()=>{!this._newDate||this._dates.includes(this._newDate)||(this._dates=[...this._dates,this._newDate].sort(),this._newDate="")};this._removeDate=C=>{this._dates=this._dates.filter(H=>H!==C)};this._addDateRange=()=>{!this._newRangeStart||!this._newRangeEnd||this._newRangeStart>this._newRangeEnd||(this._dateRanges=[...this._dateRanges,[this._newRangeStart,this._newRangeEnd]],this._newRangeStart="",this._newRangeEnd="")};this._removeDateRange=C=>{this._dateRanges=this._dateRanges.filter(H=>H[0]!==C[0]||H[1]!==C[1])};this._toggleDayCondition=C=>{this._dayConditions=this._dayConditions.includes(C)?this._dayConditions.filter(H=>H!==C):[...this._dayConditions,C]};this._addAdditionalAction=()=>{this._additionalActions=[...this._additionalActions,{}]};this._removeAdditionalAction=C=>{this._additionalActions=this._additionalActions.filter((H,e)=>e!==C)};this._addTimePlanPeriod=()=>{this._timePlanPeriods=[...this._timePlanPeriods,{start:"06:00",end:"06:20"}]};this._removeTimePlanPeriod=C=>{this._timePlanPeriods=this._timePlanPeriods.filter((H,e)=>e!==C)};this._updateTimePlanPeriod=(C,H,e)=>{this._timePlanPeriods=this._timePlanPeriods.map((r,M)=>M===C?{...r,[H]:e}:r)};this._updateTimePlanPeriodTemperature=(C,H)=>{this._timePlanPeriods=this._timePlanPeriods.map((e,r)=>{if(r!==C)return e;let{target_temperature:M,...A}=e.action??{},n=Number.isNaN(H)?A:{...A,target_temperature:H},{action:d,...p}=e;return Object.keys(n).length?{...p,action:n}:p})};this._updateAdditionalAction=(C,H)=>{try{let e=JSON.parse(H);e&&typeof e=="object"&&!Array.isArray(e)&&(this._additionalActions=this._additionalActions.map((r,M)=>M===C?e:r))}catch{}};this._updateAdditionalActionField=(C,H,e)=>{this._additionalActions=this._additionalActions.map((r,M)=>M===C?{...r,[H]:e}:r)};this._save=()=>{let C=this._validate();if(C){this._error=C;return}this._onSave?.(this._buildRuleInput()),this._open=!1};this._openSaveAsTemplate=()=>{let C=this._validate();if(C){this._error=C;return}this._templateEditor?.showDialog(this._deviceType,[this._buildRuleInput()],"rule")}}showDialog(C){let{deviceType:H,rule:e,onSave:r}=C;this._deviceType=H,this._rule=e,this._onSave=r,this._loadPreferences(),this._hydrateFromRule(e),this._error=void 0,this._open=!0}_hydrateFromRule(C){if(this._name=C?.name??"",this._enabled=C?.enabled??!0,this._days=C?[...C.days]:[],this._dateMode=C?.date_mode??"always",this._dates=C?[...C.dates]:[],this._newDate="",this._dateRanges=C?C.date_ranges.map(([H,e])=>[H,e]):[],this._newRangeStart="",this._newRangeEnd="",this._dayConditions=C?[...C.day_conditions]:[],this._hebrewRanges=(C?.hebrew_date_ranges??[]).map(([H,e])=>[H,e]),this._newHebrewStart={month:"kislev",day:25},this._newHebrewEnd=null,this._onTime=C?.on_time??{provider:"fixed",params:{time:"06:00"}},this._offTime=C?.off_time??{provider:"fixed",params:{time:"21:00"}},this._onEnabled=C?.on_enabled??!0,this._offEnabled=C?.off_enabled??!0,this._timePlanEnabled=C?.time_plan?.enabled??!1,this._timePlanPeriods=C?.time_plan?.periods?.map(H=>({...H,...H.action?{action:{...H.action}}:{}}))??[{start:C?.on_time.params.time??"06:00",end:C?.off_time.params.time??"21:00"}],this._manualAutoOffMinutes=C?.manual_auto_off_minutes??null,this._allowOverride=C?.allow_override??!0,this._overrideGraceMinutes=C?.override_grace_minutes??15,this._additionalActions=(C?.actions??[]).slice(1).map(H=>({...H})),this._deviceType==="light"||this._deviceType==="light_switch"){this._setBrightness=C?.action.brightness!==void 0;let H=C?.action.brightness??255;this._brightnessPct=Math.round(H/255*100),this._useTransition=C?.action.transition!==void 0,this._transitionSeconds=C?.action.transition??0}else if(this._deviceType==="climate"){this._hvacMode=C?.action.hvac_mode??"heat",this._useTargetTemperature=C?.action.target_temperature!==void 0,this._targetTemperature=C?.action.target_temperature??70,this._useSetback=!!C?.off_action,this._setbackHvacMode=C?.off_action?.hvac_mode??"heat",this._setbackTemperature=C?.off_action?.target_temperature??78;let H=C?.outdoor_condition;this._useOutdoor=!!H,this._outdoorOperator=H?.operator??"below",this._outdoorThreshold=H?.threshold??45,this._outdoorHysteresis=H?.hysteresis??2,this._outdoorWatch=H?.watch??!0,this._outdoorEntity=H?.entity_id??""}}async _loadPreferences(){try{this._preferences=await j1(this.hass)}catch{}}_renderHebrewDayPicker(C,H,e){return t`
+  `,i([v({attribute:!1})],U.prototype,"hass",2),i([a()],U.prototype,"_open",2),i([a()],U.prototype,"_name",2),i([a()],U.prototype,"_saving",2),i([a()],U.prototype,"_error",2),U=i([Z("scheduler-plus-template-editor")],U);var r0={weekday_days:["mon","tue","wed","thu","fri"],weekend_days:["sat","sun"],working_hours_start:"09:00",working_hours_end:"17:00",enable_brightness:!0,enable_fade_in:!0},K2=[{key:"fixed",label:a1.fixed,makeSpec:()=>({provider:"fixed",params:{time:"06:00"}}),matches:L=>L.provider==="fixed"},{key:"sunrise",label:a1.sunrise,makeSpec:()=>({provider:"sunrise",params:{offset_minutes:0}}),matches:L=>L.provider==="sunrise"},{key:"sunset",label:a1.sunset,makeSpec:()=>({provider:"sunset",params:{offset_minutes:0}}),matches:L=>L.provider==="sunset"},...R5.map(L=>({key:`yidcal:${L}`,label:t2[L],makeSpec:()=>({provider:"yidcal",params:{zman:L,offset_minutes:0}}),matches:V=>V.provider==="yidcal"&&V.params.zman===L}))];function g1(L){let V=new Date(`${L}T00:00:00`);return Number.isNaN(V.getTime())?L:V.toLocaleDateString(void 0,{month:"short",day:"numeric",year:"numeric"})}var m=class extends c{constructor(){super(...arguments);this._open=!1;this._preferences=r0;this._deviceType="light";this._name="";this._enabled=!0;this._days=[];this._dateMode="always";this._dates=[];this._newDate="";this._dateRanges=[];this._newRangeStart="";this._newRangeEnd="";this._dayConditions=[];this._hebrewRanges=[];this._newHebrewStart={month:"kislev",day:25};this._newHebrewEnd=null;this._onTime={provider:"fixed",params:{time:"06:00"}};this._offTime={provider:"fixed",params:{time:"21:00"}};this._onEnabled=!0;this._offEnabled=!0;this._timePlanEnabled=!1;this._timePlanPeriods=[];this._manualAutoOffMinutes=null;this._setBrightness=!1;this._brightnessPct=100;this._useTransition=!1;this._transitionSeconds=0;this._hvacMode="heat";this._useTargetTemperature=!1;this._targetTemperature=70;this._useSetback=!1;this._setbackHvacMode="heat";this._setbackTemperature=78;this._allowOverride=!0;this._useOutdoor=!1;this._outdoorOperator="below";this._outdoorThreshold=45;this._outdoorHysteresis=2;this._outdoorWatch=!0;this._outdoorEntity="";this._overrideGraceMinutes=15;this._additionalActions=[];this._applyRuleTemplate=C=>{this._hydrateFromRule(C)};this._openTemplatePicker=()=>{this._templatePicker?.showDialog(this._deviceType,this._applyRuleTemplate)};this._closeDialog=()=>{this._open=!1};this._toggleDay=C=>{this._days=this._days.includes(C)?this._days.filter(H=>H!==C):[...this._days,C]};this._applyDayPreset=C=>{this._days=[...C]};this._applyAfterHoursPreset=()=>{this._days=[...w],this._onTime={provider:"fixed",params:{time:this._preferences.working_hours_end.slice(0,5)}},this._offTime={provider:"fixed",params:{time:this._preferences.working_hours_start.slice(0,5)}}};this._handleDateModeChange=C=>{let H=C.target.value;this._dateMode=H,H==="include"?this._days=[...w]:H==="always"&&(this._dates=[],this._dateRanges=[],this._dayConditions=[],this._hebrewRanges=[])};this._addHebrewRange=()=>{let C=`${this._newHebrewStart.month}-${this._newHebrewStart.day}`,H=this._newHebrewEnd??this._newHebrewStart,e=`${H.month}-${H.day}`;this._hebrewRanges.some(([r,M])=>r===C&&M===e)||(this._hebrewRanges=[...this._hebrewRanges,[C,e]]),this._newHebrewEnd=null};this._removeHebrewRange=C=>{this._hebrewRanges=this._hebrewRanges.filter((H,e)=>e!==C)};this._addDate=()=>{!this._newDate||this._dates.includes(this._newDate)||(this._dates=[...this._dates,this._newDate].sort(),this._newDate="")};this._removeDate=C=>{this._dates=this._dates.filter(H=>H!==C)};this._addDateRange=()=>{!this._newRangeStart||!this._newRangeEnd||this._newRangeStart>this._newRangeEnd||(this._dateRanges=[...this._dateRanges,[this._newRangeStart,this._newRangeEnd]],this._newRangeStart="",this._newRangeEnd="")};this._removeDateRange=C=>{this._dateRanges=this._dateRanges.filter(H=>H[0]!==C[0]||H[1]!==C[1])};this._toggleDayCondition=C=>{this._dayConditions=this._dayConditions.includes(C)?this._dayConditions.filter(H=>H!==C):[...this._dayConditions,C]};this._addAdditionalAction=()=>{this._additionalActions=[...this._additionalActions,{}]};this._removeAdditionalAction=C=>{this._additionalActions=this._additionalActions.filter((H,e)=>e!==C)};this._addTimePlanPeriod=()=>{this._timePlanPeriods=[...this._timePlanPeriods,{start:"06:00",end:"06:20"}]};this._removeTimePlanPeriod=C=>{this._timePlanPeriods=this._timePlanPeriods.filter((H,e)=>e!==C)};this._updateTimePlanPeriod=(C,H,e)=>{this._timePlanPeriods=this._timePlanPeriods.map((r,M)=>M===C?{...r,[H]:e}:r)};this._updateTimePlanPeriodTemperature=(C,H)=>{this._timePlanPeriods=this._timePlanPeriods.map((e,r)=>{if(r!==C)return e;let{target_temperature:M,...o}=e.action??{},n=Number.isNaN(H)?o:{...o,target_temperature:H},{action:p,...d}=e;return Object.keys(n).length?{...d,action:n}:d})};this._updateAdditionalAction=(C,H)=>{try{let e=JSON.parse(H);e&&typeof e=="object"&&!Array.isArray(e)&&(this._additionalActions=this._additionalActions.map((r,M)=>M===C?e:r))}catch{}};this._updateAdditionalActionField=(C,H,e)=>{this._additionalActions=this._additionalActions.map((r,M)=>M===C?{...r,[H]:e}:r)};this._save=()=>{let C=this._validate();if(C){this._error=C;return}this._onSave?.(this._buildRuleInput()),this._open=!1};this._openSaveAsTemplate=()=>{let C=this._validate();if(C){this._error=C;return}this._templateEditor?.showDialog(this._deviceType,[this._buildRuleInput()],"rule")}}showDialog(C){let{deviceType:H,rule:e,onSave:r}=C;this._deviceType=H,this._rule=e,this._onSave=r,this._loadPreferences(),this._hydrateFromRule(e),this._error=void 0,this._open=!0}_hydrateFromRule(C){if(this._name=C?.name??"",this._enabled=C?.enabled??!0,this._days=C?[...C.days]:[],this._dateMode=C?.date_mode??"always",this._dates=C?[...C.dates]:[],this._newDate="",this._dateRanges=C?C.date_ranges.map(([H,e])=>[H,e]):[],this._newRangeStart="",this._newRangeEnd="",this._dayConditions=C?[...C.day_conditions]:[],this._hebrewRanges=(C?.hebrew_date_ranges??[]).map(([H,e])=>[H,e]),this._newHebrewStart={month:"kislev",day:25},this._newHebrewEnd=null,this._onTime=C?.on_time??{provider:"fixed",params:{time:"06:00"}},this._offTime=C?.off_time??{provider:"fixed",params:{time:"21:00"}},this._onEnabled=C?.on_enabled??!0,this._offEnabled=C?.off_enabled??!0,this._timePlanEnabled=C?.time_plan?.enabled??!1,this._timePlanPeriods=C?.time_plan?.periods?.map(H=>({...H,...H.action?{action:{...H.action}}:{}}))??[{start:C?.on_time.params.time??"06:00",end:C?.off_time.params.time??"21:00"}],this._manualAutoOffMinutes=C?.manual_auto_off_minutes??null,this._allowOverride=C?.allow_override??!0,this._overrideGraceMinutes=C?.override_grace_minutes??15,this._additionalActions=(C?.actions??[]).slice(1).map(H=>({...H})),this._deviceType==="light"||this._deviceType==="light_switch"){this._setBrightness=C?.action.brightness!==void 0;let H=C?.action.brightness??255;this._brightnessPct=Math.round(H/255*100),this._useTransition=C?.action.transition!==void 0,this._transitionSeconds=C?.action.transition??0}else if(this._deviceType==="climate"){this._hvacMode=C?.action.hvac_mode??"heat",this._useTargetTemperature=C?.action.target_temperature!==void 0,this._targetTemperature=C?.action.target_temperature??70,this._useSetback=!!C?.off_action,this._setbackHvacMode=C?.off_action?.hvac_mode??"heat",this._setbackTemperature=C?.off_action?.target_temperature??78;let H=C?.outdoor_condition;this._useOutdoor=!!H,this._outdoorOperator=H?.operator??"below",this._outdoorThreshold=H?.threshold??45,this._outdoorHysteresis=H?.hysteresis??2,this._outdoorWatch=H?.watch??!0,this._outdoorEntity=H?.entity_id??""}}async _loadPreferences(){try{this._preferences=await Y1(this.hass)}catch{}}_renderHebrewDayPicker(C,H,e){return t`
       <input
         type="number"
         class="native-input hebrew-day"
@@ -3832,36 +3916,36 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
         aria-label="${e} month"
         @change=${r=>H({...C,month:r.target.value})}
       >
-        ${T2.map(r=>t`<option value=${r.key} ?selected=${r.key===C.month}>${r.label}</option>`)}
+        ${B2.map(r=>t`<option value=${r.key} ?selected=${r.key===C.month}>${r.label}</option>`)}
       </select>
-    `}_summarizeDateFilter(){let C=[...this._dates.map(H=>S1(H)),...this._dateRanges.map(([H,e])=>`${S1(H)}\u2013${S1(e)}`),...this._hebrewRanges.map(H=>D1(H)),...this._dayConditions.map(H=>R1[H])];return this._dateMode==="include"?C.length===0?"Nothing selected yet - as configured, this rule will never run.":`Runs only when it's ${C.join(", ")} - the Days above are ignored.`:C.length===0?"Nothing excluded yet - this behaves the same as \u201CAlways\u201D.":`Runs on the Days above as usual, except when it's ${C.join(", ")}.`}_renderAdditionalAction(C,H){return this._deviceType==="climate"?t`
+    `}_summarizeDateFilter(){let C=[...this._dates.map(H=>g1(H)),...this._dateRanges.map(([H,e])=>`${g1(H)}\u2013${g1(e)}`),...this._hebrewRanges.map(H=>E1(H)),...this._dayConditions.map(H=>D1[H])];return this._dateMode==="include"?C.length===0?"Nothing selected yet - as configured, this rule will never run.":`Runs only when it's ${C.join(", ")} - the Days above are ignored.`:C.length===0?"Nothing excluded yet - this behaves the same as \u201CAlways\u201D.":`Runs on the Days above as usual, except when it's ${C.join(", ")}.`}_renderAdditionalAction(C,H){return this._deviceType==="climate"?t`
         <label class="field-label">HVAC mode</label>
         <select class="native-select"
           @change=${e=>this._updateAdditionalActionField(H,"hvac_mode",e.target.value)}>
-          ${L2.map(e=>t`<option value=${e} ?selected=${e===(C.hvac_mode??"heat")}>${c1[e]}</option>`)}
+          ${r2.map(e=>t`<option value=${e} ?selected=${e===(C.hvac_mode??"heat")}>${c1[e]}</option>`)}
         </select>
         <label class="check-row">
           <input type="checkbox" .checked=${C.target_temperature!==void 0}
-            @change=${e=>{let r=e.target.checked;this._additionalActions=this._additionalActions.map((M,A)=>{if(A!==H)return M;let n={...M};return r?n.target_temperature=70:delete n.target_temperature,n})}} /> Set temperature
+            @change=${e=>{let r=e.target.checked;this._additionalActions=this._additionalActions.map((M,o)=>{if(o!==H)return M;let n={...M};return r?n.target_temperature=70:delete n.target_temperature,n})}} /> Set temperature
         </label>
         ${C.target_temperature!==void 0?t`
           <input class="native-input" type="number" .value=${String(C.target_temperature)}
             @input=${e=>this._updateAdditionalActionField(H,"target_temperature",Number(e.target.value))} />
-        `:o}
+        `:A}
       `:this._deviceType==="light"||this._deviceType==="light_switch"?t`
         <label class="check-row"><input type="checkbox" .checked=${C.brightness!==void 0}
           @change=${e=>this._updateAdditionalActionField(H,"brightness",e.target.checked?255:void 0)} /> Set brightness</label>
         ${C.brightness!==void 0?t`<input class="native-input" type="range" min="1" max="255" .value=${String(C.brightness)}
-          @input=${e=>this._updateAdditionalActionField(H,"brightness",Number(e.target.value))} />`:o}
+          @input=${e=>this._updateAdditionalActionField(H,"brightness",Number(e.target.value))} />`:A}
         <label class="check-row"><input type="checkbox" .checked=${C.transition!==void 0}
           @change=${e=>this._updateAdditionalActionField(H,"transition",e.target.checked?0:void 0)} /> Fade in</label>
         ${C.transition!==void 0?t`<input class="native-input" type="number" min="0" .value=${String(C.transition)}
-          @input=${e=>this._updateAdditionalActionField(H,"transition",Number(e.target.value))} />`:o}
-      `:t`<span class="hint">This action uses the selected switch entities.</span>`}_validate(){return this._name.trim()?this._dateMode!=="include"&&this._days.length===0?"At least one day is required.":this._dateMode!=="always"&&this._dates.length===0&&this._dateRanges.length===0&&this._hebrewRanges.length===0&&this._dayConditions.length===0?"At least one date, date range, Hebrew date, or special condition is required.":!this._onEnabled&&!this._offEnabled?"At least one of On time or Off time must be enabled.":this._timePlanEnabled&&(!this._onEnabled||!this._offEnabled)?"A Time plan requires both On time and Off time.":this._timePlanEnabled&&this._timePlanPeriods.length===0?"Add at least one Time plan period.":this._timePlanEnabled&&this._timePlanPeriods.some(C=>!C.start||!C.end)?"Every Time plan period needs a start and end time.":this._manualAutoOffMinutes!==null&&(!this._onEnabled||!this._offEnabled)?"Manual auto-off requires both On time and Off time.":this._deviceType==="climate"&&this._useOutdoor&&!Number.isFinite(this._outdoorThreshold)?"Enter the outdoor temperature.":null:"Name is required."}_buildRuleInput(){let C={},H=null;this._deviceType==="light"||this._deviceType==="light_switch"?C={...this._setBrightness?{brightness:Math.round(this._brightnessPct/100*255)}:{},...this._useTransition?{transition:this._transitionSeconds}:{}}:this._deviceType==="climate"&&(C={hvac_mode:this._hvacMode,...this._useTargetTemperature?{target_temperature:this._targetTemperature}:{}},H=this._useSetback?{hvac_mode:this._setbackHvacMode,target_temperature:this._setbackTemperature}:null);let e=this._timePlanPeriods[0],r=this._timePlanPeriods[this._timePlanPeriods.length-1],M=this._timePlanEnabled&&e?{provider:"fixed",params:{time:e.start}}:this._onTime,A=this._timePlanEnabled&&r?{provider:"fixed",params:{time:r.end}}:this._offTime;return{id:this._rule?.id,name:this._name.trim(),enabled:this._enabled,days:this._days,date_mode:this._dateMode,dates:this._dates,date_ranges:this._dateRanges,day_conditions:this._dayConditions,hebrew_date_ranges:this._hebrewRanges,on_time:M,off_time:A,on_enabled:this._onEnabled,off_enabled:this._offEnabled,time_plan:{enabled:this._timePlanEnabled,periods:this._timePlanPeriods.map(({start:n,end:d,action:p})=>this._deviceType==="climate"&&p&&Object.keys(p).length?{start:n,end:d,action:p}:{start:n,end:d})},manual_auto_off_minutes:this._manualAutoOffMinutes,allow_override:this._allowOverride,override_grace_minutes:this._overrideGraceMinutes,action:C,actions:[C,...this._additionalActions],off_action:H,outdoor_condition:this._deviceType==="climate"&&this._useOutdoor?{operator:this._outdoorOperator,threshold:this._outdoorThreshold,hysteresis:this._outdoorHysteresis,watch:this._outdoorWatch&&this._onEnabled&&this._offEnabled&&!this._timePlanEnabled,entity_id:this._outdoorEntity||null}:null}}render(){return this._open?t`
+          @input=${e=>this._updateAdditionalActionField(H,"transition",Number(e.target.value))} />`:A}
+      `:t`<span class="hint">This action uses the selected switch entities.</span>`}_validate(){return this._name.trim()?this._dateMode!=="include"&&this._days.length===0?"At least one day is required.":this._dateMode!=="always"&&this._dates.length===0&&this._dateRanges.length===0&&this._hebrewRanges.length===0&&this._dayConditions.length===0?"At least one date, date range, Hebrew date, or special condition is required.":!this._onEnabled&&!this._offEnabled?"At least one of On time or Off time must be enabled.":this._timePlanEnabled&&(!this._onEnabled||!this._offEnabled)?"A Time plan requires both On time and Off time.":this._timePlanEnabled&&this._timePlanPeriods.length===0?"Add at least one Time plan period.":this._timePlanEnabled&&this._timePlanPeriods.some(C=>!C.start||!C.end)?"Every Time plan period needs a start and end time.":this._manualAutoOffMinutes!==null&&(!this._onEnabled||!this._offEnabled)?"Manual auto-off requires both On time and Off time.":this._deviceType==="climate"&&this._useOutdoor&&!Number.isFinite(this._outdoorThreshold)?"Enter the outdoor temperature.":null:"Name is required."}_buildRuleInput(){let C={},H=null;this._deviceType==="light"||this._deviceType==="light_switch"?C={...this._setBrightness?{brightness:Math.round(this._brightnessPct/100*255)}:{},...this._useTransition?{transition:this._transitionSeconds}:{}}:this._deviceType==="climate"&&(C={hvac_mode:this._hvacMode,...this._useTargetTemperature?{target_temperature:this._targetTemperature}:{}},H=this._useSetback?{hvac_mode:this._setbackHvacMode,target_temperature:this._setbackTemperature}:null);let e=this._timePlanPeriods[0],r=this._timePlanPeriods[this._timePlanPeriods.length-1],M=this._timePlanEnabled&&e?{provider:"fixed",params:{time:e.start}}:this._onTime,o=this._timePlanEnabled&&r?{provider:"fixed",params:{time:r.end}}:this._offTime;return{id:this._rule?.id,name:this._name.trim(),enabled:this._enabled,days:this._days,date_mode:this._dateMode,dates:this._dates,date_ranges:this._dateRanges,day_conditions:this._dayConditions,hebrew_date_ranges:this._hebrewRanges,on_time:M,off_time:o,on_enabled:this._onEnabled,off_enabled:this._offEnabled,time_plan:{enabled:this._timePlanEnabled,periods:this._timePlanPeriods.map(({start:n,end:p,action:d})=>this._deviceType==="climate"&&d&&Object.keys(d).length?{start:n,end:p,action:d}:{start:n,end:p})},manual_auto_off_minutes:this._manualAutoOffMinutes,allow_override:this._allowOverride,override_grace_minutes:this._overrideGraceMinutes,action:C,actions:[C,...this._additionalActions],off_action:H,outdoor_condition:this._deviceType==="climate"&&this._useOutdoor?{operator:this._outdoorOperator,threshold:this._outdoorThreshold,hysteresis:this._outdoorHysteresis,watch:this._outdoorWatch&&this._onEnabled&&this._offEnabled&&!this._timePlanEnabled,entity_id:this._outdoorEntity||null}:null}}render(){return this._open?t`
       <ha-dialog open @closed=${this._closeDialog}>
         <div class="form">
           <div class="dialog-title">${this._rule?"Edit rule":"Add rule"}</div>
-          ${this._error?t`<div class="error">${this._error}</div>`:o}
+          ${this._error?t`<div class="error">${this._error}</div>`:A}
 
           <button type="button" class="btn" @click=${this._openTemplatePicker}>
             Start from template
@@ -3890,7 +3974,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
 
             <label class="field-label">Days</label>
             <div class="day-presets">
-              <button type="button" class="btn" @click=${()=>this._applyDayPreset(y)}>
+              <button type="button" class="btn" @click=${()=>this._applyDayPreset(w)}>
                 Every day
               </button>
               <button
@@ -3912,7 +3996,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
               </button>
             </div>
             <div class="days">
-              ${y.map(C=>t`
+              ${w.map(C=>t`
                   <button
                     type="button"
                     class="day-chip ${this._days.includes(C)?"active":""}"
@@ -3923,7 +4007,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                   </button>
                 `)}
             </div>
-            ${this._dateMode==="include"?t`<span class="hint">Ignored - this rule uses a date filter instead.</span>`:o}
+            ${this._dateMode==="include"?t`<span class="hint">Ignored - this rule uses a date filter instead.</span>`:A}
 
             <label class="field-label" for="date-mode">Date filter</label>
             <select
@@ -3931,7 +4015,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
               class="native-select"
               @change=${this._handleDateModeChange}
             >
-              ${r2.map(C=>t`<option value=${C} ?selected=${C===this._dateMode}>${$5[C]}</option>`)}
+              ${M2.map(C=>t`<option value=${C} ?selected=${C===this._dateMode}>${D5[C]}</option>`)}
             </select>
 
             ${this._dateMode!=="always"?t`
@@ -3942,7 +4026,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                     <div class="dates">
                       ${this._dates.map(C=>t`
                           <div class="date-row">
-                            <span>${S1(C)}</span>
+                            <span>${g1(C)}</span>
                             <button
                               type="button"
                               class="btn"
@@ -3969,7 +4053,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                     <div class="dates">
                       ${this._dateRanges.map(C=>t`
                           <div class="date-row">
-                            <span>${S1(C[0])} – ${S1(C[1])}</span>
+                            <span>${g1(C[0])} – ${g1(C[1])}</span>
                             <button
                               type="button"
                               class="btn"
@@ -4003,7 +4087,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                     <div class="dates">
                       ${this._hebrewRanges.map((C,H)=>t`
                           <div class="date-row">
-                            <span>${D1(C)}</span>
+                            <span>${E1(C)}</span>
                             <button
                               type="button"
                               class="btn"
@@ -4030,13 +4114,13 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
 
                     <label class="panel-label">Special days</label>
                     <div class="days">
-                      ${R5.map(C=>t`
+                      ${E5.map(C=>t`
                           <button
                             type="button"
                             class="day-chip ${this._dayConditions.includes(C)?"active":""}"
                             @click=${()=>this._toggleDayCondition(C)}
                           >
-                            ${R1[C]}
+                            ${D1[C]}
                           </button>
                         `)}
                     </div>
@@ -4047,12 +4131,12 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                       sunset, except minor fasts, which are daytime only.
                     </span>
                   </div>
-                `:o}
+                `:A}
           </section>
 
           <section class="section">
             <h3 class="section-title">Time</h3>
-            ${this._timePlanEnabled?o:t`
+            ${this._timePlanEnabled?A:t`
                   <div class="time-columns">
                     ${this._renderTimeFields("On time",this._onTime,C=>this._onTime=C,this._onEnabled,C=>this._onEnabled=C)}
                     ${this._renderTimeFields("Off time",this._offTime,C=>this._offTime=C,this._offEnabled,C=>this._offEnabled=C)}
@@ -4086,14 +4170,14 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                                   placeholder=${this._useTargetTemperature?`${this._targetTemperature}\xB0`:"Temp"}
                                   .value=${C.action?.target_temperature!==void 0?String(C.action.target_temperature):""}
                                   @input=${e=>{let r=e.target.value;this._updateTimePlanPeriodTemperature(H,r===""?NaN:Number(r))}} />
-                              `:o}
+                              `:A}
                           <button type="button" class="btn" @click=${()=>this._removeTimePlanPeriod(H)}>Remove</button>
                         </div>
                       `)}
                     <button type="button" class="btn" @click=${this._addTimePlanPeriod}>
                       Add time period
                     </button>
-                  `:o}
+                  `:A}
             </div>
             ${this._deviceType==="light"||this._deviceType==="light_switch"?t`
                   <div class="time-plan-box">
@@ -4114,9 +4198,9 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                               @input=${C=>{this._manualAutoOffMinutes=Math.max(1,Number(C.target.value)||1)}} />
                             <span class="hint">minutes</span>
                           </div>
-                        `:o}
+                        `:A}
                   </div>
-                `:o}
+                `:A}
           </section>
 
           <section class="section">
@@ -4154,7 +4238,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       <scheduler-plus-rule-template-picker
         .hass=${this.hass}
       ></scheduler-plus-rule-template-picker>
-    `:o}_renderTimeFields(C,H,e,r,M){let A=G2.find(n=>n.matches(H))?.key??"fixed";return t`
+    `:A}_renderTimeFields(C,H,e,r,M){let o=K2.find(n=>n.matches(H))?.key??"fixed";return t`
       <div class="time-field">
         <label class="switch-row">
           <ha-switch
@@ -4166,9 +4250,9 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
               <div class="time-row">
                 <select
                   class="native-select"
-                  @change=${n=>{let d=n.target.value,p=G2.find(s=>s.key===d);p&&e(p.makeSpec())}}
+                  @change=${n=>{let p=n.target.value,d=K2.find(s=>s.key===p);d&&e(d.makeSpec())}}
                 >
-                  ${G2.map(n=>t`<option value=${n.key} ?selected=${n.key===A}>${n.label}</option>`)}
+                  ${K2.map(n=>t`<option value=${n.key} ?selected=${n.key===o}>${n.label}</option>`)}
                 </select>
                 ${H.provider==="fixed"?t`
                       <input
@@ -4187,7 +4271,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                       <span class="hint">minutes</span>
                     `}
               </div>
-            `:o}
+            `:A}
       </div>
     `}_renderActionFields(){return this._deviceType==="light"||this._deviceType==="light_switch"?this._renderLightAction():this._deviceType==="climate"?this._renderClimateAction():t`
       <span class="hint">Switches just turn on and off - nothing else to configure.</span>
@@ -4213,8 +4297,8 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                     .value=${String(this._brightnessPct)}
                     @input=${C=>{this._brightnessPct=Number(C.target.value)}}
                   />
-                `:o}
-          `:o}
+                `:A}
+          `:A}
       ${this._preferences.enable_fade_in?t`
             <label class="switch-row">
               <ha-switch
@@ -4235,8 +4319,8 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                     .value=${String(this._transitionSeconds)}
                     @input=${C=>{this._transitionSeconds=Number(C.target.value)||0}}
                   />
-                `:o}
-          `:o}
+                `:A}
+          `:A}
     `}_renderClimateAction(){return t`
       <label class="field-label" for="hvac-mode">HVAC mode</label>
       <select
@@ -4244,7 +4328,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
         class="native-select"
         @change=${C=>{this._hvacMode=C.target.value}}
       >
-        ${L2.map(C=>t`<option value=${C} ?selected=${C===this._hvacMode}>${c1[C]}</option>`)}
+        ${r2.map(C=>t`<option value=${C} ?selected=${C===this._hvacMode}>${c1[C]}</option>`)}
       </select>
 
       <label class="switch-row">
@@ -4262,7 +4346,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
               .value=${String(this._targetTemperature)}
               @input=${C=>{this._targetTemperature=Number(C.target.value)||0}}
             />
-          `:o}
+          `:A}
 
       <label class="switch-row">
         <ha-switch
@@ -4280,7 +4364,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
               class="native-select"
               @change=${C=>{this._setbackHvacMode=C.target.value}}
             >
-              ${L2.map(C=>t`<option value=${C} ?selected=${C===this._setbackHvacMode}>${c1[C]}</option>`)}
+              ${r2.map(C=>t`<option value=${C} ?selected=${C===this._setbackHvacMode}>${c1[C]}</option>`)}
             </select>
 
             <label class="field-label" for="setback-temperature">Setback temperature</label>
@@ -4291,7 +4375,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
               .value=${String(this._setbackTemperature)}
               @input=${C=>{this._setbackTemperature=Number(C.target.value)||0}}
             />
-          `:o}
+          `:A}
 
       ${this._renderOutdoorCondition()}
 
@@ -4304,7 +4388,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       <span class="hint">
         ${this._allowOverride?"Manual changes made directly on the thermostat stick until the next scheduled event.":`If someone changes this away from the rule's setting, Scheduler+ waits ${this._overrideGraceMinutes} minutes and then reapplies it if it still doesn't match.`}
       </span>
-      ${this._allowOverride?o:t`
+      ${this._allowOverride?A:t`
             <label class="field-label" for="override-grace-minutes">
               Grace period (minutes)
             </label>
@@ -4375,7 +4459,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                       .value=${String(this._outdoorHysteresis)}
                       @input=${M=>{this._outdoorHysteresis=Math.max(0,parseFloat(M.target.value)||0)}}
                     />
-                  `:o}
+                  `:A}
 
               <label class="field-label" for="outdoor-entity">Outdoor sensor</label>
               <select
@@ -4392,7 +4476,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                 ${H?e?`Currently ${e} outside.`:"This sensor has no reading right now.":"No outdoor sensor is set. Pick one here, or set a default under Settings > Devices & services > Scheduler+ > Configure."}
               </span>
             </div>
-          `:o}
+          `:A}
     `}};m.styles=u`
     .switch-row {
       display: flex;
@@ -4634,13 +4718,13 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
     .duration-input {
       width: 96px;
     }
-  `,i([v({attribute:!1})],m.prototype,"hass",2),i([a()],m.prototype,"_open",2),i([a()],m.prototype,"_preferences",2),i([a()],m.prototype,"_deviceType",2),i([a()],m.prototype,"_name",2),i([a()],m.prototype,"_enabled",2),i([a()],m.prototype,"_days",2),i([a()],m.prototype,"_dateMode",2),i([a()],m.prototype,"_dates",2),i([a()],m.prototype,"_newDate",2),i([a()],m.prototype,"_dateRanges",2),i([a()],m.prototype,"_newRangeStart",2),i([a()],m.prototype,"_newRangeEnd",2),i([a()],m.prototype,"_dayConditions",2),i([a()],m.prototype,"_hebrewRanges",2),i([a()],m.prototype,"_newHebrewStart",2),i([a()],m.prototype,"_newHebrewEnd",2),i([a()],m.prototype,"_onTime",2),i([a()],m.prototype,"_offTime",2),i([a()],m.prototype,"_onEnabled",2),i([a()],m.prototype,"_offEnabled",2),i([a()],m.prototype,"_timePlanEnabled",2),i([a()],m.prototype,"_timePlanPeriods",2),i([a()],m.prototype,"_manualAutoOffMinutes",2),i([a()],m.prototype,"_setBrightness",2),i([a()],m.prototype,"_brightnessPct",2),i([a()],m.prototype,"_useTransition",2),i([a()],m.prototype,"_transitionSeconds",2),i([a()],m.prototype,"_hvacMode",2),i([a()],m.prototype,"_useTargetTemperature",2),i([a()],m.prototype,"_targetTemperature",2),i([a()],m.prototype,"_useSetback",2),i([a()],m.prototype,"_setbackHvacMode",2),i([a()],m.prototype,"_setbackTemperature",2),i([a()],m.prototype,"_allowOverride",2),i([a()],m.prototype,"_useOutdoor",2),i([a()],m.prototype,"_outdoorOperator",2),i([a()],m.prototype,"_outdoorThreshold",2),i([a()],m.prototype,"_outdoorHysteresis",2),i([a()],m.prototype,"_outdoorWatch",2),i([a()],m.prototype,"_outdoorEntity",2),i([a()],m.prototype,"_overrideGraceMinutes",2),i([a()],m.prototype,"_additionalActions",2),i([a()],m.prototype,"_error",2),i([B("scheduler-plus-template-editor")],m.prototype,"_templateEditor",2),i([B("scheduler-plus-rule-template-picker")],m.prototype,"_templatePicker",2),m=i([Z("scheduler-plus-rule-editor")],m);function Q2(L){let[V,C]=L.split(":"),H=Number(V),e=Number(C),r=H>=12?"PM":"AM";return`${H%12===0?12:H%12}:${e.toString().padStart(2,"0")} ${r}`}function g1(L){if(L.provider==="fixed")return Q2(L.params.time??"00:00");let V=L.provider==="yidcal"?e2[L.params.zman]??i1.yidcal:i1[L.provider],C=L.params.offset_minutes??0;return C===0?V:`${V} ${C>0?"+":""}${C}`}function C0(L){if(L.time_plan?.enabled){let V=L.time_plan.periods??[];return V.length?`Time plan: ${V.map(C=>{let H=C.action?.target_temperature,e=`${Q2(C.start)}\u2013${Q2(C.end)}`;return H!==void 0?`${e} ${H}\xB0`:e}).join(", ")}`:`Time plan: ${g1(L.on_time)} \u2192 ${g1(L.off_time)}`}return L.on_enabled&&L.off_enabled?`${g1(L.on_time)} \u2192 ${g1(L.off_time)}`:L.on_enabled?`${g1(L.on_time)} only`:`until ${g1(L.off_time)}`}var h=class extends c{constructor(){super(...arguments);this._open=!1;this._name="";this._deviceType="light_switch";this._enabled=!0;this._entities=[];this._rules=[];this._entityOffsets={};this._showStagger=!1;this._draggedRuleIndex=null;this._dropTargetIndex=null;this._activeDateMode="always";this._activeDateRanges=[];this._newActiveRangeStart="";this._newActiveRangeEnd="";this._saving=!1;this._checkingConflicts=!1;this._conflicts=[];this._closeDialog=()=>{this._draggedRuleIndex=null,this._dropTargetIndex=null,this._open=!1};this._handleDeviceTypeChange=C=>{this._deviceType=C.target.value,this._entities=[],this._entityOffsets={},this._rules=[]};this._handleActiveDateModeChange=C=>{this._activeDateMode=C.target.value};this._addActiveDateRange=()=>{let C=this._newActiveRangeStart,H=this._newActiveRangeEnd;!C||!H||C>H||(this._activeDateRanges.some(([e,r])=>e===C&&r===H)||(this._activeDateRanges=[...this._activeDateRanges,[C,H]]),this._newActiveRangeStart="",this._newActiveRangeEnd="")};this._removeActiveDateRange=C=>{this._activeDateRanges=this._activeDateRanges.filter((H,e)=>e!==C)};this._openSaveAsTemplate=()=>{this._templateEditor?.showDialog(this._deviceType,this._rules,"schedule")};this._openAddRuleDialog=()=>{this._ruleEditor?.showDialog({deviceType:this._deviceType,onSave:C=>{this._rules=[...this._rules,C]}})};this._openEditRuleDialog=C=>{this._ruleEditor?.showDialog({deviceType:this._deviceType,rule:this._rules[C],onSave:H=>{this._rules=this._rules.map((e,r)=>r===C?H:e)}})};this._removeRule=C=>{let H=this._rules[C];!H||!window.confirm(`Delete rule "${H.name}"?`)||(this._rules=this._rules.filter((e,r)=>r!==C))};this._moveRule=(C,H)=>{if(C===H||C<0||H<0||H>=this._rules.length)return;let e=[...this._rules],[r]=e.splice(C,1);r&&(e.splice(H,0,r),this._rules=e)};this._startRuleDrag=(C,H)=>{this._draggedRuleIndex=H,C.dataTransfer&&(C.dataTransfer.effectAllowed="move",C.dataTransfer.setData("text/plain",String(H)))};this._dropRule=(C,H)=>{C.preventDefault(),this._draggedRuleIndex!==null&&this._moveRule(this._draggedRuleIndex,H),this._draggedRuleIndex=null,this._dropTargetIndex=null};this._toggleRuleEnabled=C=>{this._rules=this._rules.map((H,e)=>e===C?{...H,enabled:!H.enabled}:H)};this._save=async()=>{let C=this._name.trim();if(!C){this._error="Name is required.";return}if(this._entities.length===0){this._error="At least one entity is required.";return}let H=this._buildInput(C);this._checkingConflicts=!0,this._error=void 0;try{let e=await H2(this.hass,this._schedule?.id??null,H);e.length===0?(this._conflicts=[],await this._persist(H)):this._conflicts=e}catch(e){this._error=N(e)}finally{this._checkingConflicts=!1}};this._saveAnyway=()=>{let C=this._name.trim();this._persist(this._buildInput(C))};this._excludeConflict=async C=>{try{await p2(this.hass,C),this._conflicts=this._conflicts.filter(H=>!(H.conflicting_rule_id===C.conflicting_rule_id&&H.date===C.date)),this._conflicts.length===0&&await this._persist(this._buildInput(this._name.trim()))}catch(H){window.alert(N(H))}}}showDialog(C){this._draggedRuleIndex=null,this._dropTargetIndex=null,this._schedule=C,this._name=C?.name??"",this._deviceType=C?.device_type??"light_switch",this._enabled=C?.enabled??!0,this._entities=C?[...C.entities]:[],this._entityOffsets={...C?.entity_offsets??{}},this._showStagger=Object.keys(this._entityOffsets).length>0,this._rules=C?C.rules.map(H=>({...H})):[],this._activeDateMode=C?.active_date_mode??"always",this._activeDateRanges=C?.active_date_ranges?[...C.active_date_ranges]:[],this._newActiveRangeStart="",this._newActiveRangeEnd="",this._conflicts=[],this._error=void 0,this._open=!0}showDialogDuplicate(C){this._draggedRuleIndex=null,this._dropTargetIndex=null,this._schedule=void 0,this._name=`Copy of ${C.name}`,this._deviceType=C.device_type,this._enabled=C.enabled,this._entities=[...C.entities],this._entityOffsets={...C.entity_offsets??{}},this._showStagger=Object.keys(this._entityOffsets).length>0,this._rules=C.rules.map(H=>{let{id:e,...r}=H;return{...r}}),this._activeDateMode=C.active_date_mode??"always",this._activeDateRanges=C.active_date_ranges?[...C.active_date_ranges]:[],this._newActiveRangeStart="",this._newActiveRangeEnd="",this._conflicts=[],this._error=void 0,this._open=!0}showDialogFromTemplate(C){this._draggedRuleIndex=null,this._dropTargetIndex=null,this._schedule=void 0,this._name=C.name,this._deviceType=C.device_type,this._enabled=!0,this._entities=[],this._entityOffsets={},this._rules=C.rules.map(H=>{let{id:e,...r}=H;return{...r}}),this._activeDateMode="always",this._activeDateRanges=[],this._newActiveRangeStart="",this._newActiveRangeEnd="",this._conflicts=[],this._error=void 0,this._open=!0}_buildInput(C){return{name:C,device_type:this._deviceType,entities:this._entities,enabled:this._enabled,rules:this._rules,entity_offsets:Object.fromEntries(Object.entries(this._entityOffsets).filter(([H,e])=>e!==0&&this._entities.includes(H))),active_date_mode:this._activeDateMode,active_date_ranges:this._activeDateRanges,override_until:this._schedule?.override_until??null}}async _persist(C){this._saving=!0,this._error=void 0;try{this._schedule?await Q(this.hass,this._schedule.id,C):await K1(this.hass,C),this._open=!1,this.dispatchEvent(new CustomEvent("schedule-plus-saved"))}catch(H){this._error=N(H)}finally{this._saving=!1}}render(){return this._open?t`
+  `,i([v({attribute:!1})],m.prototype,"hass",2),i([a()],m.prototype,"_open",2),i([a()],m.prototype,"_preferences",2),i([a()],m.prototype,"_deviceType",2),i([a()],m.prototype,"_name",2),i([a()],m.prototype,"_enabled",2),i([a()],m.prototype,"_days",2),i([a()],m.prototype,"_dateMode",2),i([a()],m.prototype,"_dates",2),i([a()],m.prototype,"_newDate",2),i([a()],m.prototype,"_dateRanges",2),i([a()],m.prototype,"_newRangeStart",2),i([a()],m.prototype,"_newRangeEnd",2),i([a()],m.prototype,"_dayConditions",2),i([a()],m.prototype,"_hebrewRanges",2),i([a()],m.prototype,"_newHebrewStart",2),i([a()],m.prototype,"_newHebrewEnd",2),i([a()],m.prototype,"_onTime",2),i([a()],m.prototype,"_offTime",2),i([a()],m.prototype,"_onEnabled",2),i([a()],m.prototype,"_offEnabled",2),i([a()],m.prototype,"_timePlanEnabled",2),i([a()],m.prototype,"_timePlanPeriods",2),i([a()],m.prototype,"_manualAutoOffMinutes",2),i([a()],m.prototype,"_setBrightness",2),i([a()],m.prototype,"_brightnessPct",2),i([a()],m.prototype,"_useTransition",2),i([a()],m.prototype,"_transitionSeconds",2),i([a()],m.prototype,"_hvacMode",2),i([a()],m.prototype,"_useTargetTemperature",2),i([a()],m.prototype,"_targetTemperature",2),i([a()],m.prototype,"_useSetback",2),i([a()],m.prototype,"_setbackHvacMode",2),i([a()],m.prototype,"_setbackTemperature",2),i([a()],m.prototype,"_allowOverride",2),i([a()],m.prototype,"_useOutdoor",2),i([a()],m.prototype,"_outdoorOperator",2),i([a()],m.prototype,"_outdoorThreshold",2),i([a()],m.prototype,"_outdoorHysteresis",2),i([a()],m.prototype,"_outdoorWatch",2),i([a()],m.prototype,"_outdoorEntity",2),i([a()],m.prototype,"_overrideGraceMinutes",2),i([a()],m.prototype,"_additionalActions",2),i([a()],m.prototype,"_error",2),i([$("scheduler-plus-template-editor")],m.prototype,"_templateEditor",2),i([$("scheduler-plus-rule-template-picker")],m.prototype,"_templatePicker",2),m=i([Z("scheduler-plus-rule-editor")],m);function j2(L){let[V,C]=L.split(":"),H=Number(V),e=Number(C),r=H>=12?"PM":"AM";return`${H%12===0?12:H%12}:${e.toString().padStart(2,"0")} ${r}`}function f1(L){if(L.provider==="fixed")return j2(L.params.time??"00:00");let V=L.provider==="yidcal"?t2[L.params.zman]??a1.yidcal:a1[L.provider],C=L.params.offset_minutes??0;return C===0?V:`${V} ${C>0?"+":""}${C}`}function t0(L){if(L.time_plan?.enabled){let V=L.time_plan.periods??[];return V.length?`Time plan: ${V.map(C=>{let H=C.action?.target_temperature,e=`${j2(C.start)}\u2013${j2(C.end)}`;return H!==void 0?`${e} ${H}\xB0`:e}).join(", ")}`:`Time plan: ${f1(L.on_time)} \u2192 ${f1(L.off_time)}`}return L.on_enabled&&L.off_enabled?`${f1(L.on_time)} \u2192 ${f1(L.off_time)}`:L.on_enabled?`${f1(L.on_time)} only`:`until ${f1(L.off_time)}`}var h=class extends c{constructor(){super(...arguments);this._open=!1;this._name="";this._deviceType="light_switch";this._enabled=!0;this._entities=[];this._rules=[];this._entityOffsets={};this._showStagger=!1;this._draggedRuleIndex=null;this._dropTargetIndex=null;this._activeDateMode="always";this._activeDateRanges=[];this._newActiveRangeStart="";this._newActiveRangeEnd="";this._saving=!1;this._checkingConflicts=!1;this._conflicts=[];this._closeDialog=()=>{this._draggedRuleIndex=null,this._dropTargetIndex=null,this._open=!1};this._handleDeviceTypeChange=C=>{this._deviceType=C.target.value,this._entities=[],this._entityOffsets={},this._rules=[]};this._handleActiveDateModeChange=C=>{this._activeDateMode=C.target.value};this._addActiveDateRange=()=>{let C=this._newActiveRangeStart,H=this._newActiveRangeEnd;!C||!H||C>H||(this._activeDateRanges.some(([e,r])=>e===C&&r===H)||(this._activeDateRanges=[...this._activeDateRanges,[C,H]]),this._newActiveRangeStart="",this._newActiveRangeEnd="")};this._removeActiveDateRange=C=>{this._activeDateRanges=this._activeDateRanges.filter((H,e)=>e!==C)};this._openSaveAsTemplate=()=>{this._templateEditor?.showDialog(this._deviceType,this._rules,"schedule")};this._openAddRuleDialog=()=>{this._ruleEditor?.showDialog({deviceType:this._deviceType,onSave:C=>{this._rules=[...this._rules,C]}})};this._openEditRuleDialog=C=>{this._ruleEditor?.showDialog({deviceType:this._deviceType,rule:this._rules[C],onSave:H=>{this._rules=this._rules.map((e,r)=>r===C?H:e)}})};this._removeRule=C=>{let H=this._rules[C];!H||!window.confirm(`Delete rule "${H.name}"?`)||(this._rules=this._rules.filter((e,r)=>r!==C))};this._moveRule=(C,H)=>{if(C===H||C<0||H<0||H>=this._rules.length)return;let e=[...this._rules],[r]=e.splice(C,1);r&&(e.splice(H,0,r),this._rules=e)};this._startRuleDrag=(C,H)=>{this._draggedRuleIndex=H,C.dataTransfer&&(C.dataTransfer.effectAllowed="move",C.dataTransfer.setData("text/plain",String(H)))};this._dropRule=(C,H)=>{C.preventDefault(),this._draggedRuleIndex!==null&&this._moveRule(this._draggedRuleIndex,H),this._draggedRuleIndex=null,this._dropTargetIndex=null};this._toggleRuleEnabled=C=>{this._rules=this._rules.map((H,e)=>e===C?{...H,enabled:!H.enabled}:H)};this._save=async()=>{let C=this._name.trim();if(!C){this._error="Name is required.";return}if(this._entities.length===0){this._error="At least one entity is required.";return}let H=this._buildInput(C);this._checkingConflicts=!0,this._error=void 0;try{let e=await L2(this.hass,this._schedule?.id??null,H);e.length===0?(this._conflicts=[],await this._persist(H)):this._conflicts=e}catch(e){this._error=N(e)}finally{this._checkingConflicts=!1}};this._saveAnyway=()=>{let C=this._name.trim();this._persist(this._buildInput(C))};this._excludeConflict=async C=>{try{await l2(this.hass,C),this._conflicts=this._conflicts.filter(H=>!(H.conflicting_rule_id===C.conflicting_rule_id&&H.date===C.date)),this._conflicts.length===0&&await this._persist(this._buildInput(this._name.trim()))}catch(H){window.alert(N(H))}}}showDialog(C){this._draggedRuleIndex=null,this._dropTargetIndex=null,this._schedule=C,this._name=C?.name??"",this._deviceType=C?.device_type??"light_switch",this._enabled=C?.enabled??!0,this._entities=C?[...C.entities]:[],this._entityOffsets={...C?.entity_offsets??{}},this._showStagger=Object.keys(this._entityOffsets).length>0,this._rules=C?C.rules.map(H=>({...H})):[],this._activeDateMode=C?.active_date_mode??"always",this._activeDateRanges=C?.active_date_ranges?[...C.active_date_ranges]:[],this._newActiveRangeStart="",this._newActiveRangeEnd="",this._conflicts=[],this._error=void 0,this._open=!0}showDialogDuplicate(C){this._draggedRuleIndex=null,this._dropTargetIndex=null,this._schedule=void 0,this._name=`Copy of ${C.name}`,this._deviceType=C.device_type,this._enabled=C.enabled,this._entities=[...C.entities],this._entityOffsets={...C.entity_offsets??{}},this._showStagger=Object.keys(this._entityOffsets).length>0,this._rules=C.rules.map(H=>{let{id:e,...r}=H;return{...r}}),this._activeDateMode=C.active_date_mode??"always",this._activeDateRanges=C.active_date_ranges?[...C.active_date_ranges]:[],this._newActiveRangeStart="",this._newActiveRangeEnd="",this._conflicts=[],this._error=void 0,this._open=!0}showDialogFromTemplate(C){this._draggedRuleIndex=null,this._dropTargetIndex=null,this._schedule=void 0,this._name=C.name,this._deviceType=C.device_type,this._enabled=!0,this._entities=[],this._entityOffsets={},this._rules=C.rules.map(H=>{let{id:e,...r}=H;return{...r}}),this._activeDateMode="always",this._activeDateRanges=[],this._newActiveRangeStart="",this._newActiveRangeEnd="",this._conflicts=[],this._error=void 0,this._open=!0}_buildInput(C){return{name:C,device_type:this._deviceType,entities:this._entities,enabled:this._enabled,rules:this._rules,entity_offsets:Object.fromEntries(Object.entries(this._entityOffsets).filter(([H,e])=>e!==0&&this._entities.includes(H))),active_date_mode:this._activeDateMode,active_date_ranges:this._activeDateRanges,override_until:this._schedule?.override_until??null}}async _persist(C){this._saving=!0,this._error=void 0;try{this._schedule?await Q(this.hass,this._schedule.id,C):await q1(this.hass,C),this._open=!1,this.dispatchEvent(new CustomEvent("schedule-plus-saved"))}catch(H){this._error=N(H)}finally{this._saving=!1}}render(){return this._open?t`
       <ha-dialog open @closed=${this._closeDialog}>
         <div class="form">
           <div class="dialog-title">
             ${this._schedule?"Edit schedule":"Add schedule"}
           </div>
-          ${this._error?t`<div class="error">${this._error}</div>`:o}
+          ${this._error?t`<div class="error">${this._error}</div>`:A}
 
           <label class="field-label" for="schedule-name">Name</label>
           <input
@@ -4659,7 +4743,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             ?disabled=${this._schedule!==void 0}
             @change=${this._handleDeviceTypeChange}
           >
-            ${B5.map(C=>t`<option value=${C}>${v1[C]}</option>`)}
+            ${P5.map(C=>t`<option value=${C}>${v1[C]}</option>`)}
           </select>
 
           <label class="switch-row">
@@ -4676,21 +4760,21 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             .value=${this._activeDateMode}
             @change=${this._handleActiveDateModeChange}
           >
-            ${r2.map(C=>t`<option value=${C}>
+            ${M2.map(C=>t`<option value=${C}>
                   ${C==="always"?"Always active":C==="include"?"Only during these date ranges":"Except during these date ranges"}
                 </option>`)}
           </select>
-          ${this._activeDateMode!=="always"?this._renderActivePeriodPanel():o}
+          ${this._activeDateMode!=="always"?this._renderActivePeriodPanel():A}
 
           <label class="field-label">Entities</label>
           <scheduler-plus-entity-multi-picker
             .hass=${this.hass}
             .value=${this._entities}
-            .domains=${V2[this._deviceType]}
+            .domains=${e2[this._deviceType]}
             .includeEntities=${this.entityFilter}
             @value-changed=${C=>{this._entities=C.detail.value}}
           ></scheduler-plus-entity-multi-picker>
-          ${this._entities.length>1?this._renderStagger():o}
+          ${this._entities.length>1?this._renderStagger():A}
 
           <div class="rules-header">
             <label class="field-label">Rules</label>
@@ -4704,7 +4788,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
                 </ul>
               `}
 
-          ${this._conflicts.length>0?this._renderConflictPanel():o}
+          ${this._conflicts.length>0?this._renderConflictPanel():A}
 
           <div class="dialog-actions">
             <button
@@ -4737,7 +4821,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       </ha-dialog>
       <scheduler-plus-rule-editor .hass=${this.hass}></scheduler-plus-rule-editor>
       <scheduler-plus-template-editor .hass=${this.hass}></scheduler-plus-template-editor>
-    `:o}_renderConflictPanel(){return t`
+    `:A}_renderConflictPanel(){return t`
       <div class="conflict-panel">
         <span class="conflict-title">
           This overlaps ${this._conflicts.length===1?"another schedule":"other schedules"}
@@ -4746,7 +4830,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           ${this._conflicts.map(C=>t`
               <li class="conflict-row">
                 <div class="conflict-info">
-                  <span>${d2(C)}</span>
+                  <span>${p2(C)}</span>
                   <span class="hint">${C.entity_ids.join(", ")}</span>
                 </div>
                 ${C.fixable?t`
@@ -4812,7 +4896,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
         @toggle=${H=>{this._showStagger=H.target.open}}
       >
         <summary>
-          Stagger devices${C.length>0?t` <span class="hint">(${C.length} delayed)</span>`:o}
+          Stagger devices${C.length>0?t` <span class="hint">(${C.length} delayed)</span>`:A}
         </summary>
         <span class="hint">
           Shift a device's on and off times by a few minutes - e.g. start the
@@ -4844,11 +4928,11 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           Stagger every 5 min
         </button>
       </details>
-    `}_renderRule(C,H){let e=[...C.days].sort((A,n)=>y.indexOf(A)-y.indexOf(n)).map(A=>K[A].slice(0,3)).join(", "),r=[...C.dates.length>0?[`${C.dates.length} date${C.dates.length===1?"":"s"}`]:[],...C.date_ranges.length>0?[`${C.date_ranges.length} range${C.date_ranges.length===1?"":"s"}`]:[],...(C.hebrew_date_ranges??[]).map(A=>D1(A)),...C.day_conditions.map(A=>R1[A])],M=r.length===0?"":C.date_mode==="exclude"?` \xB7 except ${r.join(", ")}`:C.date_mode==="include"?` \xB7 only ${r.join(", ")}`:"";return t`
+    `}_renderRule(C,H){let e=[...C.days].sort((o,n)=>w.indexOf(o)-w.indexOf(n)).map(o=>K[o].slice(0,3)).join(", "),r=[...C.dates.length>0?[`${C.dates.length} date${C.dates.length===1?"":"s"}`]:[],...C.date_ranges.length>0?[`${C.date_ranges.length} range${C.date_ranges.length===1?"":"s"}`]:[],...(C.hebrew_date_ranges??[]).map(o=>E1(o)),...C.day_conditions.map(o=>D1[o])],M=r.length===0?"":C.date_mode==="exclude"?` \xB7 except ${r.join(", ")}`:C.date_mode==="include"?` \xB7 only ${r.join(", ")}`:"";return t`
       <li
         class="rule ${C.enabled?"":"disabled"} ${this._dropTargetIndex===H?"drop-target":""}"
-        @dragover=${A=>{this._draggedRuleIndex!==null&&(A.preventDefault(),A.dataTransfer&&(A.dataTransfer.dropEffect="move"),this._dropTargetIndex!==H&&(this._dropTargetIndex=H))}}
-        @drop=${A=>this._dropRule(A,H)}
+        @dragover=${o=>{this._draggedRuleIndex!==null&&(o.preventDefault(),o.dataTransfer&&(o.dataTransfer.dropEffect="move"),this._dropTargetIndex!==H&&(this._dropTargetIndex=H))}}
+        @drop=${o=>this._dropRule(o,H)}
       >
         <span
           class="drag-handle"
@@ -4856,9 +4940,9 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           role="img"
           aria-label="Drag to move ${C.name}"
           title="Drag to reorder"
-          @dragstart=${A=>this._startRuleDrag(A,H)}
+          @dragstart=${o=>this._startRuleDrag(o,H)}
           @dragend=${()=>{this._draggedRuleIndex=null,this._dropTargetIndex=null}}
-        ><ha-svg-icon .path=${V5}></ha-svg-icon></span>
+        ><ha-svg-icon .path=${e5}></ha-svg-icon></span>
         <ha-switch
           .checked=${C.enabled}
           @change=${()=>this._toggleRuleEnabled(H)}
@@ -4866,19 +4950,19 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
         <div class="rule-info">
           <span class="rule-name">${C.name}</span>
           <span class="rule-meta">
-            ${e} · ${C0(C)}${M}
+            ${e} · ${t0(C)}${M}
           </span>
-          ${C.manual_auto_off_minutes!=null?t`<span class="rule-meta manual-auto-off">Manual off after ${C.manual_auto_off_minutes} min if turned on manually</span>`:o}
+          ${C.manual_auto_off_minutes!=null?t`<span class="rule-meta manual-auto-off">Manual off after ${C.manual_auto_off_minutes} min if turned on manually</span>`:A}
         </div>
         <div class="row-actions">
           <ha-icon-button
-            .path=${J2}
+            .path=${H5}
             label="Move ${C.name} up"
             ?disabled=${H===0}
             @click=${()=>this._moveRule(H,H-1)}
           ></ha-icon-button>
           <ha-icon-button
-            .path=${b1}
+            .path=${O1}
             label="Move ${C.name} down"
             ?disabled=${H===this._rules.length-1}
             @click=${()=>this._moveRule(H,H+1)}
@@ -4889,7 +4973,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             @click=${()=>this._openEditRuleDialog(H)}
           ></ha-icon-button>
           <ha-icon-button
-            .path=${X}
+            .path=${Y}
             label="Remove rule"
             @click=${()=>this._removeRule(H)}
           ></ha-icon-button>
@@ -5144,7 +5228,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       flex: none;
       margin-left: auto;
     }
-  `,i([v({attribute:!1})],h.prototype,"hass",2),i([v({attribute:!1})],h.prototype,"entityFilter",2),i([a()],h.prototype,"_schedule",2),i([a()],h.prototype,"_open",2),i([a()],h.prototype,"_name",2),i([a()],h.prototype,"_deviceType",2),i([a()],h.prototype,"_enabled",2),i([a()],h.prototype,"_entities",2),i([a()],h.prototype,"_rules",2),i([a()],h.prototype,"_entityOffsets",2),i([a()],h.prototype,"_showStagger",2),i([a()],h.prototype,"_dropTargetIndex",2),i([a()],h.prototype,"_activeDateMode",2),i([a()],h.prototype,"_activeDateRanges",2),i([a()],h.prototype,"_newActiveRangeStart",2),i([a()],h.prototype,"_newActiveRangeEnd",2),i([a()],h.prototype,"_saving",2),i([a()],h.prototype,"_checkingConflicts",2),i([a()],h.prototype,"_conflicts",2),i([a()],h.prototype,"_error",2),i([B("scheduler-plus-rule-editor")],h.prototype,"_ruleEditor",2),i([B("scheduler-plus-template-editor")],h.prototype,"_templateEditor",2),h=i([Z("scheduler-plus-schedule-editor")],h);function H0(){let L=new Date;return`${L.getFullYear()}-${String(L.getMonth()+1).padStart(2,"0")}-${String(L.getDate()).padStart(2,"0")}`}function M3(L){return!!L.override_until&&L.override_until>=H0()}function V0(L){if(L.device_type!=="climate")return;let V=new Set(L.rules.filter(C=>C.enabled&&C.on_enabled).map(C=>P("climate",C.action)).filter(C=>C!==void 0));return V.size===1?[...V][0]:void 0}function L0(L){if(L.device_type!=="climate")return;let V=L.rules.filter(H=>H.enabled&&H.off_enabled);if(V.length===0||V.some(H=>!H.off_action))return;let C=new Set(V.map(H=>P("climate",H.off_action)).filter(H=>H!==void 0));return C.size===1?[...C][0]:void 0}function e0(L){if(!L.next_event)return;let V=new Date(L.next_event);if(Number.isNaN(V.getTime()))return;let C=L.next_event_action==="off"?L0(L)??"Off":V0(L)??"On",H=V.toLocaleString(void 0,{weekday:"short",hour:"numeric",minute:"2-digit"});return`Next: ${C} ${H}`}function r0(L){if(L.mode_blocked)return"Not scheduled for today by its modes";if(L.active_now)return;if(!L.next_active_date)return"Inactive (outside its active dates)";let V=new Date(`${L.next_active_date}T00:00:00`);return Number.isNaN(V.getTime())?"Inactive (outside its active dates)":`Inactive until ${V.toLocaleDateString(void 0,{month:"short",day:"numeric"})}`}function t0(L){if(!L.override_pending_until)return;let V=new Date(L.override_pending_until),C=L.device_type==="climate"?(()=>{let e=new Set(L.rules.filter(r=>r.enabled&&r.on_enabled&&!r.allow_override).map(r=>P("climate",r.action)).filter(r=>!!r));return e.size===1?` to ${[...e][0]}`:" to the scheduled setting"})():" to the scheduled setting";if(Number.isNaN(V.getTime()))return`Manual change${C} - reverting soon`;let H=V.toLocaleString(void 0,{weekday:"short",hour:"numeric",minute:"2-digit"});return`Manual change${C} - reverting ${H}`}function M0(L){if(!M3(L)||!L.override_until)return;let V=new Date(`${L.override_until}T00:00:00`);return Number.isNaN(V.getTime())?"Paused":`Paused through ${V.toLocaleDateString(void 0,{month:"short",day:"numeric"})}`}var i0="#F2A93B",b=class extends c{constructor(){super(...arguments);this._schedules=[];this._loading=!0;this._pendingToggle=new Set;this._toggleScheduleEnabled=async C=>{this._pendingToggle=new Set(this._pendingToggle).add(C.id);try{await Q(this.hass,C.id,{...M1(C),enabled:!C.enabled}),await this._refresh()}catch(H){window.alert(H instanceof Error?H.message:String(H))}finally{let H=new Set(this._pendingToggle);H.delete(C.id),this._pendingToggle=H}};this._openAddDialog=()=>{this._editor?.showDialog()};this._openEditDialog=C=>{this._editor?.showDialog(C)};this._openDuplicateDialog=C=>{this._editor?.showDialogDuplicate(C)};this._openPauseDialog=C=>{this._overrideDialog?.showDialog(C)};this._resumeNow=async C=>{this._pendingToggle=new Set(this._pendingToggle).add(C.id);try{await Q(this.hass,C.id,{...M1(C),override_until:null}),await this._refresh()}catch(H){window.alert(H instanceof Error?H.message:String(H))}finally{let H=new Set(this._pendingToggle);H.delete(C.id),this._pendingToggle=H}};this._openDayView=()=>{this._dayView?.showDialog()};this._openPreferences=()=>{this._preferences?.showDialog()};this._openQuickEvent=()=>{this._quickEventDialog?.showDialog()};this._openApplyTemplate=()=>{this._applyTemplateDialog?.showDialog()};this._handleUseTemplate=C=>{this._editor?.showDialogFromTemplate(C.detail.template)};this._dashboard=!1}static getStubConfig(){return{type:"custom:scheduler-plus-card"}}static getConfigElement(){return document.createElement("scheduler-plus-card-editor")}setConfig(C){this._config=C}getCardSize(){return 2+this._visibleSchedules.length}get _visibleSchedules(){let C=this._config?.entities;return!C||C.length===0?this._schedules:this._schedules.filter(H=>H.entities.some(e=>C.includes(e)))}connectedCallback(){super.connectedCallback(),this._refresh()}async _refresh(){this._loading=!0;try{this._schedules=await m1(this.hass),this._error=void 0}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._loading=!1}}async _handleDelete(C){window.confirm(`Delete schedule "${C.name}"?`)&&(await b5(this.hass,C.id),await this._refresh())}_renderViewSwitch(){return t`
+  `,i([v({attribute:!1})],h.prototype,"hass",2),i([v({attribute:!1})],h.prototype,"entityFilter",2),i([a()],h.prototype,"_schedule",2),i([a()],h.prototype,"_open",2),i([a()],h.prototype,"_name",2),i([a()],h.prototype,"_deviceType",2),i([a()],h.prototype,"_enabled",2),i([a()],h.prototype,"_entities",2),i([a()],h.prototype,"_rules",2),i([a()],h.prototype,"_entityOffsets",2),i([a()],h.prototype,"_showStagger",2),i([a()],h.prototype,"_dropTargetIndex",2),i([a()],h.prototype,"_activeDateMode",2),i([a()],h.prototype,"_activeDateRanges",2),i([a()],h.prototype,"_newActiveRangeStart",2),i([a()],h.prototype,"_newActiveRangeEnd",2),i([a()],h.prototype,"_saving",2),i([a()],h.prototype,"_checkingConflicts",2),i([a()],h.prototype,"_conflicts",2),i([a()],h.prototype,"_error",2),i([$("scheduler-plus-rule-editor")],h.prototype,"_ruleEditor",2),i([$("scheduler-plus-template-editor")],h.prototype,"_templateEditor",2),h=i([Z("scheduler-plus-schedule-editor")],h);function M0(){let L=new Date;return`${L.getFullYear()}-${String(L.getMonth()+1).padStart(2,"0")}-${String(L.getDate()).padStart(2,"0")}`}function n3(L){return!!L.override_until&&L.override_until>=M0()}function i0(L){if(L.device_type!=="climate")return;let V=new Set(L.rules.filter(C=>C.enabled&&C.on_enabled).map(C=>P("climate",C.action)).filter(C=>C!==void 0));return V.size===1?[...V][0]:void 0}function a0(L){if(L.device_type!=="climate")return;let V=L.rules.filter(H=>H.enabled&&H.off_enabled);if(V.length===0||V.some(H=>!H.off_action))return;let C=new Set(V.map(H=>P("climate",H.off_action)).filter(H=>H!==void 0));return C.size===1?[...C][0]:void 0}function o0(L){if(!L.next_event)return;let V=new Date(L.next_event);if(Number.isNaN(V.getTime()))return;let C=L.next_event_action==="off"?a0(L)??"Off":i0(L)??"On",H=V.toLocaleString(void 0,{weekday:"short",hour:"numeric",minute:"2-digit"});return`Next: ${C} ${H}`}function A0(L){if(L.mode_blocked)return"Not scheduled for today by its modes";if(L.active_now)return;if(!L.next_active_date)return"Inactive (outside its active dates)";let V=new Date(`${L.next_active_date}T00:00:00`);return Number.isNaN(V.getTime())?"Inactive (outside its active dates)":`Inactive until ${V.toLocaleDateString(void 0,{month:"short",day:"numeric"})}`}function n0(L){if(!L.override_pending_until)return;let V=new Date(L.override_pending_until),C=L.device_type==="climate"?(()=>{let e=new Set(L.rules.filter(r=>r.enabled&&r.on_enabled&&!r.allow_override).map(r=>P("climate",r.action)).filter(r=>!!r));return e.size===1?` to ${[...e][0]}`:" to the scheduled setting"})():" to the scheduled setting";if(Number.isNaN(V.getTime()))return`Manual change${C} - reverting soon`;let H=V.toLocaleString(void 0,{weekday:"short",hour:"numeric",minute:"2-digit"});return`Manual change${C} - reverting ${H}`}function d0(L){if(!n3(L)||!L.override_until)return;let V=new Date(`${L.override_until}T00:00:00`);return Number.isNaN(V.getTime())?"Paused":`Paused through ${V.toLocaleDateString(void 0,{month:"short",day:"numeric"})}`}var p0="#F2A93B",y=class extends c{constructor(){super(...arguments);this._schedules=[];this._loading=!0;this._pendingToggle=new Set;this._toggleScheduleEnabled=async C=>{this._pendingToggle=new Set(this._pendingToggle).add(C.id);try{await Q(this.hass,C.id,{...i1(C),enabled:!C.enabled}),await this._refresh()}catch(H){window.alert(H instanceof Error?H.message:String(H))}finally{let H=new Set(this._pendingToggle);H.delete(C.id),this._pendingToggle=H}};this._openAddDialog=()=>{this._editor?.showDialog()};this._openEditDialog=C=>{this._editor?.showDialog(C)};this._openDuplicateDialog=C=>{this._editor?.showDialogDuplicate(C)};this._openPauseDialog=C=>{this._overrideDialog?.showDialog(C)};this._resumeNow=async C=>{this._pendingToggle=new Set(this._pendingToggle).add(C.id);try{await Q(this.hass,C.id,{...i1(C),override_until:null}),await this._refresh()}catch(H){window.alert(H instanceof Error?H.message:String(H))}finally{let H=new Set(this._pendingToggle);H.delete(C.id),this._pendingToggle=H}};this._openDayView=()=>{this._dayView?.showDialog()};this._openPreferences=()=>{this._preferences?.showDialog()};this._openQuickEvent=()=>{this._quickEventDialog?.showDialog()};this._openApplyTemplate=()=>{this._applyTemplateDialog?.showDialog()};this._handleUseTemplate=C=>{this._editor?.showDialogFromTemplate(C.detail.template)};this._dashboard=!1}static getStubConfig(){return{type:"custom:scheduler-plus-card"}}static getConfigElement(){return document.createElement("scheduler-plus-card-editor")}setConfig(C){this._config=C}getCardSize(){return 2+this._visibleSchedules.length}get _visibleSchedules(){let C=this._config?.entities;return!C||C.length===0?this._schedules:this._schedules.filter(H=>H.entities.some(e=>C.includes(e)))}connectedCallback(){super.connectedCallback(),this._refresh()}async _refresh(){this._loading=!0;try{this._schedules=await m1(this.hass),this._error=void 0}catch(C){this._error=C instanceof Error?C.message:String(C)}finally{this._loading=!1}}async _handleDelete(C){window.confirm(`Delete schedule "${C.name}"?`)&&(await y5(this.hass,C.id),await this._refresh())}_renderViewSwitch(){return t`
       <div class="switch" role="group" aria-label="Card view">
         ${[[!1,"Schedules"],[!0,"Modes"]].map(([C,H])=>t`
             <button
@@ -5165,25 +5249,25 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             <span>${this._config?.title??"Scheduler+"}</span>
           </div>
           <div class="header-view">${this._renderViewSwitch()}</div>
-          ${this._dashboard?o:t`
+          ${this._dashboard?A:t`
                 <div class="header-actions">
                 <ha-icon-button
-                  .path=${K2}
+                  .path=${q2}
                   label="My preferences"
                   @click=${this._openPreferences}
                 ></ha-icon-button>
                 <ha-icon-button
-                  .path=${Y2}
+                  .path=${J2}
                   label="Day view"
                   @click=${this._openDayView}
                 ></ha-icon-button>
                 <ha-icon-button
-                  .path=${X2}
+                  .path=${C5}
                   label="Quick event"
                   @click=${this._openQuickEvent}
                 ></ha-icon-button>
                 <ha-icon-button
-                  .path=${i5}
+                  .path=${o5}
                   label="From template"
                   @click=${this._openApplyTemplate}
                 ></ha-icon-button>
@@ -5253,7 +5337,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
           cx="47"
           cy="47"
           r="12"
-          fill=${i0}
+          fill=${p0}
           stroke="var(--card-background-color)"
           stroke-width="3.5"
         />
@@ -5280,7 +5364,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       <ul class="schedules">
         ${C.map(H=>this._renderSchedule(H))}
       </ul>
-    `}_renderSchedule(C){let H=M3(C),e=C.enabled&&!H?e0(C):void 0,r=C.enabled?M0(C):void 0,M=C.enabled&&!H?r0(C):void 0,A=C.enabled?t0(C):void 0;return t`
+    `}_renderSchedule(C){let H=n3(C),e=C.enabled&&!H?o0(C):void 0,r=C.enabled?d0(C):void 0,M=C.enabled&&!H?A0(C):void 0,o=C.enabled?n0(C):void 0;return t`
       <li class="schedule ${C.enabled?"":"disabled"}">
         <ha-switch
           .checked=${C.enabled}
@@ -5296,10 +5380,10 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             ${C.rules.length}
             ${C.rules.length===1?"rule":"rules"}
           </span>
-          ${A?t`<span class="schedule-override-pending">${A}</span>`:o}
-          ${r?t`<span class="schedule-paused">${r}</span>`:o}
-          ${M?t`<span class="schedule-seasonal">${M}</span>`:o}
-          ${e?t`<span class="schedule-next">${e}</span>`:o}
+          ${o?t`<span class="schedule-override-pending">${o}</span>`:A}
+          ${r?t`<span class="schedule-paused">${r}</span>`:A}
+          ${M?t`<span class="schedule-seasonal">${M}</span>`:A}
+          ${e?t`<span class="schedule-next">${e}</span>`:A}
         </div>
         <div class="row-actions">
           <ha-icon-button
@@ -5308,28 +5392,28 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
             @click=${()=>this._openEditDialog(C)}
           ></ha-icon-button>
           <ha-icon-button
-            .path=${C5}
+            .path=${V5}
             label="Duplicate"
             @click=${()=>this._openDuplicateDialog(C)}
           ></ha-icon-button>
           ${H?t`<ha-icon-button
-                .path=${r5}
+                .path=${M5}
                 label="Resume now"
                 ?disabled=${this._pendingToggle.has(C.id)}
                 @click=${()=>this._resumeNow(C)}
               ></ha-icon-button>`:t`<ha-icon-button
-                .path=${e5}
+                .path=${t5}
                 label="Pause"
                 @click=${()=>this._openPauseDialog(C)}
               ></ha-icon-button>`}
           <ha-icon-button
-            .path=${X}
+            .path=${Y}
             label="Delete"
             @click=${()=>this._handleDelete(C)}
           ></ha-icon-button>
         </div>
       </li>
-    `}};b.styles=u`
+    `}};y.styles=u`
     .header {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
@@ -5499,7 +5583,7 @@ var i3=Object.defineProperty;var a3=Object.getOwnPropertyDescriptor;var i=(L,V,C
       justify-content: flex-end;
       padding: 8px 8px 8px 16px;
     }
-  `,i([v({attribute:!1})],b.prototype,"hass",2),i([a()],b.prototype,"_config",2),i([a()],b.prototype,"_schedules",2),i([a()],b.prototype,"_loading",2),i([a()],b.prototype,"_error",2),i([a()],b.prototype,"_pendingToggle",2),i([B("scheduler-plus-schedule-editor")],b.prototype,"_editor",2),i([B("scheduler-plus-day-view")],b.prototype,"_dayView",2),i([B("scheduler-plus-preferences")],b.prototype,"_preferences",2),i([B("scheduler-plus-override-dialog")],b.prototype,"_overrideDialog",2),i([B("scheduler-plus-quick-event-dialog")],b.prototype,"_quickEventDialog",2),i([B("scheduler-plus-apply-template-dialog")],b.prototype,"_applyTemplateDialog",2),i([a()],b.prototype,"_dashboard",2),b=i([Z("scheduler-plus-card")],b);window.customCards=window.customCards??[];window.customCards.push({type:"scheduler-plus-card",name:"Scheduler+",description:"Visual scheduling for lights and climate devices."});export{b as SchedulerPlusCard};
+  `,i([v({attribute:!1})],y.prototype,"hass",2),i([a()],y.prototype,"_config",2),i([a()],y.prototype,"_schedules",2),i([a()],y.prototype,"_loading",2),i([a()],y.prototype,"_error",2),i([a()],y.prototype,"_pendingToggle",2),i([$("scheduler-plus-schedule-editor")],y.prototype,"_editor",2),i([$("scheduler-plus-day-view")],y.prototype,"_dayView",2),i([$("scheduler-plus-preferences")],y.prototype,"_preferences",2),i([$("scheduler-plus-override-dialog")],y.prototype,"_overrideDialog",2),i([$("scheduler-plus-quick-event-dialog")],y.prototype,"_quickEventDialog",2),i([$("scheduler-plus-apply-template-dialog")],y.prototype,"_applyTemplateDialog",2),i([a()],y.prototype,"_dashboard",2),y=i([Z("scheduler-plus-card")],y);window.customCards=window.customCards??[];window.customCards.push({type:"scheduler-plus-card",name:"Scheduler+",description:"Visual scheduling for lights and climate devices."});export{y as SchedulerPlusCard};
 /*! Bundled license information:
 
 @lit/reactive-element/css-tag.js:

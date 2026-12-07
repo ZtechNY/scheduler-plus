@@ -66,8 +66,23 @@ test("a skipped occurrence prints as skipped, and empty days say so", () => {
     "en",
     (id) => id,
   );
-  assert.ok(page.includes("<s>Skipped</s>"));
+  assert.ok(page.includes('class="tag tag-skipped">Skipped'));
+  assert.ok(page.includes('<s class="cancelled">'));
   assert.ok(page.includes("Nothing scheduled"));
+});
+
+test("a moved occurrence shows the new time, the old one struck, and a Changed tag", () => {
+  const moved = event({ on_at: "2026-12-12T18:30:00", planned_on_at: "2026-12-12T18:00:00" });
+  const page = buildPrintHtml([{ ...shabbos, events: [moved] }], "en", (id) => id);
+  assert.ok(page.includes("tag-changed"));
+  assert.ok(page.includes('class="was"'));
+});
+
+test("week header shows the date range and column headings", () => {
+  const page = buildPrintHtml([shabbos, { date: "2026-12-13", events: [] }], "both", (id) => id);
+  assert.ok(page.includes("Devices"));
+  assert.ok(page.includes("מכשירים"));
+  assert.ok(page.includes(" – "));
 });
 
 test("escapeHtml covers quotes", () => {

@@ -4,6 +4,20 @@ All notable changes to Scheduler+ are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.7.1] - 2026-12-07
+
+### Changed
+
+- **Printed schedule redesigned:** The printed day and week sheets now have a
+  proper header (title, date, Hebrew date, holiday or parsha) and separate
+  **On**, **Off**, **Schedule** and **Devices** columns, so times line up.
+  Times moved for one day show the new time with the old one crossed out and
+  a **Changed** tag; skipped days show their times crossed out with a
+  **Skipped** tag. On the week sheet each day is its own box, with Shabbos and
+  Yom Tov marked in gold, and a day is not split across pages. The Yiddish
+  sheet reads right to left with the columns lined up, and times no longer
+  print backwards. The print time appears at the bottom.
+
 ## [0.7.0] - 2026-12-07
 
 ### Added

@@ -25,9 +25,13 @@ const YI = {
   parsha: "פרשת",
   on: "אן",
   off: "אויס",
+  schedule: "פלאן",
+  devices: "מכשירים",
   nothing: "גארנישט באשטימט",
-  skipped: "איבערגעהיפּט",
+  skipped: "איבערגעהיפט",
+  changed: "געטוישט",
   nextDay: "ווייטער טאג",
+  printed: "געדרוקט",
 } as const;
 
 const EN = {
@@ -36,10 +40,16 @@ const EN = {
   parsha: "Parshas",
   on: "On",
   off: "Off",
+  schedule: "Schedule",
+  devices: "Devices",
   nothing: "Nothing scheduled",
   skipped: "Skipped",
+  changed: "Changed",
   nextDay: "next day",
+  printed: "Printed",
 } as const;
+
+type Label = keyof typeof EN;
 
 export function escapeHtml(value: string): string {
   return value
@@ -56,6 +66,10 @@ function localDateIso(date: Date): string {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
+function parseDay(iso: string): Date {
+  return new Date(`${iso}T00:00:00`);
+}
+
 function time(iso: string): string {
   return new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
 }
@@ -65,51 +79,56 @@ function ltr(text: string): string {
   return `<bdi dir="ltr">${escapeHtml(text)}</bdi>`;
 }
 
-/** Text in English, Yiddish, or both (English first, Yiddish right-aligned after). */
+/** Text in English, Yiddish, or both (English first, Yiddish after). */
 function bilingual(lang: PrintLanguage, en: string, yi: string): string {
   if (lang === "en") return escapeHtml(en);
   if (lang === "yi") return `<span dir="rtl">${escapeHtml(yi)}</span>`;
   return `${escapeHtml(en)} <span class="yi" dir="rtl">${escapeHtml(yi)}</span>`;
 }
 
-function eventTime(event: DayScheduleEvent, dayIso: string, lang: PrintLanguage): string {
+function label(lang: PrintLanguage, key: Label): string {
+  return bilingual(lang, EN[key], YI[key]);
+}
+
+/** One side's cell: the time it runs, what it was moved from, or "—". */
+function sideCell(
+  actual: string | null,
+  planned: string | null | undefined,
+  enabled: boolean | undefined,
+  dayIso: string,
+): string {
   const nextDay = (iso: string) =>
     localDateIso(new Date(iso)) > dayIso
-      ? ` <small>(${bilingual(lang, EN.nextDay, YI.nextDay)})</small>`
+      ? `<sup class="plus" title="${escapeHtml(EN.nextDay)}">${ltr("+1")}</sup>`
       : "";
-  if (event.on_at && event.off_at) {
-    return `${ltr(`${time(event.on_at)} – ${time(event.off_at)}`)}${nextDay(event.off_at)}`;
+  if (actual) {
+    const moved =
+      planned && planned !== actual
+        ? `<div class="was"><s>${ltr(time(planned))}</s></div>`
+        : "";
+    return `<span class="t">${ltr(time(actual))}</span>${nextDay(actual)}${moved}`;
   }
-  if (event.on_at) {
-    return `${bilingual(lang, EN.on, YI.on)} ${ltr(time(event.on_at))}`;
+  if (planned && enabled !== false) {
+    return `<s class="cancelled">${ltr(time(planned))}</s>`;
   }
-  if (event.off_at) {
-    return `${bilingual(lang, EN.off, YI.off)} ${ltr(time(event.off_at))}${nextDay(event.off_at)}`;
-  }
-  return `<s>${bilingual(lang, EN.skipped, YI.skipped)}</s>`;
+  return `<span class="dash">—</span>`;
+}
+
+function eventStatus(event: DayScheduleEvent): "skipped" | "changed" | null {
+  if (!event.on_at && !event.off_at) return "skipped";
+  const moved =
+    (event.on_at && event.planned_on_at && event.on_at !== event.planned_on_at) ||
+    (event.off_at && event.planned_off_at && event.off_at !== event.planned_off_at);
+  return moved || (event.edits && Object.keys(event.edits).length) ? "changed" : null;
 }
 
 function sortKey(event: DayScheduleEvent): string {
   return event.on_at ?? event.off_at ?? event.planned_on_at ?? event.planned_off_at ?? "";
 }
 
-function renderDay(
-  day: WeekScheduleDay,
-  lang: PrintLanguage,
-  entityName: (entityId: string) => string,
-): string {
-  const date = new Date(`${day.date}T00:00:00`);
-  const english = date.toLocaleDateString(undefined, {
-    weekday: "long",
-    month: "short",
-    day: "numeric",
-  });
-  const yiddish = YIDDISH_WEEKDAYS[date.getDay()] ?? "";
+function calendarNotes(day: WeekScheduleDay, lang: PrintLanguage): string[] {
   const calendar = day.calendar;
-  const hebrewDate = calendar
-    ? bilingual(lang, calendar.hebrew_date.en, calendar.hebrew_date.he)
-    : "";
-  const notes = [
+  return [
     ...(calendar?.holidays ?? []).map((h) => bilingual(lang, h.en, h.he)),
     ...(calendar?.parsha
       ? [
@@ -121,29 +140,155 @@ function renderDay(
         ]
       : []),
   ];
-  const events = [...day.events].sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
-  const rows = events.length
-    ? events
-        .map(
-          (event) => `
-        <tr>
-          <td class="time">${eventTime(event, day.date, lang)}</td>
-          <td dir="auto"><strong>${escapeHtml(event.schedule_name)}</strong> · ${escapeHtml(event.rule_name)}</td>
-          <td dir="auto" class="devices">${event.entities.map((id) => escapeHtml(entityName(id))).join(", ")}</td>
-        </tr>`,
-        )
-        .join("")
-    : `<tr><td colspan="3" class="empty">${bilingual(lang, EN.nothing, YI.nothing)}</td></tr>`;
+}
+
+function renderRow(
+  event: DayScheduleEvent,
+  dayIso: string,
+  lang: PrintLanguage,
+  entityName: (id: string) => string,
+): string {
+  const status = eventStatus(event);
+  const tag = status
+    ? `<span class="tag tag-${status}">${label(lang, status)}</span>`
+    : "";
+  const devices = event.entities.map((id) => `<bdi>${escapeHtml(entityName(id))}</bdi>`).join(", ");
   return `
-    <section class="day">
-      <h2>
-        <span>${bilingual(lang, english, yiddish)}</span>
-        <span class="hebrew-date">${hebrewDate}</span>
-      </h2>
-      ${notes.length ? `<div class="notes">${notes.join(" · ")}</div>` : ""}
-      <table>${rows}</table>
+          <tr class="${status ?? ""}">
+            <td class="time">${sideCell(event.on_at, event.planned_on_at, event.on_enabled, dayIso)}</td>
+            <td class="time">${sideCell(event.off_at, event.planned_off_at, event.off_enabled, dayIso)}</td>
+            <td class="sched">
+              <div class="name"><bdi>${escapeHtml(event.schedule_name)}</bdi>${tag}</div>
+              <div class="rule"><bdi>${escapeHtml(event.rule_name)}</bdi></div>
+            </td>
+            <td class="devices">${devices}</td>
+          </tr>`;
+}
+
+function renderDay(
+  day: WeekScheduleDay,
+  lang: PrintLanguage,
+  entityName: (entityId: string) => string,
+  showHeader: boolean,
+): string {
+  const date = parseDay(day.date);
+  const english = date.toLocaleDateString(undefined, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
+  const yiddish = YIDDISH_WEEKDAYS[date.getDay()] ?? "";
+  const calendar = day.calendar;
+  const hebrewDate = calendar
+    ? bilingual(lang, calendar.hebrew_date.en, calendar.hebrew_date.he)
+    : "";
+  const notes = calendarNotes(day, lang);
+  const special = date.getDay() === 6 || Boolean(calendar?.holidays.length);
+  const events = [...day.events].sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+  const body = events.length
+    ? events.map((event) => renderRow(event, day.date, lang, entityName)).join("")
+    : `<tr><td colspan="4" class="empty">${label(lang, "nothing")}</td></tr>`;
+  return `
+    <section class="day${special ? " special" : ""}">
+      ${
+        showHeader
+          ? `<header class="day-head">
+        <div class="day-name">${bilingual(lang, english, yiddish)}</div>
+        <div class="hebrew-date">${hebrewDate}</div>
+      </header>`
+          : ""
+      }
+      ${showHeader && notes.length ? `<div class="badges">${notes.map((n) => `<span class="badge">${n}</span>`).join("")}</div>` : ""}
+      <table>
+        <colgroup><col class="c-time"><col class="c-time"><col class="c-sched"><col></colgroup>
+        <thead>
+          <tr>
+            <th>${label(lang, "on")}</th>
+            <th>${label(lang, "off")}</th>
+            <th>${label(lang, "schedule")}</th>
+            <th>${label(lang, "devices")}</th>
+          </tr>
+        </thead>
+        <tbody>${body}
+        </tbody>
+      </table>
     </section>`;
 }
+
+const STYLE = `
+  @page { size: auto; margin: 14mm 12mm 16mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: #1d2330; margin: 28px auto; max-width: 900px; padding: 0 24px;
+    font-size: 12.5px; line-height: 1.35;
+  }
+  .yi { margin-inline-start: 6px; font-weight: inherit; }
+  .masthead {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+    padding-bottom: 12px; border-bottom: 3px solid #1f4e79; margin-bottom: 18px;
+  }
+  .brand { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #1f4e79; font-weight: 700; }
+  h1 { font-size: 26px; margin: 2px 0 2px; font-weight: 700; letter-spacing: -.01em; }
+  .range { font-size: 14px; color: #4a5468; }
+  .mast-side { text-align: end; }
+  .mast-side .heb { font-size: 16px; font-weight: 600; }
+  .mast-side .sub { color: #4a5468; margin-top: 2px; }
+  .day {
+    break-inside: avoid; page-break-inside: avoid; margin-bottom: 16px;
+    border: 1px solid #d5dbe5; border-radius: 6px; overflow: hidden;
+  }
+  .day-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding: 8px 12px; background: #eef2f8; border-bottom: 1px solid #d5dbe5;
+    border-inline-start: 5px solid #1f4e79;
+  }
+  .day.special .day-head { background: #fbf5e4; border-inline-start-color: #b8892b; }
+  .day-name { font-size: 15px; font-weight: 700; }
+  .hebrew-date { font-size: 13.5px; color: #3b4558; font-weight: 600; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; padding: 7px 12px 0; }
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    background: #fdf1cf; color: #6b4e0e; border: 1px solid #ecd28a;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  .badges + table { margin-top: 4px; }
+  col.c-time { width: 84px; }
+  col.c-sched { width: 38%; }
+  th {
+    text-align: start; font-size: 10px; text-transform: uppercase; letter-spacing: .08em;
+    color: #6a7386; font-weight: 700; padding: 6px 12px 5px; border-bottom: 1px solid #d5dbe5;
+  }
+  td { padding: 7px 12px; vertical-align: top; border-bottom: 1px solid #edf0f5; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) td { background: #f8f9fc; }
+  td.time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.time .t { font-weight: 700; font-size: 13px; }
+  .plus { font-size: 9px; font-weight: 700; color: #1f4e79; margin-inline-start: 2px; }
+  .was { font-size: 10.5px; color: #8a93a5; }
+  .cancelled { color: #9aa2b2; }
+  .dash { color: #b3b9c6; }
+  .sched .name { font-weight: 700; }
+  .sched .rule { color: #5b6476; font-size: 11.5px; }
+  td.devices { color: #3b4558; }
+  td.empty { color: #7a8396; font-style: italic; text-align: center; padding: 14px; }
+  tr.skipped .name, tr.skipped .rule, tr.skipped td.devices { color: #9aa2b2; }
+  .tag {
+    display: inline-block; margin-inline-start: 8px; padding: 0 7px; border-radius: 3px;
+    font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; vertical-align: 1px;
+  }
+  .tag-skipped { background: #fde4e4; color: #9b1c1c; }
+  .tag-changed { background: #e3edfb; color: #1f4e79; }
+  [dir="rtl"] .tag { text-transform: none; letter-spacing: 0; }
+  footer.foot {
+    margin-top: 22px; padding-top: 8px; border-top: 1px solid #d5dbe5;
+    display: flex; justify-content: space-between; color: #7a8396; font-size: 10.5px;
+  }
+  @media print {
+    body { margin: 0; padding: 0; max-width: none; }
+  }
+`;
 
 /**
  * A complete, self-contained HTML page for printing one day or a week:
@@ -157,51 +302,74 @@ export function buildPrintHtml(
 ): string {
   const single = days.length === 1;
   const first = days[0];
-  const range = first
-    ? new Date(`${first.date}T00:00:00`).toLocaleDateString(undefined, {
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-      })
-    : "";
+  const last = days[days.length - 1];
+  const longDate: Intl.DateTimeFormatOptions = { month: "long", day: "numeric", year: "numeric" };
+  let range = "";
+  if (first && single) {
+    range = parseDay(first.date).toLocaleDateString(undefined, { weekday: "long", ...longDate });
+  } else if (first && last) {
+    const start = parseDay(first.date).toLocaleDateString(undefined, { month: "long", day: "numeric" });
+    const end = parseDay(last.date).toLocaleDateString(undefined, longDate);
+    range = `${start} – ${end}`;
+  }
+
+  // A Yiddish single-day sheet names the weekday in Yiddish, then the civil date.
+  let rangeHtml = ltr(range);
+  if (single && first && lang !== "en") {
+    const date = parseDay(first.date);
+    const weekday = escapeHtml(YIDDISH_WEEKDAYS[date.getDay()] ?? "");
+    rangeHtml =
+      lang === "yi"
+        ? `<span dir="rtl">${weekday}</span> · ${ltr(date.toLocaleDateString(undefined, longDate))}`
+        : `${ltr(range)} <span class="yi" dir="rtl">${weekday}</span>`;
+  }
+
+  const hebrew = (() => {
+    const a = first?.calendar?.hebrew_date;
+    const b = last?.calendar?.hebrew_date;
+    if (!a) return "";
+    if (single || !b) return bilingual(lang, a.en, a.he);
+    return bilingual(lang, `${a.en} – ${b.en}`, `${a.he} – ${b.he}`);
+  })();
   const parsha = days.find((day) => day.calendar?.parsha)?.calendar?.parsha;
-  const title = bilingual(
-    lang,
-    single ? EN.dayTitle : EN.title,
-    single ? YI.dayTitle : YI.title,
-  );
-  const subtitle = [
-    escapeHtml(range),
-    ...(parsha && !single
-      ? [bilingual(lang, `${EN.parsha} ${parsha.en}`, `${YI.parsha} ${parsha.he}`)]
-      : []),
-  ].join(" · ");
+  const side = [
+    hebrew ? `<div class="heb">${hebrew}</div>` : "",
+    !single && parsha
+      ? `<div class="sub">${bilingual(lang, `${EN.parsha} ${parsha.en}`, `${YI.parsha} ${parsha.he}`)}</div>`
+      : "",
+    single && first ? calendarNotes(first, lang).map((n) => `<div class="sub">${n}</div>`).join("") : "",
+  ].join("");
+
+  const printed = new Date().toLocaleString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+  const plainTitle = single ? EN.dayTitle : EN.title;
+
   return `<!DOCTYPE html>
 <html lang="${lang === "yi" ? "yi" : "en"}" dir="${lang === "yi" ? "rtl" : "ltr"}">
 <head>
 <meta charset="utf-8">
-<title>${single ? EN.dayTitle : EN.title} – ${escapeHtml(range)}</title>
-<style>
-  body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; margin: 24px; color: #111; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .subtitle { color: #444; margin-bottom: 16px; }
-  .day { break-inside: avoid; border-top: 2px solid #111; padding: 6px 0 10px; }
-  .day h2 { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; margin: 0 0 4px; }
-  .hebrew-date { font-weight: normal; }
-  .notes { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  td { padding: 3px 6px 3px 0; vertical-align: top; border-bottom: 1px solid #ddd; }
-  td.time { white-space: nowrap; width: 1%; font-weight: 600; }
-  td.devices { color: #444; }
-  td.empty { color: #666; font-style: italic; }
-  .yi { margin-inline-start: 6px; }
-  @media print { body { margin: 0; } }
-</style>
+<title>${plainTitle} – ${escapeHtml(range)}</title>
+<style>${STYLE}</style>
 </head>
 <body>
-  <h1>${title}</h1>
-  <div class="subtitle">${subtitle}</div>
-  ${days.map((day) => renderDay(day, lang, entityName)).join("")}
+  <header class="masthead">
+    <div>
+      <div class="brand">${ltr("Scheduler+")}</div>
+      <h1>${label(lang, single ? "dayTitle" : "title")}</h1>
+      <div class="range">${rangeHtml}</div>
+    </div>
+    ${side ? `<div class="mast-side">${side}</div>` : ""}
+  </header>
+  ${days.map((day) => renderDay(day, lang, entityName, !single)).join("")}
+  <footer class="foot">
+    <span>${ltr("Scheduler+")}</span>
+    <span>${label(lang, "printed")} ${ltr(printed)}</span>
+  </footer>
 </body>
 </html>`;
 }

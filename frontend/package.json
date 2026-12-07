@@ -1,6 +1,6 @@
 {
   "name": "scheduler-plus-card",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Lovelace card for the Scheduler+ Home Assistant integration",
   "private": true,
   "type": "module",
