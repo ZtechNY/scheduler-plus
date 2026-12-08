@@ -81,7 +81,7 @@ export function weekdayOf(day: string): Weekday {
  * otherwise the weekly repeat decides.
  */
 export function isModeActive(mode: OperatingMode, day: string): boolean {
-  if (!day) return false;
+  if (!day || mode.disabled) return false;
   if (Object.prototype.hasOwnProperty.call(mode.dates, day)) {
     return Boolean(mode.dates[day]);
   }
@@ -167,7 +167,7 @@ export function findNextScheduledDay(
   selectedDay: string,
   today: string,
 ): NextOccurrence | null {
-  if (!mode.weekdays.length || !selectedDay || !today) return null;
+  if (mode.disabled || !mode.weekdays.length || !selectedDay || !today) return null;
   // If the user is already looking at one of this mode's repeat days, the
   // card's main switch already controls that occurrence directly.
   if (mode.weekdays.includes(weekdayOf(selectedDay))) return null;

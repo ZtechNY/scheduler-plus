@@ -17,7 +17,14 @@ WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 
 
 def mode_active(mode: dict[str, Any], day: date) -> bool:
-    """Whether `mode` is on for `day` - an explicit date choice wins."""
+    """Whether `mode` is on for `day` - an explicit date choice wins.
+
+    An inactive mode (`disabled`) is off every day, whatever its weekdays and
+    dates say: its Skip list has no effect and its Run schedules stay off,
+    exactly as on a day the mode isn't on. Its settings are kept for later.
+    """
+    if mode.get("disabled"):
+        return False
     override = mode.get("dates", {}).get(day.isoformat())
     return override if override is not None else WEEKDAYS[day.weekday()] in mode.get("weekdays", [])
 

@@ -4,6 +4,30 @@ All notable changes to Scheduler+ are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.7.3] - 2026-12-08
+
+### Added
+
+- **Make a mode inactive:** Each mode card has **Make inactive** and **Make
+  active**. An inactive mode is off every day, whatever its days and dates say:
+  its Skip list has no effect and schedules only it runs stay off. Its settings
+  are kept, and it shows greyed out with an **Inactive** tag. The mode's binary
+  sensor reports `source: inactive` and `inactive: true`.
+- **Delete from the mode card:** Each mode card now has a **Delete** button
+  (with a confirmation), not only inside the mode editor.
+- **Hide modes:** The Scheduler+ card has a **Show day modes** setting. Turn it
+  off and the Modes tab (renamed **Outlook**) shows only the activity outlook
+  and live devices. The card also has a **Show live devices** setting, and the
+  Modes & Outlook dashboard card has a **Show modes** setting.
+
+### Changed
+
+- **Shorter activity outlook:** The outlook shows the next 8 actions, with
+  **Show all** for the rest.
+- **Live devices starts closed:** The list opens with a tap, explains what it
+  shows, can be filtered to **All**, **On** or **Off** devices, and shows 12
+  devices before **Show all**.
+
 ## [0.7.2] - 2026-12-07
 
 ### Changed

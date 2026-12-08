@@ -209,6 +209,10 @@ export interface SchedulerPlusCardConfig {
   title?: string;
   /** Only show schedules targeting at least one of these entities. Empty/unset shows all. */
   entities?: string[];
+  /** Show the Day modes section on the Modes tab (default true). Off makes the tab an "Outlook". */
+  show_modes?: boolean;
+  /** Show the Live devices list on the Modes tab (default true). */
+  show_devices?: boolean;
 }
 
 /**
@@ -405,7 +409,7 @@ export class SchedulerPlusCard extends LitElement {
   private _renderViewSwitch() {
     return html`
       <div class="switch" role="group" aria-label="Card view">
-        ${([[false, "Schedules"], [true, "Modes"]] as const).map(
+        ${([[false, "Schedules"], [true, this._config?.show_modes === false ? "Outlook" : "Modes"]] as const).map(
           ([dashboard, label]) => html`
             <button
               type="button"
@@ -461,6 +465,10 @@ export class SchedulerPlusCard extends LitElement {
           ? html`<scheduler-plus-dashboard-card
               .hass=${this.hass}
               .embedded=${true}
+              .hostConfig=${{
+                show_modes: this._config?.show_modes,
+                show_devices: this._config?.show_devices,
+              }}
             ></scheduler-plus-dashboard-card>`
           : html`
               <div class="content">${this._renderContent()}</div>

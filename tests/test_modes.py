@@ -138,6 +138,23 @@ def test_orphaned_run_schedules_detects_lost_last_owner() -> None:
     assert orphaned_run_schedules([a], []) == {"s1", "s2"}
 
 
+def test_inactive_mode_is_off_every_day() -> None:
+    """An inactive mode ignores its weekdays and dates: Skip does nothing, Run stays off."""
+    mode = _mode(
+        weekdays=["fri"],
+        dates={"2026-09-26": True},
+        run_schedules=["event"],
+        skip_schedules=["regular"],
+        disabled=True,
+    )
+
+    assert not mode_active(mode, _FRIDAY)
+    assert not mode_active(mode, _SATURDAY)
+    assert schedule_allowed([mode], "regular", _FRIDAY)
+    assert not schedule_allowed([mode], "event", _FRIDAY)
+    assert mode_active({**mode, "disabled": False}, _FRIDAY)
+
+
 async def _setup_entry(hass: HomeAssistant) -> MockConfigEntry:
     """Set up a bare Scheduler+ config entry - no host/credentials required."""
     # A real HA instance always loads http before custom integrations;
@@ -537,3 +554,38 @@ def test_override_overlapping_window_suppression():
     assert window_suppresses_timestamp(wins, "climate.unit_2", t(23, 0))
     assert not window_suppresses_timestamp(wins, "climate.unit_2", t(23, 45))
     assert not window_suppresses_timestamp(wins, "climate.unit_5", t(23, 0))
+
+
+async def test_set_mode_enabled_toggles_and_survives_save(
+    hass: HomeAssistant, hass_ws_client
+) -> None:
+    """Inactive is kept when the editor saves the mode again, and can be switched back."""
+    await _setup_entry(hass)
+    client = await hass_ws_client(hass)
+    schedule_id = await _create_schedule(client)
+    mode = (await _save_mode(client, name="Tish", run_schedules=[schedule_id]))["result"]["mode"]
+
+    await client.send_json_auto_id(
+        {"type": f"{DOMAIN}/set_mode_enabled", "mode_id": mode["id"], "enabled": False}
+    )
+    resp = await client.receive_json()
+    assert resp["success"], resp
+    off = resp["result"]["mode"]
+    assert off["disabled"] is True and off["rev"] == mode["rev"] + 1
+
+    saved = await _save_mode(
+        client, mode_id=mode["id"], rev=off["rev"], name="Tish 2", run_schedules=[schedule_id]
+    )
+    assert saved["result"]["mode"]["disabled"] is True
+
+    await client.send_json_auto_id(
+        {"type": f"{DOMAIN}/set_mode_enabled", "mode_id": mode["id"], "enabled": True}
+    )
+    resp = await client.receive_json()
+    assert resp["result"]["mode"]["disabled"] is False
+
+    await client.send_json_auto_id(
+        {"type": f"{DOMAIN}/set_mode_enabled", "mode_id": "missing", "enabled": True}
+    )
+    resp = await client.receive_json()
+    assert resp["success"] is False

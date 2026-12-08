@@ -209,3 +209,11 @@ test("pausedNotice handles singular and plural cleanly", () => {
   assert.match(pausedNotice(["Tish"]), /it is no longer assigned/);
   assert.match(pausedNotice(["A", "B"]), /they are no longer assigned/);
 });
+
+test("an inactive mode is off every day and has no next occurrence", () => {
+  const mode = makeMode({ disabled: true, dates: { "2026-12-11": true } });
+  assert.equal(isModeActive(mode, "2026-12-11"), false);
+  assert.equal(isModeActive(mode, "2026-12-18"), false);
+  assert.equal(findNextScheduledDay(mode, "2026-12-08", "2026-12-08"), null);
+  assert.equal(isModeActive({ ...mode, disabled: false }, "2026-12-18"), true);
+});

@@ -1394,6 +1394,47 @@ async def websocket_set_mode_date(
 
 @websocket_api.websocket_command(
     {
+        vol.Required("type"): f"{DOMAIN}/set_mode_enabled",
+        vol.Required("mode_id"): str,
+        vol.Required("enabled"): bool,
+    }
+)
+@websocket_api.async_response
+async def websocket_set_mode_enabled(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    msg: dict[str, Any],
+) -> None:
+    """Make a mode active or inactive without deleting it.
+
+    An inactive mode is off every day (see modes.mode_active); its weekdays,
+    dates and schedule choices are kept. Like set_mode_date this is a single
+    visible toggle, so it isn't revision-checked.
+    """
+    coordinator = get_coordinator(hass)
+    if coordinator is None:
+        connection.send_error(
+            msg["id"], websocket_api.ERR_NOT_FOUND, "Scheduler+ is not set up"
+        )
+        return
+
+    modes = coordinator.data.get("modes", [])
+    mode = next((m for m in modes if m["id"] == msg["mode_id"]), None)
+    if mode is None:
+        connection.send_error(
+            msg["id"], websocket_api.ERR_NOT_FOUND, "Mode no longer exists"
+        )
+        return
+
+    updated = revise(mode, disabled=not msg["enabled"])
+    await async_persist_modes(
+        coordinator, [updated if m["id"] == mode["id"] else m for m in modes]
+    )
+    connection.send_result(msg["id"], {"mode": updated, **_mode_payload(coordinator)})
+
+
+@websocket_api.websocket_command(
+    {
         vol.Required("type"): f"{DOMAIN}/delete_mode",
         vol.Required("mode_id"): str,
     }
@@ -1631,6 +1672,7 @@ def async_register_websocket_commands(hass: HomeAssistant) -> None:
     websocket_api.async_register_command(hass, websocket_list_modes)
     websocket_api.async_register_command(hass, websocket_save_mode)
     websocket_api.async_register_command(hass, websocket_set_mode_date)
+    websocket_api.async_register_command(hass, websocket_set_mode_enabled)
     websocket_api.async_register_command(hass, websocket_list_schedules)
     websocket_api.async_register_command(hass, websocket_create_schedule)
     websocket_api.async_register_command(hass, websocket_update_schedule)

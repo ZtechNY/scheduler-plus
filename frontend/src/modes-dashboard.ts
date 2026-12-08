@@ -6,6 +6,8 @@ import {
   mdiDeleteOutline,
   mdiMagnify,
   mdiPencil,
+  mdiPauseCircleOutline,
+  mdiPlayCircleOutline,
   mdiPlus,
   mdiRestore,
 } from "@mdi/js";
@@ -19,6 +21,7 @@ import {
   saveMode,
   deleteMode,
   setModeDate,
+  setModeEnabled,
   formatApiError,
 } from "./api";
 import type { HomeAssistant, OperatingMode, ModesResult, DayScheduleEvent } from "./api";
@@ -69,8 +72,17 @@ interface DashboardConfig {
   modes?: string[];
   mode_presets?: string[];
   show_devices?: boolean;
+  /** Hide the whole Modes section (the outlook and devices stay). */
+  show_modes?: boolean;
   default_view?: DashboardView;
 }
+
+/** Outlook rows shown before "Show all". */
+const OUTLOOK_PREVIEW_ROWS = 8;
+/** Device tiles shown before "Show all". */
+const DEVICE_PREVIEW_TILES = 12;
+
+type DeviceFilter = "all" | "on" | "off";
 
 type DashboardView = "now" | "24h" | "week";
 
@@ -117,6 +129,8 @@ export class SchedulerPlusDashboard extends LitElement {
    * The outer ha-card chrome then belongs to the host card.
    */
   @property({ type: Boolean, reflect: true }) embedded = false;
+  /** Display options from the host Scheduler+ card when embedded (show_modes, show_devices). */
+  @property({ attribute: false }) hostConfig?: Pick<DashboardConfig, "show_modes" | "show_devices">;
 
   @state() private _config: DashboardConfig = {};
   @state() private _modes: OperatingMode[] = [];
@@ -134,7 +148,12 @@ export class SchedulerPlusDashboard extends LitElement {
   @state() private _scheduleSearch = "";
   @state() private _showOtherSchedules = false;
   @state() private _confirmDelete = false;
-  @state() private _devicesOpen = true;
+  @state() private _devicesOpen = false;
+  @state() private _devicesShowAll = false;
+  @state() private _deviceFilter: DeviceFilter = "all";
+  @state() private _outlookShowAll = false;
+  /** The mode whose card is asking "Delete?". */
+  @state() private _confirmDeleteCard: string | null = null;
 
   private _timer?: ReturnType<typeof setInterval>;
   private _loading = false;
@@ -658,6 +677,21 @@ export class SchedulerPlusDashboard extends LitElement {
     const shownItems = assignedItems.slice(0, 4);
     const overflowCount = Math.max(0, assignedItems.length - shownItems.length);
 
+    if (m.disabled) {
+      return html`<article class="mode-card is-off is-inactive">
+        <div class="mode-card-top">
+          <div class="mode-identity">
+            <h3 class="mode-name">${renderBidi(m.name)}</h3>
+            <div class="mode-subline">
+              <span class="inactive-badge">Inactive</span>
+              <span class="repeat-text">Off every day until made active again</span>
+            </div>
+          </div>
+        </div>
+        ${this._renderModeCardFooter(m)}
+      </article>`;
+    }
+
     return html`<article class="mode-card ${on ? "is-on" : "is-off"}">
       <div class="mode-card-top">
         <div class="mode-identity">
@@ -756,18 +790,92 @@ export class SchedulerPlusDashboard extends LitElement {
           </div>`
         : nothing}
 
-      <div class="mode-card-footer">
-        <button
-          type="button"
-          class="card-edit-btn"
-          ?disabled=${this._busy}
-          @click=${() => this._edit(m)}
-        >
-          ${renderIcon(mdiPencil, 15)}
-          <span>Edit</span>
-        </button>
-      </div>
+      ${this._renderModeCardFooter(m)}
     </article>`;
+  }
+
+  /** Edit, make active/inactive and delete - right on the card. */
+  private _renderModeCardFooter(m: OperatingMode) {
+    if (this._confirmDeleteCard === m.id) {
+      return html`<div class="delete-confirm" role="alert">
+        <span>Delete <strong>${renderBidi(m.name)}</strong>? Schedules only this mode runs will pause.</span>
+        <div class="confirm-actions">
+          <button
+            type="button"
+            class="btn-danger btn-sm"
+            ?disabled=${this._busy}
+            @click=${() => {
+              this._confirmDeleteCard = null;
+              void this._write(() => deleteMode(this.hass!, m.id), false);
+            }}
+          >
+            Delete
+          </button>
+          <button
+            type="button"
+            class="btn-secondary btn-sm"
+            ?disabled=${this._busy}
+            @click=${() => {
+              this._confirmDeleteCard = null;
+            }}
+          >
+            Keep
+          </button>
+        </div>
+      </div>`;
+    }
+    return html`<div class="mode-card-footer">
+      <button
+        type="button"
+        class="card-edit-btn"
+        ?disabled=${this._busy}
+        @click=${() => this._edit(m)}
+      >
+        ${renderIcon(mdiPencil, 15)}
+        <span>Edit</span>
+      </button>
+      <button
+        type="button"
+        class="card-edit-btn"
+        ?disabled=${this._busy}
+        @click=${() =>
+          this._write(() => setModeEnabled(this.hass!, m.id, Boolean(m.disabled)), false)}
+      >
+        ${renderIcon(m.disabled ? mdiPlayCircleOutline : mdiPauseCircleOutline, 15)}
+        <span>${m.disabled ? "Make active" : "Make inactive"}</span>
+      </button>
+      <button
+        type="button"
+        class="card-edit-btn card-delete-btn"
+        ?disabled=${this._busy}
+        @click=${() => {
+          this._confirmDeleteCard = m.id;
+        }}
+      >
+        ${renderIcon(mdiDeleteOutline, 15)}
+        <span>Delete</span>
+      </button>
+    </div>`;
+  }
+
+  /** "Show all 42 actions" / "Show fewer" under a list that was cut short. */
+  private _renderShowAll(
+    total: number,
+    preview: number,
+    open: boolean,
+    set: (open: boolean) => void,
+    noun: string,
+  ) {
+    if (total <= preview) return nothing;
+    return html`<button type="button" class="show-all-btn" @click=${() => set(!open)}>
+      ${renderIcon(open ? mdiChevronDown : mdiChevronRight, 16)}
+      <span>${open ? "Show fewer" : `Show all ${formatPlural(total, noun)}`}</span>
+    </button>`;
+  }
+
+  /** The card's own config, with the host card's display options on top when embedded. */
+  private get _display(): DashboardConfig {
+    return { ...this._config, ...(this.hostConfig ?? {}) };
   }
 
   private _renderDashboard() {
@@ -813,6 +921,18 @@ export class SchedulerPlusDashboard extends LitElement {
     const activeOnSelected = visibleModes.filter((m) =>
       isModeActive(m, this._date),
     ).length;
+    const inactiveCount = visibleModes.filter((m) => m.disabled).length;
+    const shownUpcoming = this._outlookShowAll
+      ? upcoming
+      : upcoming.slice(0, OUTLOOK_PREVIEW_ROWS);
+    const filteredDevices = entities.filter((id) => {
+      if (this._deviceFilter === "all") return true;
+      const on = isDeviceActive(this.hass?.states[id]?.state);
+      return this._deviceFilter === "on" ? on : !on;
+    });
+    const shownDevices = this._devicesShowAll
+      ? filteredDevices
+      : filteredDevices.slice(0, DEVICE_PREVIEW_TILES);
     const weekStrip = buildWeekStrip(this._today, visibleModes);
     const isTodaySelected = this._date === this._today;
     const selectedDateLabel = isTodaySelected
@@ -832,12 +952,14 @@ export class SchedulerPlusDashboard extends LitElement {
             </p>
           </header>`}
 
-      <section class="section modes-section">
+      ${this._display.show_modes === false
+        ? nothing
+        : html`<section class="section modes-section">
         <div class="section-head">
           <div class="section-title-wrap">
             <h2>${this.embedded ? "Day modes" : "Modes"}</h2>
             <span class="status-meta">
-              ${activeOnSelected} of ${visibleModes.length} on · ${formatPlural(entities.length, "device")}
+              ${activeOnSelected} of ${visibleModes.filter((m) => !m.disabled).length} on${inactiveCount ? ` · ${inactiveCount} inactive` : ""}
             </span>
           </div>
           <button
@@ -927,7 +1049,7 @@ export class SchedulerPlusDashboard extends LitElement {
         <p class="calm-note">
           Modes follow the start date of each schedule, including overnight shutoffs.
         </p>
-      </section>
+      </section>`}
 
       <section class="section outlook-section">
         <div class="section-head outlook-head">
@@ -974,7 +1096,7 @@ export class SchedulerPlusDashboard extends LitElement {
             : html`<div class="empty-inline">No scheduled windows active right now.</div>`
           : upcoming.length
             ? html`<div class="event-list">
-                ${upcoming.map((item, index) => {
+                ${shownUpcoming.map((item, index) => {
                   const dateHeading = new Date(item.at).toLocaleDateString(
                     undefined,
                     {
@@ -984,7 +1106,7 @@ export class SchedulerPlusDashboard extends LitElement {
                       day: "numeric",
                     },
                   );
-                  const prev = upcoming[index - 1];
+                  const prev = shownUpcoming[index - 1];
                   const showHeading =
                     !prev ||
                     new Date(prev.at).toLocaleDateString(undefined, {
@@ -1012,11 +1134,20 @@ export class SchedulerPlusDashboard extends LitElement {
                       >
                     </div>`;
                 })}
-              </div>`
+              </div>
+              ${this._renderShowAll(
+                upcoming.length,
+                OUTLOOK_PREVIEW_ROWS,
+                this._outlookShowAll,
+                (open) => {
+                  this._outlookShowAll = open;
+                },
+                "action",
+              )}`
             : html`<div class="empty-inline">No actions scheduled in this period.</div>`}
       </section>
 
-      ${this._config.show_devices !== false && entities.length > 0
+      ${this._display.show_devices !== false && entities.length > 0
         ? html`<section class="section devices-section">
             <button
               type="button"
@@ -1037,8 +1168,30 @@ export class SchedulerPlusDashboard extends LitElement {
               </span>
             </button>
             ${this._devicesOpen
-              ? html`<div class="devices-grid">
-                  ${entities.map((id) => {
+              ? html`<p class="devices-help">
+                    The current state of every device your schedules control.
+                  </p>
+                  <div class="seg-control devices-filter" role="group" aria-label="Show devices">
+                    ${([
+                      ["all", `All ${entities.length}`],
+                      ["on", `On ${activeEntities}`],
+                      ["off", `Off ${entities.length - activeEntities}`],
+                    ] as const).map(
+                      ([value, label]) => html`<button
+                        type="button"
+                        class="seg-btn ${this._deviceFilter === value ? "active-run" : ""}"
+                        aria-pressed=${this._deviceFilter === value}
+                        @click=${() => {
+                          this._deviceFilter = value;
+                          this._devicesShowAll = false;
+                        }}
+                      >
+                        ${label}
+                      </button>`,
+                    )}
+                  </div>
+                  <div class="devices-grid">
+                  ${shownDevices.map((id) => {
                     const entity = this.hass?.states[id];
                     const stateText = entity?.state ?? "unavailable";
                     const activeState = isDeviceActive(stateText);
@@ -1054,7 +1207,19 @@ export class SchedulerPlusDashboard extends LitElement {
                       </span>
                     </div>`;
                   })}
-                </div>`
+                </div>
+                ${shownDevices.length === 0
+                  ? html`<div class="empty-inline">No devices in this group.</div>`
+                  : nothing}
+                ${this._renderShowAll(
+                  filteredDevices.length,
+                  DEVICE_PREVIEW_TILES,
+                  this._devicesShowAll,
+                  (open) => {
+                    this._devicesShowAll = open;
+                  },
+                  "device",
+                )}`
               : nothing}
           </section>`
         : nothing}
@@ -1717,6 +1882,49 @@ export class SchedulerPlusDashboard extends LitElement {
       justify-content: flex-start;
       padding-top: 2px;
     }
+    .mode-card-footer {
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .mode-card-footer .card-edit-btn + .card-edit-btn {
+      margin-left: 0;
+    }
+    .card-delete-btn {
+      color: var(--error-color, #db4437);
+      margin-left: auto !important;
+    }
+    .mode-card.is-inactive {
+      opacity: 0.72;
+      border-style: dashed;
+    }
+    .inactive-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--sp-subtle);
+      color: var(--sp-muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .show-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 10px;
+      padding: 6px 10px;
+      margin-left: -10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sp-primary);
+      border-radius: 8px;
+    }
+    .devices-help {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--sp-muted);
+    }
+    .devices-filter {
+      margin-top: 10px;
+    }
     .card-edit-btn {
       display: inline-flex;
       align-items: center;
@@ -2359,6 +2567,16 @@ class SchedulerPlusDashboardEditor extends LitElement {
               show_devices: (e.target as HTMLInputElement).checked,
             })}
         />Show live devices</label
+      >
+      <label
+        ><input
+          type="checkbox"
+          .checked=${this._config.show_modes !== false}
+          @change=${(e: Event) =>
+            this._change({
+              show_modes: (e.target as HTMLInputElement).checked,
+            })}
+        />Show modes</label
       >
       <h3>Suggested mode names</h3>
       <p>

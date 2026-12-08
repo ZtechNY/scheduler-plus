@@ -90,7 +90,12 @@ class ModeActiveBinarySensor(ModeEntity, BinarySensorEntity):
             return None
         today = dt_util.now().date().isoformat()
         return {
-            "source": "date" if today in mode.get("dates", {}) else "weekly",
+            "source": (
+                "inactive"
+                if mode.get("disabled")
+                else "date" if today in mode.get("dates", {}) else "weekly"
+            ),
+            "inactive": bool(mode.get("disabled")),
             "weekdays": mode.get("weekdays", []),
             "run_schedules": mode.get("run_schedules", []),
             "skip_schedules": mode.get("skip_schedules", []),

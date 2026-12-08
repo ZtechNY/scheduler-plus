@@ -67,6 +67,35 @@ export class SchedulerPlusCardEditor extends LitElement {
             this._fireConfigChanged({ ...this._config!, entities: e.detail.value });
           }}
         ></scheduler-plus-entity-multi-picker>
+
+        <label class="check-row">
+          <input
+            type="checkbox"
+            .checked=${this._config.show_modes !== false}
+            @change=${(e: Event) =>
+              this._fireConfigChanged({
+                ...this._config!,
+                show_modes: (e.target as HTMLInputElement).checked ? undefined : false,
+              })}
+          />
+          Show day modes
+        </label>
+        <span class="hint">
+          Turn off if you don't use modes: the Modes tab then shows only the
+          activity outlook and live devices.
+        </span>
+        <label class="check-row">
+          <input
+            type="checkbox"
+            .checked=${this._config.show_devices !== false}
+            @change=${(e: Event) =>
+              this._fireConfigChanged({
+                ...this._config!,
+                show_devices: (e.target as HTMLInputElement).checked ? undefined : false,
+              })}
+          />
+          Show live devices
+        </label>
       </div>
     `;
   }
@@ -81,6 +110,13 @@ export class SchedulerPlusCardEditor extends LitElement {
     .field-label {
       font-size: 0.85em;
       color: var(--secondary-text-color);
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.95em;
     }
     .hint {
       font-size: 0.85em;

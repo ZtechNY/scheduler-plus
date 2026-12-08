@@ -50,6 +50,8 @@ export interface OperatingMode {
   skip_schedules: string[];
   /** When true, active scheduled windows in run_schedules suppress overlapping regular events on the same devices. */
   override_overlapping?: boolean;
+  /** An inactive mode is off every day; its settings are kept. Set via setModeEnabled. */
+  disabled?: boolean;
   /**
    * Bumped by the backend on every write. saveMode sends back the `rev` the
    * editor was opened with, so a form left open can't overwrite a date
@@ -89,6 +91,15 @@ export function saveMode(hass: HomeAssistant, mode: OperatingMode) {
     skip_schedules: mode.skip_schedules,
     override_overlapping: Boolean(mode.override_overlapping),
     ...(mode.id ? { mode_id: mode.id, rev: mode.rev } : {}),
+  });
+}
+
+/** Make a mode active or inactive without deleting it. */
+export function setModeEnabled(hass: HomeAssistant, id: string, enabled: boolean) {
+  return hass.callWS<ModesResult & { mode: OperatingMode }>({
+    type: `${DOMAIN}/set_mode_enabled`,
+    mode_id: id,
+    enabled,
   });
 }
 
