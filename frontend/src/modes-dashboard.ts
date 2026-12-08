@@ -26,6 +26,8 @@ import {
 } from "./api";
 import type { HomeAssistant, OperatingMode, ModesResult, DayScheduleEvent } from "./api";
 import type { Schedule, Weekday } from "./types";
+import { ALL_DEVICE_DOMAINS } from "./types";
+import "./entity-multi-picker";
 import { formatAction } from "./format-action";
 import {
   DISPLAY_WEEKDAYS,
@@ -43,6 +45,7 @@ import {
   normalizeWeekdays,
   partitionModeSchedules,
   pausedNotice,
+  scopeToDevices,
   splitBidiText,
   summarizeSchedule,
 } from "./modes-helpers";
@@ -74,6 +77,12 @@ interface DashboardConfig {
   show_devices?: boolean;
   /** Hide the whole Modes section (the outlook and devices stay). */
   show_modes?: boolean;
+  /**
+   * Only these devices appear in the outlook and live devices (empty/unset:
+   * all). Home Assistant can't hide devices per user, so a card on a room's
+   * page is scoped by this instead - same as the Scheduler+ card's filter.
+   */
+  entities?: string[];
   default_view?: DashboardView;
 }
 
@@ -130,7 +139,10 @@ export class SchedulerPlusDashboard extends LitElement {
    */
   @property({ type: Boolean, reflect: true }) embedded = false;
   /** Display options from the host Scheduler+ card when embedded (show_modes, show_devices). */
-  @property({ attribute: false }) hostConfig?: Pick<DashboardConfig, "show_modes" | "show_devices">;
+  @property({ attribute: false }) hostConfig?: Pick<
+    DashboardConfig,
+    "show_modes" | "show_devices" | "entities"
+  >;
 
   @state() private _config: DashboardConfig = {};
   @state() private _modes: OperatingMode[] = [];
@@ -887,14 +899,21 @@ export class SchedulerPlusDashboard extends LitElement {
     const presets = this._config.mode_presets ?? DEFAULT_MODE_PRESETS;
     const scheduleMap = new Map(this._schedules.map((s) => [s.id, s]));
 
-    const current = this._events.filter(
+    // "Devices to show": the outlook and live devices only cover these.
+    const {
+      events: scopedEvents,
+      devices: entities,
+      inScope,
+    } = scopeToDevices(this._schedules, this._events, this._display.entities);
+
+    const current = scopedEvents.filter(
       (e) =>
         e.on_at &&
         e.off_at &&
         Date.parse(e.on_at) <= now &&
         Date.parse(e.off_at) > now,
     );
-    const upcoming = this._events
+    const upcoming = scopedEvents
       .flatMap((e) => [
         ...(e.on_at
           ? [{ at: e.on_at, event: e, label: formatAction(e.device_type, e.action) ?? "On" }]
@@ -914,7 +933,6 @@ export class SchedulerPlusDashboard extends LitElement {
       .filter((e) => Date.parse(e.at) > now && Date.parse(e.at) <= end)
       .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
 
-    const entities = [...new Set(this._schedules.flatMap((s) => s.entities))];
     const activeEntities = entities.filter((id) =>
       isDeviceActive(this.hass?.states[id]?.state),
     ).length;
@@ -1126,7 +1144,7 @@ export class SchedulerPlusDashboard extends LitElement {
                         </div>
                         <div class="event-sub">
                           ${item.event.rule_name} ·
-                          ${formatPlural(item.event.entities.length, "device")}
+                          ${formatPlural(inScope(item.event.entities).length, "device")}
                         </div>
                       </div>
                       <span class="action-badge ${item.label === "Off" ? "is-off" : ""}"
@@ -1169,7 +1187,9 @@ export class SchedulerPlusDashboard extends LitElement {
             </button>
             ${this._devicesOpen
               ? html`<p class="devices-help">
-                    The current state of every device your schedules control.
+                    ${this._display.entities?.length
+                      ? "The current state of the devices this card is set to show."
+                      : "The current state of every device your schedules control."}
                   </p>
                   <div class="seg-control devices-filter" role="group" aria-label="Show devices">
                     ${([
@@ -2578,6 +2598,19 @@ class SchedulerPlusDashboardEditor extends LitElement {
             })}
         />Show modes</label
       >
+      <h3>Devices to show</h3>
+      <p>
+        Leave empty to show every device. Otherwise the outlook and live
+        devices only include these devices - useful for a card on a room's
+        own dashboard page.
+      </p>
+      <scheduler-plus-entity-multi-picker
+        .hass=${this.hass}
+        .value=${this._config.entities ?? []}
+        .domains=${ALL_DEVICE_DOMAINS}
+        @value-changed=${(e: CustomEvent<{ value: string[] }>) =>
+          this._change({ entities: e.detail.value.length ? e.detail.value : undefined })}
+      ></scheduler-plus-entity-multi-picker>
       <h3>Suggested mode names</h3>
       <p>
         Offered as one-tap starting points until the first mode exists. Comma

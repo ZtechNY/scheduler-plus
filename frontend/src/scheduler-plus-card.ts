@@ -468,6 +468,7 @@ export class SchedulerPlusCard extends LitElement {
               .hostConfig=${{
                 show_modes: this._config?.show_modes,
                 show_devices: this._config?.show_devices,
+                entities: this._config?.entities,
               }}
             ></scheduler-plus-dashboard-card>`
           : html`

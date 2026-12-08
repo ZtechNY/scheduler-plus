@@ -4,6 +4,16 @@ All notable changes to Scheduler+ are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.7.4] - 2026-12-08
+
+### Fixed
+
+- **Modes tab follows "Devices to show":** On a Scheduler+ card limited to
+  certain devices, the Modes (or Outlook) tab used to show every device and
+  every upcoming action in the building. Its activity outlook and live devices
+  now include only the card's devices. The Scheduler+ Operations card has the
+  same **Devices to show** setting.
+
 ## [0.7.3] - 2026-12-08
 
 ### Added

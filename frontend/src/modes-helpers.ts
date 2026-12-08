@@ -341,3 +341,23 @@ export function pausedNotice(names: readonly string[]): string {
   const subject = names.length === 1 ? "it is" : "they are";
   return `Paused ${quoted} because ${subject} no longer assigned to any mode. Re-enable in Schedules if needed.`;
 }
+
+/**
+ * Narrow the outlook and live devices to a card's "Devices to show".
+ * `filter` empty or missing means every device. Events are kept if they
+ * touch at least one shown device; `devices` lists each shown device once.
+ */
+export function scopeToDevices<E extends { entities: string[] }>(
+  schedules: readonly { entities: string[] }[],
+  events: readonly E[],
+  filter: readonly string[] | undefined,
+): { events: E[]; devices: string[]; inScope: (ids: readonly string[]) => string[] } {
+  const allowed = filter?.length ? new Set(filter) : null;
+  const inScope = (ids: readonly string[]) =>
+    allowed ? ids.filter((id) => allowed.has(id)) : [...ids];
+  return {
+    events: allowed ? events.filter((e) => e.entities.some((id) => allowed.has(id))) : [...events],
+    devices: [...new Set(schedules.flatMap((s) => inScope(s.entities)))],
+    inScope,
+  };
+}

@@ -55,9 +55,10 @@ export class SchedulerPlusCardEditor extends LitElement {
         <label class="field-label">Devices to show</label>
         <span class="hint">
           Leave empty to show every schedule. Otherwise, only schedules
-          targeting at least one of these devices appear in this card -
-          useful for putting a device-specific card on a room's own
-          dashboard page.
+          targeting at least one of these devices appear in this card, and
+          the Modes tab's outlook and live devices only include these
+          devices - useful for putting a device-specific card on a room's
+          own dashboard page.
         </span>
         <scheduler-plus-entity-multi-picker
           .hass=${this.hass}

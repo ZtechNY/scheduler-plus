@@ -15,6 +15,7 @@ import {
   normalizeWeekdays,
   partitionModeSchedules,
   pausedNotice,
+  scopeToDevices,
   splitBidiText,
   summarizeSchedule,
   weekdayOf,
@@ -216,4 +217,21 @@ test("an inactive mode is off every day and has no next occurrence", () => {
   assert.equal(isModeActive(mode, "2026-12-18"), false);
   assert.equal(findNextScheduledDay(mode, "2026-12-08", "2026-12-08"), null);
   assert.equal(isModeActive({ ...mode, disabled: false }, "2026-12-18"), true);
+});
+
+test("scopeToDevices keeps only the card's devices and the actions touching them", () => {
+  const schedules = [{ entities: ["light.a", "light.b"] }, { entities: ["light.c"] }];
+  const events = [
+    { id: 1, entities: ["light.a"] },
+    { id: 2, entities: ["light.c"] },
+    { id: 3, entities: ["light.b", "light.c"] },
+  ];
+  const scoped = scopeToDevices(schedules, events, ["light.b"]);
+  assert.deepEqual(scoped.devices, ["light.b"]);
+  assert.deepEqual(scoped.events.map((e) => e.id), [3]);
+  assert.deepEqual(scoped.inScope(["light.b", "light.c"]), ["light.b"]);
+
+  const all = scopeToDevices(schedules, events, []);
+  assert.deepEqual(all.devices, ["light.a", "light.b", "light.c"]);
+  assert.equal(all.events.length, 3);
 });
